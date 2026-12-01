@@ -22,6 +22,9 @@
 //                   still active: it goes to the opener only when the opener
 //                   is inside the topmost remaining overlay (or when no
 //                   overlay remains, exactly as a single overlay always did).
+//   Tab trap        which elements Tab may land on inside a dialog, and where
+//                   Tab goes at its edges (see tabTargets and trapTab below):
+//                   one definition, so the two components cannot drift apart.
 //   transitions     settle() waits until every transition the change started
 //                   has finished or been cancelled, with a fallback timer read
 //                   from the computed CSS. A zero-length transition, reduced
@@ -175,6 +178,110 @@ export function restoreFocus(target) {
     top.focusInitial();
 }
 
+// ---- Tab trap ----------------------------------------------------------------
+//
+// Two kinds of focus target. A sequential target is an element Tab may move
+// to: natively focusable or given a tabindex of 0 or more, not disabled (a
+// control inside a disabled fieldset is disabled too), rendered, visible, and
+// neither inert nor hidden from assistive technology. Other elements can
+// still take focus from a script or a click: a dialog surface (tabindex="-1"),
+// a Dropdown Menu entry, the hidden form control a Select keeps in step with
+// its button. The browser's Tab never lands on them, so the trap never moves
+// focus to them either. The only programmatic target it uses is the dialog
+// surface itself, and only when nothing inside can take a Tab.
+//
+// Known limitations, unchanged: every radio button of a group counts, not
+// only the group's tab stop; a positive tabindex does not change the order;
+// a contenteditable region, and a scrollable region with nothing focusable
+// inside, are not counted.
+
+const TAB_CANDIDATES = [
+    "a[href]",
+    "button",
+    "input",
+    "select",
+    "textarea",
+    "details > summary:first-of-type",
+    "[tabindex]",
+].join(", ");
+
+function isTabTarget(element) {
+    if (element.tabIndex < 0 || element.matches(":disabled") || element.closest('[inert], [aria-hidden="true"]')) {
+        return false;
+    }
+    // No boxes: display none, the hidden attribute, a hidden ancestor, or an
+    // input of type hidden. Computed visibility inherits, so this also covers
+    // an ancestor with visibility: hidden.
+    return element.getClientRects().length > 0 && getComputedStyle(element).visibility === "visible";
+}
+
+/** Every element inside `container` that Tab may land on, in document order, read at the moment of the call (so content added, removed or disabled since counts). */
+export function tabTargets(container) {
+    return Array.from(container.querySelectorAll(TAB_CANDIDATES)).filter(isTabTarget);
+}
+
+function nextTarget(targets, from) {
+    return targets.find((target) => from.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING);
+}
+
+function previousTarget(targets, from) {
+    for (let index = targets.length - 1; index >= 0; index -= 1) {
+        if (from.compareDocumentPosition(targets[index]) & Node.DOCUMENT_POSITION_PRECEDING) {
+            return targets[index];
+        }
+    }
+    return null;
+}
+
+/**
+ * Keeps a Tab keydown inside `container` (a Modal's dialog or a Drawer's
+ * panel). Between two sequential targets the browser moves focus itself, in
+ * its own order. The trap decides only where the browser would leave:
+ *
+ *   - from the last target forward, or the first one backward, focus wraps to
+ *     the other end;
+ *   - from an element inside that is not a target (the surface itself, a
+ *     Dropdown Menu entry, text that was clicked), focus goes to the next
+ *     target after it in document order (backward: the previous one before
+ *     it), wrapping only when there is none;
+ *   - from outside the container (the page, after a click on a backdrop that
+ *     does not close the overlay), focus is brought back to the first target,
+ *     as a Drawer always did;
+ *   - with no target at all, focus stays where it is, or goes to the surface
+ *     if it was outside.
+ */
+export function trapTab(event, container) {
+    const targets = tabTargets(container);
+    const active = document.activeElement;
+    if (targets.length === 0) {
+        event.preventDefault();
+        if (!container.contains(active)) {
+            container.focus();
+        }
+        return;
+    }
+    const first = targets[0];
+    const last = targets[targets.length - 1];
+    let target = null;
+    if (!active || !container.contains(active)) {
+        target = first;
+    } else if (targets.includes(active)) {
+        if (event.shiftKey && active === first) {
+            target = last;
+        } else if (!event.shiftKey && active === last) {
+            target = first;
+        }
+    } else if (event.shiftKey) {
+        target = previousTarget(targets, active) || last;
+    } else {
+        target = nextTarget(targets, active) || first;
+    }
+    if (target) {
+        event.preventDefault();
+        target.focus();
+    }
+}
+
 // ---- Escape and Tab --------------------------------------------------------
 
 // An open popup is announced by the components that have one. A Dropdown
@@ -224,8 +331,8 @@ document.addEventListener("keydown", (event) => {
         }
     } else if (event.key === "Tab") {
         // Stacked: focus that has ended up behind the topmost overlay (in an
-        // overlay below it, say) is brought back into it. A lone overlay keeps
-        // its own trap exactly as it was.
+        // overlay below it, say) is brought back into it. Otherwise the
+        // topmost overlay's own trap decides (trapTab, on its dialog or panel).
         if (keyboardStack.length > 1 && !top.root.contains(document.activeElement)) {
             event.preventDefault();
             top.focusFirst();

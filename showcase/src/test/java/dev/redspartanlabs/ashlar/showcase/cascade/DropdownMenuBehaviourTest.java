@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * <ul>
  *   <li>Everything the legacy script did that the migration keeps: the shared scenarios {@link DropdownMenuLegacyCharacterizationTest} runs on the original (opening,
  *       the keyboard model, activation, the disabled entry, outside clicks, several menus, Tab from an entry, Escape ownership inside a Modal, a Drawer and a Popover, and
- *       the three behaviors kept as they were: S2, S5, and the overlay defect S6), and reduced motion.</li>
+ *       the two behaviors kept as they were, S2 and S5; and an overlay keeping focus inside it, S6, which overlay.js now corrects), and reduced motion.</li>
  *   <li>The three corrections. S1: a click, Enter, Space or ArrowDown on the trigger while the menu fades out reopens it, from wherever its fade had got to, and neither the
  *       old close's transitionend nor its fallback timer hides it afterwards. S3: Tab or Shift+Tab from the trigger of an open menu closes it, without moving focus. S4: a
  *       second Escape while the menu fades out reaches the Modal, Drawer or Popover around it. Each stale-close guard is also pinned on its own path, independent of

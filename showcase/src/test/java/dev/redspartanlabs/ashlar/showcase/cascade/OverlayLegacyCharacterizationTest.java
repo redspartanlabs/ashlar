@@ -59,6 +59,7 @@ class OverlayLegacyCharacterizationTest {
             OverlayBrowser.viewport(cdp, 900, 700);
             String url = server.registerRaw(OverlayBrowser.scenarioPage(server, true, legacyScripts(server), ""));
             SINGLE_FAILURES.addAll(OverlayScenarios.check(cdp, url, "legacy", OverlayScenarios.SINGLE));
+            SINGLE_FAILURES.addAll(OverlayScenarios.check(cdp, url, "legacy", List.of(OverlayScenarios.LEGACY_MODAL_STRAY_FOCUS)));
             STACKED_FAILURES.addAll(OverlayScenarios.check(cdp, url, "legacy", OverlayScenarios.LEGACY_STACKED));
             FIRST_FRAME_FAILURES.addAll(OverlayScenarios.check(cdp, url, "legacy", List.of(OverlayScenarios.LEGACY_CLOSED_BEFORE_FIRST_FRAME)));
         }

@@ -107,6 +107,24 @@
 - A second Escape pressed while a Dropdown Menu inside a Modal or Drawer is
   still fading out after the first one closes the overlay. It used to be
   consumed by the closing menu.
+- Tab and Shift+Tab stay inside an open Modal or Drawer. The trap used to count
+  controls the browser's Tab never reaches (any link, button or form control
+  with `tabindex="-1"`, among them the hidden form control of a Select,
+  Combobox or Date Picker, an unselected tab, and a Dropdown Menu's entries;
+  controls in a disabled `<fieldset>`, in an `inert` subtree or with
+  `visibility: hidden`), so Tab from the last real control could leave the
+  overlay and Shift+Tab could land on a control that should not take focus.
+  Focus on an element inside that Tab never lands on (the dialog surface after
+  a click on its text, a Dropdown Menu entry) now moves to the next or previous
+  control instead of leaving. A Modal now also brings back focus left outside
+  it (after a click on a backdrop that does not close it, say), as a Drawer
+  already did, and a `<summary>` is a Tab stop. Both components share one
+  definition of what Tab may land on, in `overlay.js`. Known limitations,
+  unchanged: every radio button of a group counts as a Tab stop, not only the
+  group's own; a positive `tabindex` does not change the order; a
+  `contenteditable` region and a scrollable region with nothing focusable in
+  it are not Tab stops of the trap; and Safari's default of not moving Tab to
+  links is not taken into account.
 
 ### Removed
 

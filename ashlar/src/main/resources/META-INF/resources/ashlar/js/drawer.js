@@ -1,13 +1,4 @@
-import { lockScroll, lower, raise, releaseKeyboard, restoreFocus, settle, takeKeyboard, unlockScroll } from "./overlay.js";
-
-const FOCUSABLE_SELECTOR = [
-    "a[href]",
-    "button:not([disabled])",
-    "input:not([disabled])",
-    "select:not([disabled])",
-    "textarea:not([disabled])",
-    '[tabindex]:not([tabindex="-1"])',
-].join(", ");
+import { lockScroll, lower, raise, releaseKeyboard, restoreFocus, settle, tabTargets, takeKeyboard, trapTab, unlockScroll } from "./overlay.js";
 
 function initDrawer(root) {
     const backdrop = root.querySelector("[data-drawer-backdrop]");
@@ -31,10 +22,20 @@ function initDrawer(root) {
             event.preventDefault();
             close();
         },
-        tab: trapTabKey,
+        // Tab is trapped because this drawer is modal: the backdrop hides the
+        // page visually and `aria-modal` hides it from assistive tech, so
+        // letting Tab walk out into content nobody can see or reach would be
+        // the broken half of that promise. Not a trap for its own sake - the
+        // close button and Escape are always available to get out. The trap
+        // is overlay.js's, shared with the Modal: it also pulls back focus
+        // that sits outside the panel while it is open (the page was clicked
+        // before the backdrop caught it, say).
+        tab(event) {
+            trapTab(event, panel);
+        },
         focusInitial: focusInitialElement,
         focusFirst() {
-            const [first] = getFocusableElements();
+            const [first] = tabTargets(panel);
             (first || panel).focus();
         },
     };
@@ -46,21 +47,13 @@ function initDrawer(root) {
         root.dataset.state = isEntered ? "open" : "closed";
     }
 
-    // getClientRects() rather than offsetParent: a panel that is itself
-    // positioned would report a null offsetParent for its children on some
-    // layouts, and this only ever needs to know "is it actually rendered".
-    function getFocusableElements() {
-        return Array.from(panel.querySelectorAll(FOCUSABLE_SELECTOR))
-            .filter((el) => el.getClientRects().length > 0);
-    }
-
     function focusInitialElement() {
         const closeButton = panel.querySelector("[data-drawer-close]");
         if (closeButton) {
             closeButton.focus();
             return;
         }
-        const [first] = getFocusableElements();
+        const [first] = tabTargets(panel);
         if (first) {
             first.focus();
             return;
@@ -125,36 +118,6 @@ function initDrawer(root) {
             root.hidden = true;
             lower(overlay);
         });
-    }
-
-    // Tab is trapped because this drawer is modal: the backdrop hides the
-    // page visually and `aria-modal` hides it from assistive tech, so
-    // letting Tab walk out into content nobody can see or reach would be
-    // the broken half of that promise. Not a trap for its own sake - the
-    // close button and Escape are always available to get out.
-    function trapTabKey(event) {
-        const focusable = getFocusableElements();
-        if (focusable.length === 0) {
-            event.preventDefault();
-            return;
-        }
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
-        } else if (!panel.contains(document.activeElement)) {
-            // Focus somehow sits outside the panel while we're open (the
-            // page was clicked before the backdrop caught it, say) - pull it
-            // back rather than letting Tab continue through the page.
-            event.preventDefault();
-            first.focus();
-        }
     }
 
     backdrop.addEventListener("click", () => {
