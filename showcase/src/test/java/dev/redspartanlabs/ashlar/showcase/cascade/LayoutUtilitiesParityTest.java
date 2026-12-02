@@ -434,7 +434,7 @@ class LayoutUtilitiesParityTest {
         for (String phase : List.of("light/none|L|", "light/none|P|", "light/none|R|", "light/none|S|")) {
             String at = phase + 900;
             assertEquals("flex", one(at, "form-actions", "actions-2", "block", "display"), at);
-            assertEquals("flex-end", one(at, "form-actions", "actions-2", "block", "justify-content"), at);
+            AlignmentKeyword.assertSame("flex-end", one(at, "form-actions", "actions-2", "block", "justify-content"), at);
             assertEquals("wrap", one(at, "form-actions", "actions-2", "block", "flex-wrap"), at);
             assertEquals("center", one(at, "form-actions", "actions-2", "block", "align-items"), at);
             assertEquals("12px", one(at, "form-actions", "actions-2", "block", "column-gap"), at);
