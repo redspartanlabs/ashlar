@@ -1,13 +1,4 @@
-import { lockScroll, lower, raise, releaseKeyboard, restoreFocus, settle, takeKeyboard, unlockScroll } from "./overlay.js";
-
-const FOCUSABLE_SELECTOR = [
-    "a[href]",
-    "button:not([disabled])",
-    "input:not([disabled])",
-    "select:not([disabled])",
-    "textarea:not([disabled])",
-    '[tabindex]:not([tabindex="-1"])',
-].join(", ");
+import { lockScroll, lower, raise, releaseKeyboard, restoreFocus, settle, tabTargets, takeKeyboard, trapTab, unlockScroll } from "./overlay.js";
 
 function initModal(root) {
     const backdrop = root.querySelector("[data-modal-backdrop]");
@@ -32,10 +23,14 @@ function initModal(root) {
     const overlay = {
         root,
         escape: handleEscape,
-        tab: trapTabKey,
+        // The Tab trap is overlay.js's, shared with the Drawer, on the dialog:
+        // the backdrop is outside it, so focus left there is brought back in.
+        tab(event) {
+            trapTab(event, dialog);
+        },
         focusInitial: focusInitialElement,
         focusFirst() {
-            const [first] = getFocusableElements();
+            const [first] = tabTargets(dialog);
             (first || dialog).focus();
         },
     };
@@ -56,18 +51,13 @@ function initModal(root) {
         root.dataset.state = isEntered ? "open" : "closed";
     }
 
-    function getFocusableElements() {
-        return Array.from(dialog.querySelectorAll(FOCUSABLE_SELECTOR))
-            .filter((el) => el.offsetParent !== null);
-    }
-
     function focusInitialElement() {
         const closeButton = dialog.querySelector("[data-modal-close]");
         if (closeButton) {
             closeButton.focus();
             return;
         }
-        const [firstFocusable] = getFocusableElements();
+        const [firstFocusable] = tabTargets(dialog);
         if (firstFocusable) {
             firstFocusable.focus();
             return;
@@ -129,25 +119,6 @@ function initModal(root) {
         if (closeOnEscape) {
             event.preventDefault();
             closeModal();
-        }
-    }
-
-    function trapTabKey(event) {
-        const focusable = getFocusableElements();
-        if (focusable.length === 0) {
-            event.preventDefault();
-            return;
-        }
-
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-
-        if (event.shiftKey && document.activeElement === first) {
-            event.preventDefault();
-            last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-            event.preventDefault();
-            first.focus();
         }
     }
 

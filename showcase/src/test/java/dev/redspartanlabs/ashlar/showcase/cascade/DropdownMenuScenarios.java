@@ -32,7 +32,7 @@ final class DropdownMenuScenarios {
     // ---------------------------------------------------------------- shared: the same expectations for the legacy and the migrated script
 
     // The entry-focused Tab cases (the keyboard opens the menu on its first entry), in an overlay. Not a defect: the legacy script closed the menu on Tab from an entry too.
-    // Only the menu and the overlay's own Escape are asserted; where focus lands is the overlay's focus handling (S6), which the S6 scenarios below state on their own.
+    // Only the menu and the overlay's own Escape are asserted; where focus lands is the overlay's focus handling (S6), which the S6 scenarios below state for a trigger.
     private static final List<String> ENTRY_TAB_MODAL = List.of("click:#openmo", "wait:400", "ftrig:md", "key:Enter", "wait:250", "key:Tab", "settle", "key:Escape", "settle");
     private static final List<String> ENTRY_TAB_DRAWER = List.of("click:#opendr", "wait:400", "ftrig:rd", "key:Enter", "wait:250", "key:Tab", "settle", "key:Escape", "settle");
     private static final List<String> ENTRY_SHIFT_MODAL = List.of("click:#openmo", "wait:400", "ftrig:md", "key:Enter", "wait:250", "key:Shift+Tab", "settle");
@@ -99,7 +99,7 @@ final class DropdownMenuScenarios {
                     e(5, "dd:pm", "closed"), e(5, "pop", "open"), e(5, "hash", "#b"), e(5, "active", "trigger:pm")),
             s("a click outside a Popover closes its menu and the Popover", List.of("click:#pop", "wait:250", "ctrig:pm", "wait:250", "click:#text", "settle"),
                     e(5, "dd:pm", "closed"), e(5, "pop", "closed")),
-            // Kept as they were (S2, S5, S6): recorded, not endorsed as a future contract. Each is a follow-up of its own.
+            // Kept as they were (S2, S5): recorded, not endorsed as a future contract. Each is a follow-up of its own.
             s("kept (S2): after a mouse open, ArrowDown on the trigger leaves focus on it", List.of("ctrig:m1", "wait:250", "key:ArrowDown", "wait:100"),
                     e(3, "dd:m1", "open"), e(3, "active", "trigger:m1")),
             s("kept (S2): after a mouse open, Enter on the trigger neither enters nor closes the menu", List.of("ctrig:m1", "wait:250", "key:Enter", "wait:250"),
@@ -110,19 +110,20 @@ final class DropdownMenuScenarios {
             s("kept (S5): inside a Modal, with focus taken away, Escape closes neither the menu nor the Modal",
                     List.of("click:#openmo", "wait:400", "ctrig:md", "wait:250", "blur", "key:Escape", "settle"),
                     e(6, "dd:md", "open"), e(6, "ov:mo", "shown")),
-            s("kept (S6, an overlay defect): Tab from a Modal's last tabbable control, when a visible link out of the Tab order follows it, leaves the Modal",
+            // S6, the overlay's own focus defect, is corrected in overlay.js (FocusTrapScenarios states it in full). These four recorded it while it was kept; they now state the
+            // containment the overlay owes, the same for the legacy and the migrated Dropdown Menu script, since neither decides where an overlay's Tab goes.
+            s("an overlay keeps focus (S6): Tab from a Modal's last tabbable control wraps past a visible link out of the Tab order",
                     List.of("click:#openng", "wait:400", "focus:nlast", "key:Tab", "wait:100"),
-                    e(2, "active", "nlast"), e(4, "active", "pageafter"), e(4, "ov:ng", "shown")),
-            s("kept (S6, an overlay defect): Shift+Tab from a Modal's first control lands on the visible link out of the Tab order",
+                    e(2, "active", "nlast"), e(4, "active", "close:ng"), e(4, "ov:ng", "shown")),
+            s("an overlay keeps focus (S6): Shift+Tab from a Modal's first control goes to its last tabbable control, never to the link out of the Tab order",
                     List.of("click:#openng", "wait:400", "js:document.querySelector('#ng [data-modal-close]').focus()", "key:Shift+Tab", "wait:100"),
-                    e(2, "active", "close:ng"), e(4, "active", "nneg")),
-            // The same defect as seen through a Dropdown Menu, which is why the S3 scenarios below do not assert where focus lands: while the menu fades out its links are still
-            // on screen, and the overlay's focus handling counts them. Whether the menu closes on that Tab is S3, not this; the focus escape is the overlay's (S6), and
-            // the S3 change does not remove it. Same outcome for the legacy and the migrated script.
-            s("kept (S6, an overlay defect): inside a Modal, Tab from a Dropdown Menu trigger leaves the Modal", S6_MENU_MODAL,
-                    e(3, "dd:md", "open"), e(5, "active", "pageafter"), e(5, "ov:mo", "shown")),
-            s("kept (S6, an overlay defect): inside a Drawer, Tab from a Dropdown Menu trigger leaves the Drawer", S6_MENU_DRAWER,
-                    e(3, "dd:rd", "open"), e(5, "active", "pageafter"), e(5, "ov:dr", "shown")));
+                    e(2, "active", "close:ng"), e(4, "active", "nlast")),
+            // Seen through a Dropdown Menu: while the menu fades out its links are still on screen, but they are out of the Tab order, so the overlay no longer counts them.
+            // Whether the menu closes on that Tab is S3 (the S3 scenarios below assert the menu and Escape only); where focus goes is the overlay's.
+            s("an overlay keeps focus (S6): inside a Modal, Tab from an open Dropdown Menu's trigger wraps to the Modal's first control", S6_MENU_MODAL,
+                    e(3, "dd:md", "open"), e(5, "active", "close:mo"), e(5, "ov:mo", "shown")),
+            s("an overlay keeps focus (S6): inside a Drawer, Tab from an open Dropdown Menu's trigger wraps to the Drawer's first control", S6_MENU_DRAWER,
+                    e(3, "dd:rd", "open"), e(5, "active", "close:dr"), e(5, "ov:dr", "shown")));
 
     // ---------------------------------------------------------------- the three corrections: the same sequences, the legacy outcome and the corrected one
 
@@ -187,7 +188,7 @@ final class DropdownMenuScenarios {
                     e(3, "dd:m1", "closed"), e(3, "active", "after"), e(5, "dd:m1", "closed")),
             s("S3: Shift+Tab from the trigger closes the menu and lets the browser move focus back", S3_SHIFT_TAB, e(3, "dd:m1", "closed"), e(3, "active", "before")),
             // What S3 asserts in an overlay is the menu and who owns Escape: the menu closes (aria-expanded false with it, which dd: reads), so Escape reaches the Modal again.
-            // Where focus lands on that Tab is deliberately not asserted here: it is the overlay's focus handling (the kept S6 scenarios in SHARED state it, and the S3 change
+            // Where focus lands on that Tab is deliberately not asserted here: it is the overlay's focus handling (the S6 scenarios in SHARED state it, and the S3 change
             // does not alter it).
             s("S3: inside a Modal, Tab from the trigger closes the menu, and Escape then closes the Modal", S3_MODAL,
                     e(5, "dd:md", "closed"), e(7, "ov:mo", "hidden")),

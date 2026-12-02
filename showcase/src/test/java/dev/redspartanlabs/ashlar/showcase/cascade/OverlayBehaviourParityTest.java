@@ -14,7 +14,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * drawer.js and (b) the migrated markup with the migrated scripts, and the observable result must be identical after every step: which overlays are shown, the page's inline
  * overflow, which element has focus, and which overlay paints on top. That is the proof that the migration kept what one open overlay does: when focus goes back (a Modal
  * after its exit, a Drawer at once), when the scroll lock is released, the Tab trap (a Modal wraps; a Drawer also pulls stray focus back), Escape and backdrop dismissal and
- * their settings, a Modal ignoring its opener during its exit, a Drawer reopening during its exit, and that opening or closing twice is the same as once.
+ * their settings, a Modal ignoring its opener during its exit, a Drawer reopening during its exit, and that opening or closing twice is the same as once. Where the S6
+ * focus-trap correction deliberately changed what a lone Modal does (focus left on the page is now brought back in), the two outcomes are separate scenarios
+ * ({@link OverlayScenarios#LEGACY_MODAL_STRAY_FOCUS}, {@link OverlayScenarios#MODAL_PULLS_STRAY_FOCUS_BACK}) outside this comparison.
  *
  * <p>Each rendering runs in its own fresh browser, one after the other, so both start from identical conditions. The class and attribute changes themselves differ BY DESIGN
  * (the legacy scripts toggled Tailwind classes, the migrated ones set hidden and data-state) and are not part of the snapshot.

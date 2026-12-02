@@ -17,7 +17,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * CHARACTERIZATION: the ORIGINAL dropdown-menu.js (a byte-for-byte copy of the pre-migration script, provenance-checked below) on the legacy Tailwind markup, with trusted
  * input, next to the page's other components as they are (Modal, Drawer and Popover were already Ashlar's at that commit, and run their real scripts here). It records what
  * the component did, so the migrated script can be required to do the same ({@link DropdownMenuBehaviourTest}) wherever the migration does not deliberately correct it:
- * every shared scenario (S2, S5 and the overlay defect S6 included, kept as they were), and the three defects the migration corrects, which this suite pins as they were.
+ * every shared scenario (S2 and S5 included, kept as they were; the overlay's own S6 is corrected in overlay.js, which this script does not decide), and the three
+ * defects the migration corrects, which this suite pins as they were.
  */
 class DropdownMenuLegacyCharacterizationTest {
 

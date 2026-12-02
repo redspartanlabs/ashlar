@@ -56,8 +56,9 @@ final class OverlayScenarios {
                     List.of(e(2, "m1", "shown"), e(3, "m1", "hidden"), e(3, "overflow", "-"))),
             new Scenario("drawer reopens during its exit", List.of("click:#t2", "clicks:" + close("d1") + ",#t2", "settle"),
                     List.of(e(1, "d1", "shown"), e(1, "overflow", "hidden"), e(1, "active", "d1:close"), e(2, "d1", "shown"), e(2, "overflow", "hidden"))),
-            new Scenario("modal traps Tab between its first and last control", List.of("click:#t1", "focus:m1cancel", "key:Tab", "key:Shift+Tab", "focus:t3", "key:Tab"),
-                    List.of(e(2, "active", "m1:close"), e(3, "active", "m1cancel"), e(5, "active", "t4"))),
+            // What Tab does from focus left on the page while a lone Modal is open is no longer the same for the legacy and the migrated scripts (S6d): the pair below.
+            new Scenario("modal traps Tab between its first and last control", List.of("click:#t1", "focus:m1cancel", "key:Tab", "key:Shift+Tab"),
+                    List.of(e(2, "active", "m1:close"), e(3, "active", "m1cancel"))),
             new Scenario("drawer traps Tab and pulls stray focus back", List.of("click:#t2", "focus:d1openm3", "key:Tab", "key:Shift+Tab", "focus:t3", "key:Tab"),
                     List.of(e(2, "active", "d1:close"), e(3, "active", "d1openm3"), e(5, "active", "d1:close"))),
             new Scenario("Escape and backdrop dismissal follow each overlay's settings",
@@ -80,6 +81,18 @@ final class OverlayScenarios {
     /** Corrected: nothing is transitioning, so there is no exit to wait for; the modal is hidden at once, and focus and scroll are given back at once. */
     static final Scenario CLOSED_BEFORE_ITS_FIRST_FRAME = new Scenario("a modal closed before its first frame has no exit to wait for and is hidden at once",
             CLOSED_BEFORE_FIRST_FRAME, List.of(e(0, "m1", "hidden"), e(0, "overflow", "-"), e(0, "active", "t1"), e(2, "m1", "hidden")));
+
+    // ---------------------------------------------------------------- focus left on the page while a lone Modal is open
+
+    static final List<String> MODAL_STRAY_FOCUS = List.of("click:#t1", "focus:t3", "key:Tab");
+
+    /** The legacy Modal (and the migrated one until the S6 correction) left focus that was on the page to walk on through the page. */
+    static final Scenario LEGACY_MODAL_STRAY_FOCUS = new Scenario("legacy: Tab from focus left on the page while a modal is open walks on through the page",
+            MODAL_STRAY_FOCUS, List.of(e(0, "m1", "shown"), e(2, "active", "t4")));
+
+    /** Corrected (S6d): a Modal brings it back to its first control, as a Drawer always did ("drawer traps Tab and pulls stray focus back"). */
+    static final Scenario MODAL_PULLS_STRAY_FOCUS_BACK = new Scenario("Tab from focus left on the page while a modal is open brings it back to the modal's first control",
+            MODAL_STRAY_FOCUS, List.of(e(0, "m1", "shown"), e(2, "active", "m1:close")));
 
     // ---------------------------------------------------------------- stacked: the same actions, the legacy outcome and the corrected one
 

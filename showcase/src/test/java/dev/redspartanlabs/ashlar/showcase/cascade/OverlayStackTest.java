@@ -19,7 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  *       is not closed instead; an Escape that belongs to an open popup inside the topmost overlay (Popover, Tooltip, Dropdown Menu, Select, Combobox, Date Picker, each inside
  *       a Modal and a Drawer) closes only the popup, whatever order the listeners were added in.</li>
  *   <li>Focus: restored only into the topmost remaining overlay (or, with none left, exactly as before); a Modal's deferred restore never pulls focus behind a Drawer opened
- *       during its exit; closing an overlay under the topmost one leaves focus where it is; Tab brings stray focus back into the topmost overlay.</li>
+ *       during its exit; closing an overlay under the topmost one leaves focus where it is; Tab brings stray focus back into the topmost overlay, and into a lone Modal
+ *       (S6d; the rest of the Tab trap is {@link FocusTrapBehaviourTest}'s).</li>
  *   <li>Paint order: the overlay opened last paints on top whatever the document order, below the toast band, up to twelve deep.</li>
  *   <li>Transitions: an exit ends when every one of its transitions has finished or been cancelled, on the fallback timer read from the computed CSS when they never settle,
  *       at once when they are zero-length or reduced motion is on, and a reopen during an exit is never undone by the old exit's end.</li>
@@ -42,6 +43,7 @@ class OverlayStackTest {
             try (DevToolsSession cdp = new DevToolsSession(session.chrome().executable())) {
                 OverlayBrowser.viewport(cdp, 900, 700);
                 SINGLE.addAll(OverlayScenarios.check(cdp, url, "migrated", OverlayScenarios.SINGLE));
+                SINGLE.addAll(OverlayScenarios.check(cdp, url, "migrated", List.of(OverlayScenarios.MODAL_PULLS_STRAY_FOCUS_BACK)));
                 STACKED.addAll(OverlayScenarios.check(cdp, url, "migrated", OverlayScenarios.STACKED));
                 STACKED.addAll(OverlayScenarios.check(cdp, url, "migrated", List.of(OverlayScenarios.CLOSED_BEFORE_ITS_FIRST_FRAME)));
                 confined = stackingContextCase(cdp, server);

@@ -166,6 +166,22 @@ class OverlayContractTest {
                 "the nested-popup decision is taken in the capture phase");
     }
 
+    @Test
+    void theTabTrapIsDefinedOnceInOverlayJsAndBothComponentsUseIt() throws IOException {
+        String overlay = script("overlay");
+        assertTrue(overlay.contains("export function tabTargets(container) {") && overlay.contains("export function trapTab(event, container) {"),
+                "overlay.js exports the one definition of what Tab may land on, and the trap");
+        assertTrue(overlay.contains("element.tabIndex < 0 || element.matches(\":disabled\") || element.closest('[inert], [aria-hidden=\"true\"]')")
+                && overlay.contains("element.getClientRects().length > 0 && getComputedStyle(element).visibility === \"visible\"")
+                && overlay.contains("\"details > summary:first-of-type\","), "a negative tabindex, disabled, inert, aria-hidden, unrendered and invisible elements are excluded; a summary counts");
+        assertTrue(script("modal").contains("trapTab(event, dialog);") && script("modal").contains("tabTargets(dialog)"), "the Modal traps Tab on its dialog through overlay.js");
+        assertTrue(script("drawer").contains("trapTab(event, panel);") && script("drawer").contains("tabTargets(panel)"), "the Drawer traps Tab on its panel through overlay.js");
+        for (String name : List.of("modal", "drawer")) {
+            assertFalse(script(name).contains("FOCUSABLE") || script(name).contains("tabindex") || script(name).contains("trapTabKey"),
+                    name + ".js keeps no selector or trap of its own");
+        }
+    }
+
     // ---- the stylesheet ----
 
     @Test
