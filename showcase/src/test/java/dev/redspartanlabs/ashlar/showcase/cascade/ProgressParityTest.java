@@ -565,6 +565,11 @@ class ProgressParityTest {
         }
     }
 
+    /** As {@link #expect}, for an alignment keyword: Chrome 158 spells the computed flex-start and flex-end as flow-start and flow-end ({@link AlignmentKeyword}). */
+    private static void expectAlignment(String what, String expected, String actual) {
+        expect(what, expected, AlignmentKeyword.same(expected, actual) ? expected : actual);
+    }
+
     private static boolean isPill(String radius) {
         return ParityNormalizer.px(radius) > 1_000_000;
     }
@@ -615,7 +620,7 @@ class ProgressParityTest {
                 Row header = r.get("header");
                 expect(here + "header display", "flex", p.value(header, "display"));
                 expect(here + "header wraps", "wrap", p.value(header, "flex-wrap"));
-                expect(here + "header justification", r.containsKey("label") ? "space-between" : "flex-end", p.value(header, "justify-content"));
+                expectAlignment(here + "header justification", r.containsKey("label") ? "space-between" : "flex-end", p.value(header, "justify-content"));
                 expect(here + "header column gap", "12px", p.value(header, "column-gap"));
                 expect(here + "header row gap", "4px", p.value(header, "row-gap"));
                 expect(here + "header margin", "6px", p.value(header, "margin-bottom"));

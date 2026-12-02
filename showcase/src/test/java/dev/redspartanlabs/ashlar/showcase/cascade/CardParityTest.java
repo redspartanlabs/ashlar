@@ -470,7 +470,7 @@ class CardParityTest {
             assertEquals("14px", one(at, "card-body", "card-full", "block", "font-size"), at);
             assertEquals("20px", one(at, "card-body", "card-full", "block", "line-height"), at);
             assertEquals("flex", one(at, "card-footer", "card-full", "block", "display"), at);
-            assertEquals("flex-end", one(at, "card-footer", "card-full", "block", "justify-content"), at);
+            AlignmentKeyword.assertSame("flex-end", one(at, "card-footer", "card-full", "block", "justify-content"), at);
             assertEquals("center", one(at, "card-footer", "card-full", "block", "align-items"), at);
             assertEquals("wrap", one(at, "card-footer", "card-full", "block", "flex-wrap"), at);
             assertEquals("12px", one(at, "card-footer", "card-full", "block", "column-gap"), at);

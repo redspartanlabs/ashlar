@@ -467,7 +467,7 @@ class PageCompositionParityTest {
             for (int width : List.of(640, 900, 1024)) {
                 String at = phase + width;
                 assertEquals("row", one(at, "page-header", "header-actions", "block", "flex-direction"), at);
-                assertEquals("flex-start", one(at, "page-header", "header-actions", "block", "align-items"), at);
+                AlignmentKeyword.assertSame("flex-start", one(at, "page-header", "header-actions", "block", "align-items"), at);
                 assertEquals("space-between", one(at, "page-header", "header-actions", "block", "justify-content"), at);
                 assertEquals(one(at, "page-header-heading", "header-actions", "block", "@y"), one(at, "page-header-actions", "header-actions", "block", "@y"), at + ": top aligned");
                 assertTrue(number(one(at, "page-header-actions", "header-actions", "block", "@x")) > number(one(at, "page-header-heading", "header-actions", "block", "@x")), at);

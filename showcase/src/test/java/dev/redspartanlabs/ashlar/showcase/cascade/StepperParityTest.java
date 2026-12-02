@@ -423,7 +423,7 @@ class StepperParityTest {
                 assertEquals(horizontal(layout.name()) ? "row" : "column", text(phase, "list", "three", layout.name(), "flex-direction"), where + " list");
                 assertEquals(horizontal(layout.name()) ? "0px" : "24px", text(phase, "list", "three", layout.name(), "row-gap"), where + " list gap");
                 assertEquals(horizontal(layout.name()) ? "column" : "row", text(phase, "item", "three-1", layout.name(), "flex-direction"), where + " step");
-                assertEquals(horizontal(layout.name()) ? "center" : "flex-start", text(phase, "item", "three-1", layout.name(), "align-items"), where + " step alignment");
+                AlignmentKeyword.assertSame(horizontal(layout.name()) ? "center" : "flex-start", text(phase, "item", "three-1", layout.name(), "align-items"), where + " step alignment");
                 assertEquals(horizontal(layout.name()) ? "8px" : "12px", text(phase, "item", "three-1", layout.name(), "row-gap"), where + " step gap");
                 assertEquals(horizontal(layout.name()) ? "center" : "start", text(phase, "label", "three-1", layout.name(), "text-align"), where + " label");
             }
