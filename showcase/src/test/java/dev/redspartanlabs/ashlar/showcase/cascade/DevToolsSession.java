@@ -75,6 +75,11 @@ final class DevToolsSession implements AutoCloseable {
         this(profile -> chromeCommand(chrome, profile), Timing.DEFAULT, Files::readAllLines);
     }
 
+    /** As {@link #DevToolsSession(Path)}, with one more switch, {@code flag}, on the browser's command line, for a suite that has to ask for it. No other session's command changes. */
+    static DevToolsSession withStartupFlag(Path chrome, String flag) throws Exception {
+        return new DevToolsSession(profile -> chromeCommand(chrome, profile, flag), Timing.DEFAULT, Files::readAllLines);
+    }
+
     /** As {@link #DevToolsSession(Path)}, for a browser started by {@code command} (given the profile directory it must use) and the given timings and port reader. */
     DevToolsSession(Function<Path, List<String>> command, Timing timing, PortReader portReader) throws Exception {
         Started started = start(command, timing, portReader, pending, loads);
@@ -96,10 +101,13 @@ final class DevToolsSession implements AutoCloseable {
         }
     }
 
-    private static List<String> chromeCommand(Path chrome, Path profile) {
+    /** The command that starts the browser with the given profile directory: the harness's own switches, then any {@code flags} the caller asked for, then the first page. */
+    static List<String> chromeCommand(Path chrome, Path profile, String... flags) {
         List<String> command = new ArrayList<>(List.of(chrome.toString(), "--headless=new", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
                 "--user-data-dir=" + profile, "--remote-debugging-port=0", "--remote-allow-origins=*", "--hide-scrollbars",
-                "--blink-settings=primaryHoverType=2,availableHoverTypes=2", "about:blank"));
+                "--blink-settings=primaryHoverType=2,availableHoverTypes=2"));
+        command.addAll(List.of(flags));
+        command.add("about:blank");
         if (System.getenv("CI") != null) {
             command.add("--no-sandbox");
         }
