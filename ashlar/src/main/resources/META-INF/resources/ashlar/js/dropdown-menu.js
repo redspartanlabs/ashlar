@@ -48,14 +48,60 @@ function afterTransition(element, isCurrent, callback) {
     timer = window.setTimeout(onTimeout, TRANSITION_DURATION_MS + 50);
 }
 
+// ---- across the page's menus ------------------------------------------------
+//
+// An open menu hears the keys of its own focused trigger and entries at its
+// root. Focus can also be somewhere else while a menu is open, and then:
+//
+//   parked     on nothing in particular: nowhere, the body, or an element
+//              around the menu (the surface of the dialog it is in, say). The
+//              menu stays open and the next Escape is still its own.
+//   elsewhere  on any other element. Focus has left the menu, so it closes.
+
+// The menus that are open, oldest first.
+const openMenus = [];
+
+// What takes focus when pressed, among what a menu can hold.
+const FOCUSABLE = 'a[href], button, input, select, textarea, summary, [tabindex], [contenteditable]:not([contenteditable="false"])';
+
+function isElsewhere(element, root) {
+    return !root.contains(element) && !element.contains(root);
+}
+
+function isParkedAround(root) {
+    const active = document.activeElement;
+    return !active || active.contains(root);
+}
+
+// The Modal or Drawer on top, or null. This is the order those two keep between
+// themselves, read from the page because this script stands alone: each one
+// opened over another is given a greater z-index, and the later element wins a
+// tie. A closing Drawer has already given up the keyboard; a closing Modal
+// keeps it until it is hidden.
+function topOverlay() {
+    let top = null;
+    let level = -Infinity;
+    document.querySelectorAll("[data-modal], [data-drawer]").forEach((overlay) => {
+        if (overlay.hidden || (overlay.hasAttribute("data-drawer") && overlay.dataset.state === "closed")) {
+            return;
+        }
+        const z = Number.parseInt(getComputedStyle(overlay).zIndex, 10) || 0;
+        if (z >= level) {
+            top = overlay;
+            level = z;
+        }
+    });
+    return top;
+}
+
 function initDropdownMenu(root) {
     const trigger = root.querySelector("[data-dropdown-menu-trigger]");
     const chevron = root.querySelector("[data-dropdown-menu-chevron]");
     const menu = root.querySelector("[data-dropdown-menu-list]");
     const items = Array.from(root.querySelectorAll("[data-dropdown-menu-item]"));
 
-    // Private to this instance - nothing here is shared with any other
-    // Dropdown Menu on the page.
+    // Private to this instance. What is decided across menus works from
+    // openMenus, above.
     //
     // Whether the menu is meant to be open, flipped synchronously with
     // intent. It is NOT read back off the hidden attribute of the menu, which
@@ -68,6 +114,28 @@ function initDropdownMenu(root) {
     // whether a later change overtook it.
     let opened = false;
     let lifecycle = 0;
+
+    // This menu as the page-wide listeners see it, listed in openMenus while it
+    // is open.
+    const self = {
+        root,
+        isRendered() {
+            return menu.getClientRects().length > 0 && getComputedStyle(menu).visibility === "visible";
+        },
+        close() {
+            closeMenu(false);
+        },
+        // For an Escape that arrived while focus was parked around the menu:
+        // close, and bring focus back to the trigger. Not if another open menu
+        // would take that for focus leaving it, which would close two menus on
+        // one Escape.
+        dismiss() {
+            closeMenu(false);
+            if (openMenus.every((other) => !isElsewhere(trigger, other.root))) {
+                trigger.focus({ preventScroll: true });
+            }
+        },
+    };
 
     function enabledItems() {
         return items.filter((item) => item.getAttribute("aria-disabled") !== "true");
@@ -87,6 +155,7 @@ function initDropdownMenu(root) {
         }
         opened = true;
         lifecycle += 1;
+        openMenus.push(self);
         if (menu.hidden) {
             menu.hidden = false;
             // Force the browser to register the closed state above before the
@@ -123,6 +192,7 @@ function initDropdownMenu(root) {
         }
         opened = false;
         lifecycle += 1;
+        openMenus.splice(openMenus.indexOf(self), 1);
         const exit = lifecycle;
         menu.dataset.state = "closed";
         trigger.setAttribute("aria-expanded", "false");
@@ -264,6 +334,16 @@ function initDropdownMenu(root) {
         }
     });
 
+    // A press on a part of the menu that takes no focus (its own padding, or
+    // text between the entries) would move focus out to whatever is around the
+    // menu. Focus stays where it is instead; the click itself happens as usual.
+    menu.addEventListener("mousedown", (event) => {
+        const focusable = event.target.closest(FOCUSABLE);
+        if (!focusable || !menu.contains(focusable)) {
+            event.preventDefault();
+        }
+    });
+
     enabledItems().forEach((item) => {
         item.addEventListener("click", () => closeMenu(true));
     });
@@ -274,6 +354,44 @@ function initDropdownMenu(root) {
         }
     });
 }
+
+// Focus that lands elsewhere has left the menu, which closes and leaves focus
+// where it went. Focus that lands on an element around the menu has not left.
+document.addEventListener("focusin", (event) => {
+    openMenus.filter((menu) => isElsewhere(event.target, menu.root)).forEach((menu) => menu.close());
+}, true);
+
+// Escape, before anything else hears it: the capture phase on the window runs
+// ahead of every listener on the document and below, whatever order the page's
+// scripts were loaded in.
+//
+//   1. A menu that is open but no longer rendered (the Popover around it closed,
+//      say) is closed, so that nothing leaves this Escape to a menu nobody can
+//      see. That does not use up the Escape.
+//   2. A menu with focus parked around it takes the Escape: it closes, and
+//      nothing else acts on it. Of several, the one opened last. A menu that is
+//      not in the Modal or Drawer on top leaves it alone.
+//
+// An Escape from inside an open menu is that menu's own, handled at its root.
+window.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") {
+        return;
+    }
+    openMenus.filter((menu) => !menu.isRendered()).forEach((menu) => menu.close());
+
+    const path = event.composedPath();
+    if (event.defaultPrevented || openMenus.some((menu) => path.includes(menu.root))) {
+        return;
+    }
+    const top = topOverlay();
+    const owner = openMenus.filter((menu) => isParkedAround(menu.root) && (!top || top.contains(menu.root))).pop();
+    if (!owner) {
+        return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    owner.dismiss();
+}, true);
 
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-dropdown-menu]").forEach(initDropdownMenu);

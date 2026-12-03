@@ -154,8 +154,46 @@ class DropdownMenuContractTest {
         // overlay.js leaves an Escape to a popup whose trigger says aria-haspopup and aria-expanded="true"; Popover's document-level Escape is kept away by stopPropagation.
         assertTrue(markup("dropdown-menu").contains("aria-haspopup=\"menu\" aria-expanded=\"false\""));
         assertTrue(js.contains("trigger.setAttribute(\"aria-expanded\", \"true\");") && js.contains("trigger.setAttribute(\"aria-expanded\", \"false\");"));
-        assertEquals(2, js.split("event\\.stopPropagation\\(\\);", -1).length - 1, "both Escape sites still stop the event at the root");
-        assertTrue(js.contains("root.addEventListener(\"keydown\""), "the keyboard is still handled at the root, not the document");
+        // A menu's own keys, with focus on its trigger or an entry, are handled at its root, and both Escape sites there stop the event.
+        assertTrue(js.contains("root.addEventListener(\"keydown\""), "a menu's keys are handled at its root");
+        String atRoot = between(js, "root.addEventListener(\"keydown\"", "menu.addEventListener(\"mousedown\"");
+        assertEquals(2, occurrences(atRoot, "event.stopPropagation();"), "both Escape sites at the root still stop the event there");
+    }
+
+    /**
+     * The one thing the script hears beyond a menu's root is the Escape of a menu that focus is parked around. It is a single listener on the window in the capture phase,
+     * so that it is heard before the Modal's, the Drawer's and the Popover's whatever order the scripts load in, and it takes the event only after every reason not to.
+     * What it does in a browser is the Showcase's to check; this pins its shape.
+     */
+    @Test
+    void theOnlyKeyboardListenerBeyondAMenusRootIsOneGuardedEscapeListenerOnTheWindow() throws IOException {
+        String js = script();
+        assertEquals(0, occurrences(js, "document.addEventListener(\"keydown\""), "no keyboard handling on the document");
+        assertEquals(1, occurrences(js, "window.addEventListener("), "one listener on the window");
+        assertTrue(js.contains("window.addEventListener(\"keydown\""), "and it is the keyboard one");
+        String listener = between(js, "window.addEventListener(\"keydown\"", "}, true);");
+        int otherKeys = listener.indexOf("if (event.key !== \"Escape\") {");
+        int prevented = listener.indexOf("event.defaultPrevented");
+        int inAMenu = listener.indexOf("path.includes(menu.root)");
+        int noOwner = listener.indexOf("if (!owner) {");
+        int prevent = listener.indexOf("event.preventDefault();");
+        int stop = listener.indexOf("event.stopPropagation();");
+        assertTrue(otherKeys >= 0 && otherKeys < prevented && prevented < noOwner && inAMenu >= 0 && inAMenu < noOwner && noOwner < prevent && prevent < stop,
+                "it acts on Escape only, and takes the event only once it is not prevented, not from inside a menu, and a menu owns it:\n" + listener);
+        assertEquals(1, occurrences(listener, "event.preventDefault();"));
+        assertEquals(1, occurrences(listener, "event.stopPropagation();"));
+        assertEquals(3, occurrences(js, "event.stopPropagation();"), "the two sites at the root and this one, and no other");
+    }
+
+    private static String between(String source, String from, String to) {
+        int start = source.indexOf(from);
+        int end = start < 0 ? -1 : source.indexOf(to, start);
+        assertTrue(start >= 0 && end > start, "expected " + from + " followed by " + to);
+        return source.substring(start, end);
+    }
+
+    private static int occurrences(String source, String text) {
+        return source.split(Pattern.quote(text), -1).length - 1;
     }
 
     // ---- the stylesheet ----

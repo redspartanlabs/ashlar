@@ -17,8 +17,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * CHARACTERIZATION: the ORIGINAL dropdown-menu.js (a byte-for-byte copy of the pre-migration script, provenance-checked below) on the legacy Tailwind markup, with trusted
  * input, next to the page's other components as they are (Modal, Drawer and Popover were already Ashlar's at that commit, and run their real scripts here). It records what
  * the component did, so the migrated script can be required to do the same ({@link DropdownMenuBehaviourTest}) wherever the migration does not deliberately correct it:
- * every shared scenario (S2 and S5 included, kept as they were; the overlay's own S6 is corrected in overlay.js, which this script does not decide), and the three
- * defects the migration corrects, which this suite pins as they were.
+ * every shared scenario (S2 included, kept as it was; the overlay's own S6 is corrected in overlay.js, which this script does not decide), and the defects corrected since:
+ * S1, S3 and S4, corrected by the migration, and S5, corrected after it, which this suite pins as they were, on the page of the other scenarios and on the composition page
+ * ({@link DropdownMenuEscapeScenarios}).
  */
 class DropdownMenuLegacyCharacterizationTest {
 
@@ -50,6 +51,9 @@ class DropdownMenuLegacyCharacterizationTest {
             String url = server.registerRaw(DropdownMenuBrowser.scenarioPage(true, scripts));
             SHARED_FAILURES.addAll(DropdownMenuScenarios.check(cdp, url, "legacy", DropdownMenuScenarios.SHARED));
             DEFECT_FAILURES.addAll(DropdownMenuScenarios.check(cdp, url, "legacy", DropdownMenuScenarios.LEGACY_FIXED));
+            String escapes = server.registerRaw(DropdownMenuEscapeScenarios.page(true, scripts));
+            SHARED_FAILURES.addAll(DropdownMenuScenarios.check(cdp, escapes, "legacy", DropdownMenuEscapeScenarios.SHARED));
+            DEFECT_FAILURES.addAll(DropdownMenuScenarios.check(cdp, escapes, "legacy", DropdownMenuEscapeScenarios.LEGACY));
             MOTION_FAILURES.addAll(DropdownMenuScenarios.reducedMotionProbe(cdp, server, true, scripts));
         }
     }
@@ -71,7 +75,7 @@ class DropdownMenuLegacyCharacterizationTest {
 
     @Test
     void theLegacyScriptDroppedInputDuringItsExitKeptAMenuOpenAfterTabAndConsumedASecondEscape() {
-        assertEquals(List.of(), DEFECT_FAILURES, "the recorded legacy defects (S1, S3, S4) no longer reproduce");
+        assertEquals(List.of(), DEFECT_FAILURES, "the recorded legacy defects (S1, S3, S4, S5) no longer reproduce");
     }
 
     @Test

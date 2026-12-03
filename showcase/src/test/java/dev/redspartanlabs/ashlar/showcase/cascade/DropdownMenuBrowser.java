@@ -382,7 +382,7 @@ final class DropdownMenuBrowser {
 
     /**
      * Runs one action. Trusted input: {@code ctrig:dd} a click on a menu's trigger, {@code citem:dd:n} a click on its n-th entry, {@code click:sel} on anything,
-     * {@code cpad:dd} on the menu's own top padding (no control there), {@code key:K} any key {@link #key} knows. {@code ftrig:dd} focuses a trigger (a script's focus, as a
+     * {@code cpad:dd} on the menu's own top padding (no control there) and {@code cpadb:dd} on its bottom padding, {@code key:K} any key {@link #key} knows. {@code ftrig:dd} focuses a trigger (a script's focus, as a
      * person tabbing to it would leave it), {@code blur} takes focus away from wherever it is. The waits are {@code wait:N}, {@code settle} (any exit, the 150ms transitions
      * and the 200ms fallback), and, on a traced menu ({@code trace:dd}), {@code entered} and {@code settled} (FloatingBrowser's).
      *
@@ -400,8 +400,9 @@ final class DropdownMenuBrowser {
                 String[] q = p[1].split(":");
                 OverlayBrowser.click(cdp, item(q[0], Integer.parseInt(q[1])));
             }
-            case "cpad" -> {
-                String xy = cdp.evaluate("(function(){var r=" + rootOf(p[1]) + ".querySelector('[data-dropdown-menu-list]').getBoundingClientRect();return (r.left+r.width/2)+','+(r.top+2)})()");
+            case "cpad", "cpadb" -> {
+                String y = p[0].equals("cpad") ? "(r.top+2)" : "(r.bottom-2)";
+                String xy = cdp.evaluate("(function(){var r=" + rootOf(p[1]) + ".querySelector('[data-dropdown-menu-list]').getBoundingClientRect();return (r.left+r.width/2)+','+" + y + "})()");
                 OverlayBrowser.clickAt(cdp, Double.parseDouble(xy.split(",")[0]), Double.parseDouble(xy.split(",")[1]));
             }
             case "key" -> key(cdp, p[1]);
