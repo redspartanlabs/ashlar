@@ -3,6 +3,7 @@ package dev.redspartanlabs.ashlar.showcase.cascade;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -41,8 +42,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * difference matches one of those measured patterns exactly ({@link TablePixelNoiseEnvelopes}) gets ONE retry after the whole first pass, in a fresh browser that replays its block up to
  * it, judged by the same {@link PixelPolicy} ({@link TablePixelRetry}). At most two comparisons per run are retried; a third such rejection fails the run's budget. A comparison that
  * passes on its retry is reported as unstable with both captures, never silently; every other rejection fails as before. The first pass itself is unchanged.
+ *
+ * <p>Every browser this suite opens, for the comparisons, the retry replays and the controls, is a {@link #pixelBrowser}: the harness's browser with {@value #RASTER_FLAG} (issue #34).
+ * Measured on the CI runner (Linux, Chrome 158), 62 of 7575 captures with the default command differed from the picture the same case gave with the switch, mostly the clear-selection button
+ * hovered or focused and the hovered sort button; with the switch 0 of 7575 differed, and none of the broken renderings tried was accepted. Chrome redrawing only part of an already
+ * rasterized tile after a state is forced is the likely cause; Chrome's internals were not traced, and a measurement of zero is no promise for later runs. The switch is this suite's only:
+ * every other suite's browser is unchanged, and so are the comparison, its policies, the noise envelopes and the retry. What it gives up: a difference that only Chrome's partial redraw
+ * would show is not exercised here.
  */
 class TablePixelTest {
+
+    /** The one switch the browsers of this suite have beyond the harness's own (see the class comment). */
+    static final String RASTER_FLAG = "--disable-partial-raster";
+
+    /** A browser for pixel captures of the Table family. Every browser this suite opens comes from here. */
+    static DevToolsSession pixelBrowser(Path chrome) throws Exception {
+        return DevToolsSession.withStartupFlag(chrome, RASTER_FLAG);
+    }
 
     /** Cases per browser: at most twice this many pages in one session (a browser asked for sixty or more screenshots in one session has not shut down cleanly here). */
     static final int CHUNK = 12;
@@ -124,7 +140,7 @@ class TablePixelTest {
         TablePixelNoiseEnvelopes.Mode mode = count ? TablePixelNoiseEnvelopes.Mode.WITH_TAILWIND : TablePixelNoiseEnvelopes.Mode.TAILWIND_FREE;
         for (int from = 0; from < fields.size(); from += CHUNK) {
             List<TableParityTest.Field> chunk = fields.subList(from, Math.min(fields.size(), from + CHUNK));
-            try (DevToolsSession cdp = new DevToolsSession(session.chrome().executable())) {
+            try (DevToolsSession cdp = pixelBrowser(session.chrome().executable())) {
                 for (int position = 0; position < chunk.size(); position++) {
                     TableParityTest.Field f = chunk.get(position);
                     String migratedBody = f.markup();
@@ -163,7 +179,7 @@ class TablePixelTest {
                                                UnaryOperator<String> migratedPage) throws Exception {
         ParityConfigs.Config config = ParityConfigs.get(spec.configId());
         List<TableParityTest.Field> chunk = fields.subList(spec.blockStart(), Math.min(fields.size(), spec.blockStart() + CHUNK));
-        try (DevToolsSession cdp = new DevToolsSession(session.chrome().executable())) {
+        try (DevToolsSession cdp = pixelBrowser(session.chrome().executable())) {
             Picture legacy = null;
             Picture migrated = null;
             for (int position = 0; position <= spec.position(); position++) {
@@ -227,7 +243,7 @@ class TablePixelTest {
             String migratedBody = f.markup();
             String legacyBody = new IconLegacyMarkup().rewrite(new TableLegacyMarkup().rewrite(migratedBody));
             String migratedPage = singlePage(List.of(ParityFrames.APP), config, migratedBody, null);
-            try (DevToolsSession cdp = new DevToolsSession(session.chrome().executable())) {
+            try (DevToolsSession cdp = pixelBrowser(session.chrome().executable())) {
                 Picture legacy = picture(cdp, server.registerRaw(singlePage(List.of(ParityFrames.generated("table-oracle.css")), config, legacyBody, null)), f);
                 for (Map.Entry<String, String> m : broken.entrySet()) {
                     Picture picture = picture(cdp, server.registerRaw(migratedPage.replace("</head>", "<style>" + m.getValue() + "</style></head>")), f);
@@ -261,7 +277,7 @@ class TablePixelTest {
             ParityConfigs.Config light = ParityConfigs.get("light/none");
             ParityConfigs.Config dark = ParityConfigs.get("dark/none");
             String field = "<div data-field=\"c1\">" + TableBrowser.marked(TableBrowser.table(TableBrowser.o("selectable", true, "selected", List.of(0, 1)))) + "</div>";
-            try (DevToolsSession cdp = new DevToolsSession(session.chrome().executable())) {
+            try (DevToolsSession cdp = pixelBrowser(session.chrome().executable())) {
                 String page = singlePage(List.of(ParityFrames.APP), light, field, null);
                 cdp.navigate(server.registerRaw(page));
                 controlOriginal = shot(cdp, "c1");
