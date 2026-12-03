@@ -125,6 +125,22 @@
   `contenteditable` region and a scrollable region with nothing focusable in
   it are not Tab stops of the trap; and Safari's default of not moving Tab to
   links is not taken into account.
+- Escape no longer goes dead, or to the wrong layer, when focus is not inside
+  an open Dropdown Menu. It used to leave the menu open after a click on the
+  menu's own padding or after focus was taken away; inside a Modal or Drawer
+  that left Escape closing neither, and inside a Popover it closed the Popover
+  around the menu first. Now a press on a part of the menu that takes no focus
+  leaves focus where it was; while focus is nowhere or on an element around the
+  menu, the next Escape closes the menu, only the menu, and brings focus back
+  to its trigger without scrolling; a menu closes, leaving focus where it went,
+  when focus moves to any other element (on the press, for a focusable control
+  clicked outside it); a menu that is no longer on screen no longer keeps an
+  enclosing Modal from closing; and a menu behind the Modal or Drawer on top
+  leaves the Escape to it. For this, `dropdown-menu.js` listens for Escape on
+  `window` in the capture phase, so a listener below `window` does not see an
+  Escape taken that way. Known limitation: a menu opened by a script while
+  focus stays on another control does not receive Escape. Verified in
+  Chromium-based headless Chrome only.
 
 ### Removed
 

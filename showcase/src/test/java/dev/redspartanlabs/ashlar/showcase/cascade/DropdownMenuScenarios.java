@@ -99,17 +99,11 @@ final class DropdownMenuScenarios {
                     e(5, "dd:pm", "closed"), e(5, "pop", "open"), e(5, "hash", "#b"), e(5, "active", "trigger:pm")),
             s("a click outside a Popover closes its menu and the Popover", List.of("click:#pop", "wait:250", "ctrig:pm", "wait:250", "click:#text", "settle"),
                     e(5, "dd:pm", "closed"), e(5, "pop", "closed")),
-            // Kept as they were (S2, S5): recorded, not endorsed as a future contract. Each is a follow-up of its own.
+            // Kept as they were (S2): recorded, not endorsed as a future contract. A follow-up of its own.
             s("kept (S2): after a mouse open, ArrowDown on the trigger leaves focus on it", List.of("ctrig:m1", "wait:250", "key:ArrowDown", "wait:100"),
                     e(3, "dd:m1", "open"), e(3, "active", "trigger:m1")),
             s("kept (S2): after a mouse open, Enter on the trigger neither enters nor closes the menu", List.of("ctrig:m1", "wait:250", "key:Enter", "wait:250"),
                     e(3, "dd:m1", "open"), e(3, "active", "trigger:m1")),
-            s("kept (S5): with focus outside the menu (a click on its own padding), Escape leaves it open",
-                    List.of("ctrig:m1", "wait:250", "cpad:m1", "wait:100", "key:Escape", "settle"),
-                    e(3, "active", "body"), e(5, "dd:m1", "open")),
-            s("kept (S5): inside a Modal, with focus taken away, Escape closes neither the menu nor the Modal",
-                    List.of("click:#openmo", "wait:400", "ctrig:md", "wait:250", "blur", "key:Escape", "settle"),
-                    e(6, "dd:md", "open"), e(6, "ov:mo", "shown")),
             // S6, the overlay's own focus defect, is corrected in overlay.js (FocusTrapScenarios states it in full). These four recorded it while it was kept; they now state the
             // containment the overlay owes, the same for the legacy and the migrated Dropdown Menu script, since neither decides where an overlay's Tab goes.
             s("an overlay keeps focus (S6): Tab from a Modal's last tabbable control wraps past a visible link out of the Tab order",
@@ -125,7 +119,12 @@ final class DropdownMenuScenarios {
             s("an overlay keeps focus (S6): inside a Drawer, Tab from an open Dropdown Menu's trigger wraps to the Drawer's first control", S6_MENU_DRAWER,
                     e(3, "dd:rd", "open"), e(5, "active", "close:dr"), e(5, "ov:dr", "shown")));
 
-    // ---------------------------------------------------------------- the three corrections: the same sequences, the legacy outcome and the corrected one
+    // ---------------------------------------------------------------- the corrections: the same sequences, the legacy outcome and the corrected one
+
+    // S5, the two sequences on this page; where else a menu can be is DropdownMenuEscapeScenarios'. The corrected Modal sequence goes on to a second Escape.
+    private static final List<String> S5_PADDING = List.of("ctrig:m1", "wait:250", "cpad:m1", "wait:100", "key:Escape", "settle");
+    private static final List<String> S5_MODAL = List.of("click:#openmo", "wait:400", "ctrig:md", "wait:250", "blur", "key:Escape", "settle");
+    private static final List<String> S5_MODAL_ON = List.of("click:#openmo", "wait:400", "ctrig:md", "wait:250", "blur", "key:Escape", "settle", "key:Escape", "settle");
 
     // S1 and S4 wait on what the page shows (DropdownMenuBrowser.perform): the second input comes once the menu's exit is visibly under way. Each corrected scenario that
     // reopens a fading menu states which ending its old close took (exit=cleared: the reversed fade's transitionend), so a run whose scheduling took the other path fails as
@@ -170,7 +169,9 @@ final class DropdownMenuScenarios {
             s("legacy (S4): inside a Drawer, a second Escape while the menu fades out is consumed by it", S4_DRAWER, e(7, "dd:rd", "closed"), e(8, "ov:dr", "shown")),
             s("legacy (S4): inside a Popover, a second Escape while the menu fades out is consumed by it", S4_POPOVER, e(7, "dd:pm", "closed"), e(7, "pop", "open")),
             s("legacy (S4): inside a Modal, two Escapes in one task close only the menu", S4_MODAL_ONE_TASK, e(6, "dd:md", "closed"), e(6, "ov:mo", "shown")),
-            s("legacy (S4): inside a Popover, two Escapes in one task close only the menu", S4_POPOVER_ONE_TASK, e(6, "dd:pm", "closed"), e(6, "pop", "open")));
+            s("legacy (S4): inside a Popover, two Escapes in one task close only the menu", S4_POPOVER_ONE_TASK, e(6, "dd:pm", "closed"), e(6, "pop", "open")),
+            s("legacy (S5): with focus outside the menu (a click on its own padding), Escape leaves it open", S5_PADDING, e(3, "active", "body"), e(5, "dd:m1", "open")),
+            s("legacy (S5): inside a Modal, with focus taken away, Escape closes neither the menu nor the Modal", S5_MODAL, e(6, "dd:md", "open"), e(6, "ov:mo", "shown")));
 
     static final List<Scenario> FIXED = List.of(
             s("S1: a click on the trigger while the menu fades out reopens it", S1_CLICK,
@@ -202,7 +203,11 @@ final class DropdownMenuScenarios {
             s("S4: inside a Drawer, a second Escape while the menu fades out closes the Drawer", S4_DRAWER, e(7, "dd:rd", "closed"), e(8, "ov:dr", "hidden")),
             s("S4: inside a Popover, a second Escape while the menu fades out closes the Popover", S4_POPOVER, e(7, "dd:pm", "closed"), e(7, "pop", "closed")),
             s("S4: inside a Modal, two Escapes in one task close the menu and then the Modal", S4_MODAL_ONE_TASK, e(6, "dd:md", "closed"), e(6, "ov:mo", "hidden")),
-            s("S4: inside a Popover, two Escapes in one task close the menu and then the Popover", S4_POPOVER_ONE_TASK, e(6, "dd:pm", "closed"), e(6, "pop", "closed")));
+            s("S4: inside a Popover, two Escapes in one task close the menu and then the Popover", S4_POPOVER_ONE_TASK, e(6, "dd:pm", "closed"), e(6, "pop", "closed")),
+            s("S5: a press on the menu's own padding leaves focus on its trigger, and Escape closes the menu", S5_PADDING, e(3, "active", "trigger:m1"), e(3, "dd:m1", "open"),
+                    e(5, "dd:m1", "closed"), e(5, "active", "trigger:m1")),
+            s("S5: inside a Modal, with focus taken away, the first Escape closes only the menu and the second the Modal", S5_MODAL_ON, e(6, "dd:md", "closed"),
+                    e(6, "ov:mo", "shown"), e(6, "active", "trigger:md"), e(8, "ov:mo", "hidden")));
 
     // ---------------------------------------------------------------- the stale-close guards, each path on its own, independent of scheduling
 
