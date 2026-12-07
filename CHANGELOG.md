@@ -141,6 +141,16 @@
   Escape taken that way. Known limitation: a menu opened by a script while
   focus stays on another control does not receive Escape. Verified in
   Chromium-based headless Chrome only.
+- A Popover inside a Modal or a Drawer no longer closes when its plain text or its
+  padding is pressed. The press moves focus to the dialog or panel around the
+  Popover, and `popover.js` read that as focus leaving; on a plain page focus goes
+  nowhere and the Popover stayed open. A press inside the Popover is now never
+  taken as focus leaving, so its text can be selected, and the next Escape closes
+  only the Popover (and the one after it the Modal or Drawer) instead of the whole
+  overlay. Pressing outside, Tab and Shift+Tab out of the Popover, and a script
+  moving focus away still close it. The press is recognized by its `mousedown`
+  (a touch tap makes one too), in the capture phase, and is not prevented.
+  Verified in Chromium-based headless Chrome only; touch was emulated.
 
 ### Removed
 

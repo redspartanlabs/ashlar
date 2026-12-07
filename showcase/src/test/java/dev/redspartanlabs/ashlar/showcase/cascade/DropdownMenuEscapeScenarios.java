@@ -245,9 +245,13 @@ final class DropdownMenuEscapeScenarios {
             s("legacy (S5): in a page Popover, after a press on the padding, Escape closes the Popover around the menu first",
                     then(PAGE_POPOVER, "cpad:pm", "wait:100", "key:Escape", "settle"),
                     e(5, "active", "body"), e(7, "pop:ppt", "closed"), e(7, "dd:pm", "hidden")),
-            s("legacy (S5): in a Popover in a Modal, a press on the padding closes the Popover, and the Modal then ignores Escape with no menu on screen",
+            // The legacy menu does not hold the press, so focus goes to the dialog around the Popover. That press used to close the Popover as well (popover.js read the
+            // focus moving to the dialog as leaving, issue #45); the Popover now stays open, and the first Escape closes it instead. What this scenario is for is unchanged: the
+            // legacy menu is left expanded, off screen, and the Modal leaves it the Escape, so the Modal ignores them.
+            s("legacy (S5): in a Popover in a Modal, a press on the padding leaves focus on the dialog, the first Escape closes the Popover and strands the menu, and the Modal then ignores Escape with no menu on screen",
                     then(DEEP, "cpad:pim", "wait:250", "key:Escape", "settle", "key:Escape", "settle"),
-                    e(7, "pop:inpop", "closed"), e(7, "dd:pim", "hidden"), e(11, "dd:pim", "hidden"), e(11, "ov:pmo", "shown")),
+                    e(7, "pop:inpop", "open"), e(7, "dd:pim", "open"), e(7, "active", "panel:pmo"), e(9, "pop:inpop", "closed"), e(9, "dd:pim", "hidden"),
+                    e(11, "dd:pim", "hidden"), e(11, "ov:pmo", "shown")),
             s("legacy (S5): in a Modal, after a press on the padding, Tab leaves the menu open and Escape dead",
                     then(MODAL, "cpad:mo1", "wait:100", "key:Tab", "settle", "key:Escape", "settle"),
                     e(7, "dd:mo1", "open"), e(9, "dd:mo1", "open"), e(9, "ov:one", "shown")),

@@ -77,7 +77,7 @@ class FloatingMutationTest {
             new Mutant("PM2", "popover.js", "Escape does not give focus back", "            close(true);", "            close(false);",
                     List.of("Escape closes the popover from inside it"), List.of()),
             new Mutant("PM3", "popover.js", "focus going nowhere closes it", "if (opened && movingTo && !root.contains(movingTo)) {", "if (opened && !root.contains(movingTo)) {",
-                    List.of("a click on plain text inside the surface"), List.of()),
+                    List.of(), List.of("popover-blur")),
             new Mutant("PM4", "popover.js", "aria-expanded is not set when it opens", "anchor.setAttribute(\"aria-expanded\", \"true\");",
                     "anchor.setAttribute(\"aria-expanded\", \"false\");", List.of("a popover opens on a click"), List.of()),
             new Mutant("PM5", "popover.js", "no new nudge when the window is resized", "    window.addEventListener(\"resize\", () => {\n        if (opened) {",
@@ -111,7 +111,8 @@ class FloatingMutationTest {
             Map.entry("TM10", List.of("smooth reopen | no style is written on the bubble when it comes back")),
             Map.entry("PM1", List.of("a click on a control inside the surface keeps the popover open | step 3 (wait:250) pop:pp1: expected open")),
             Map.entry("PM2", List.of("gives focus back to its trigger | step 4 (settle) active: expected pp1")),
-            Map.entry("PM3", List.of("(focus goes nowhere) keeps the popover open | step 3 (wait:250) pop:pp1: expected open")),
+            Map.entry("PM3", List.of("K8: on a plain page, a script taking focus away from the popover's control (focus goes nowhere) keeps the popover open | step 5 (wait:250) pop:pg-t: expected open",
+                    "K9: in a Modal, a script taking focus away from the popover's control (focus goes nowhere) keeps the popover open | step 7 (wait:250) pop:md-t: expected open")),
             Map.entry("PM4", List.of("a popover opens on a click and closes on a second one, and focus stays on its trigger | step 1 (wait:250) pop:pp1: expected open")),
             Map.entry("PM5", List.of("nudge | the popover is moved again, 8px inside the new edge: expected true")),
             Map.entry("PM6", List.of("Enter opens the popover, Space closes it | step 4 (settle) pop:pp2: expected closed")),
@@ -147,6 +148,21 @@ class FloatingMutationTest {
         return chosen;
     }
 
+    /**
+     * PM3's checks: a script taking focus away from a control of the open popover, so that it goes nowhere, on a plain page and in a Modal (K8, K9 of
+     * {@link PopoverPressScenarios}, on their own page and at their own size). A click on plain text sends focus nowhere too, but popover.js now holds a press inside it and
+     * returns before it asks where the focus went, so the click check of {@link FloatingScenarios} no longer tells PM3's mutation from the script: only focus that goes
+     * nowhere with no press about it reaches the guard.
+     */
+    private static List<String> popoverBlur(DevToolsSession cdp, CascadeFixtureServer server, String base) throws Exception {
+        OverlayBrowser.viewport(cdp, 900, 700);
+        try {
+            return PopoverPressScenarios.check(cdp, server.registerRaw(PopoverPressScenarios.page(false, base)), "popover-blur", PopoverPressScenarios.named(List.of("K8:", "K9:")));
+        } finally {
+            OverlayBrowser.viewport(cdp, 1000, 800);
+        }
+    }
+
     private static List<String> checks(DevToolsSession cdp, CascadeFixtureServer server, String base, String where, List<String> scenarioPrefixes, List<String> probes)
             throws Exception {
         List<String> found = new ArrayList<>();
@@ -157,6 +173,7 @@ class FloatingMutationTest {
                 case "nudge" -> FloatingScenarios.nudgeProbe(cdp, server, false, base);
                 case "smooth" -> FloatingScenarios.smoothReopenProbe(cdp, server, base);
                 case "race" -> FloatingScenarios.raceFailures(FloatingScenarios.popoverRaceProbe(cdp, server, false, base));
+                case "popover-blur" -> popoverBlur(cdp, server, base);
                 default -> throw new IllegalArgumentException(probe);
             });
         }

@@ -235,8 +235,33 @@ function initPopover(root) {
     // in particular - which is what a click on plain text inside the
     // surface looks like - and closing then would rip the popover away
     // mid-interaction.
+    //
+    // That null only holds on a plain page. Inside a Modal or a Drawer (or
+    // any focusable ancestor) the same press moves focus to the nearest
+    // focusable ancestor, and that ancestor is outside the root, so the
+    // handler would read a press on the popover's own text or padding as
+    // the focus leaving. A mouse press inside the root is therefore never a
+    // departure. The browser moves focus in the default action of
+    // `mousedown`, after the event has been dispatched and in the same task,
+    // so the flag is set on the way down (capture, so nothing inside can
+    // stop it) and cleared by the next task. Focus that moves later - Tab,
+    // or a script - is judged as before. `mousedown` rather than
+    // `pointerdown` because touch focuses on the compatibility `mousedown`,
+    // after a `pointerdown` flag has already been cleared. The press itself
+    // is left alone (no preventDefault) so text can still be selected.
+    let pressedInside = false;
+    root.addEventListener("mousedown", () => {
+        pressedInside = true;
+        window.setTimeout(() => {
+            pressedInside = false;
+        }, 0);
+    }, true);
+
     root.addEventListener("focusout", (event) => {
         const movingTo = event.relatedTarget;
+        if (pressedInside) {
+            return;
+        }
         if (opened && movingTo && !root.contains(movingTo)) {
             close(false);
         }
