@@ -342,6 +342,9 @@ function initToast(toast, { removeOnDismiss }) {
     toast.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && toast.querySelector("[data-toast-close]")) {
             event.preventDefault();
+            // This Escape is the toast's. Without this it would also reach overlay.js's
+            // document listener and close a Modal or Drawer the toast was shown over.
+            event.stopPropagation();
             dismiss();
         }
     });

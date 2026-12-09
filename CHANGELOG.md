@@ -170,6 +170,15 @@
   moving focus away still close it. The press is recognized by its `mousedown`
   (a touch tap makes one too), in the capture phase, and is not prevented.
   Verified in Chromium-based headless Chrome only; touch was emulated.
+- Escape on a focused Toast over an open Modal or Drawer dismisses only the toast.
+  It used to close the overlay in the same keypress, because `toast.js` did not
+  stop the event and `overlay.js` handled it too. Only an Escape the toast handles
+  (focus inside a toast that has a close button) is stopped; for a toast without a
+  close button, or with focus elsewhere, Escape still reaches the overlay. Focus
+  moves as before (to the next open toast, or back to where it was), so a second
+  Escape closes the overlay once focus is back inside it. A toast that dismisses
+  itself no longer lets that keydown reach listeners above the toast region, with
+  or without an overlay. Verified in Chromium-based headless Chrome only.
 
 ### Removed
 
