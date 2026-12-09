@@ -153,7 +153,7 @@ class DropdownMenuMutationTest {
                     "Shift+Tab from an entry inside a Modal closes the menu, focus going back to the trigger | step 6 (settle) dd:md: expected closed",
                     "Shift+Tab from an entry inside a Drawer closes the menu, focus going back to the trigger | step 6 (settle) dd:rd: expected closed")),
             Map.entry("DM19", List.of("S5: in a Drawer, a press on the menu's padding leaves focus on the trigger, and Escape closes the menu, then the Drawer | step 5 (wait:100) active: expected trigger:dr",
-                    "S5: in a Popover in a Modal, a press on the padding keeps all three, and each Escape closes one | step 7 (wait:250) pop:inpop: expected open")),
+                    "S5: in a Popover in a Modal, a press on the padding keeps all three, and each Escape closes one | step 7 (wait:250) active: expected trigger:pim")),
             Map.entry("DM20", List.of("S5: on the page, with focus taken away, Escape closes the menu, gives focus back to the trigger and goes no further | step 4 (settle) dd:sa: expected closed",
                     "S5: inside a Modal, with focus taken away, the first Escape closes only the menu and the second the Modal | step 6 (settle) dd:md: expected closed")),
             Map.entry("DM21", List.of("S5: focus moved to another control closes the menu and stays there, and Escape closes the Modal | step 5 (settle) dd:mo1: expected closed",
