@@ -38,11 +38,13 @@ function updateToggleButton(button) {
     const darkIcon = button.querySelector("[data-theme-toggle-icon-dark]");
     const label = button.querySelector("[data-theme-toggle-label]");
 
+    // The `hidden` attribute, not a class: the wrapper's own stylesheet
+    // (components/theme-toggle.css) hides it, with or without Tailwind.
     if (lightIcon) {
-        lightIcon.classList.toggle("hidden", isDark);
+        lightIcon.hidden = isDark;
     }
     if (darkIcon) {
-        darkIcon.classList.toggle("hidden", !isDark);
+        darkIcon.hidden = !isDark;
     }
     if (label) {
         label.textContent = isDark ? "Dark" : "Light";

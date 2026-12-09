@@ -81,6 +81,25 @@
   `scale-*` and `rotate-180` classes). Code that read those classes to tell
   whether a menu is open should read `hidden`, `data-state`, or the trigger's
   `aria-expanded`.
+- Theme Toggle is styled by Ashlar's own CSS (`components/theme-toggle.css`)
+  instead of Tailwind utility classes. Its template parameter (`id`), markup
+  structure, `aria-pressed`, `data-theme-toggle*` hooks, the theme it shows and
+  stores, its following of the system color scheme when nothing is stored,
+  keyboard and focus behavior, and 150ms color transition are unchanged; the
+  two icon wrappers and the label now carry `ash-theme-toggle__icon` and
+  `ash-theme-toggle__label`, and the icons use `ash-icon--sm`. It was compared
+  against its previous Tailwind rendering in headless Chrome, in all 22
+  showcase configurations, with Tailwind present and removed: computed styles,
+  motion, skin hooks, and pixels (exactly), and its behavior was run side by
+  side with the previous script on the same trusted input. The button now owns
+  its drop shadow in `--ash-theme-toggle-shadow`, so each showcase skin
+  flattens it with one rule on `.ash-theme-toggle` (it used to reach
+  Tailwind's `shadow-sm` class), as for Button, Toggle and Dropdown Menu.
+- The Theme Toggle's icon visibility is no longer expressed with a class.
+  `theme.js` sets and clears the `hidden` attribute on the two icon wrappers
+  (it used to toggle the `hidden` class), and the dark icon's wrapper is
+  rendered with `hidden`. Code that read the `hidden` class on those wrappers
+  should read the `hidden` attribute instead.
 
 ### Fixed
 

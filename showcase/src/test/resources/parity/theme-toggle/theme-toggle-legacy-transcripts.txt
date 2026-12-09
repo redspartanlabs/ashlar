@@ -1,0 +1,51 @@
+## a mouse click flips the theme, stores it, and every toggle follows
+none	theme=light;stored=null;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=body;fv=false;
+click:#tt-a	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-a;fv=false;
+click:#tt-a	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-a;fv=false;
+click:#tt-b	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-b;fv=false;
+click:#tt-a	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-a;fv=false;
+## the keyboard: Tab reaches each toggle with a visible focus, Enter and Space flip the theme and focus stays
+none	theme=light;stored=null;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=body;fv=false;
+focus:before	theme=light;stored=null;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=before;fv=false;
+key:Tab	theme=light;stored=null;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-a;fv=true;
+key:Enter	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-a;fv=true;
+key:Space	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-a;fv=true;
+key:Tab	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-b;fv=true;
+key:Space	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-b;fv=true;
+key:Tab	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=after;fv=true;
+key:Shift+Tab	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-b;fv=true;
+key:Enter	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-b;fv=true;
+## a stored dark theme is shown by every toggle at load
+none	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=body;fv=false;
+click:#tt-b	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-b;fv=false;
+click:#tt-a	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-a;fv=false;
+## with nothing stored the toggles show the system's dark scheme and follow it live
+none	theme=dark;stored=null;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=body;fv=false;
+media:light	theme=light;stored=null;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=body;fv=false;
+media:dark	theme=dark;stored=null;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=body;fv=false;
+click:#tt-a	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-a;fv=false;
+media:light	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-a;fv=false;
+media:dark	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-a;fv=false;
+## an explicit stored choice beats the system scheme, at load and afterwards
+none	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=body;fv=false;
+media:light	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=body;fv=false;
+media:dark	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=body;fv=false;
+click:#tt-b	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-b;fv=false;
+media:light	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-b;fv=false;
+## a stored value that is not a theme is ignored, so the system scheme decides
+none	theme=dark;stored=blue;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=body;fv=false;
+media:light	theme=light;stored=blue;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=body;fv=false;
+click:#tt-a	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-a;fv=false;
+media:light	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-a;fv=false;
+## blocked storage never breaks the page: toggling works, nothing is kept, the system scheme is still followed
+none	theme=light;stored=ERR;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=body;fv=false;
+click:#tt-a	theme=dark;stored=ERR;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-a;fv=false;
+key:Space	theme=light;stored=ERR;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-a;fv=true;
+media:dark	theme=dark;stored=ERR;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-a;fv=true;
+media:light	theme=light;stored=ERR;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-a;fv=true;
+## a click on the label text or on the icon is a click on the button
+none	theme=light;stored=null;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=body;fv=false;
+click:#tt-a [data-theme-toggle-label]	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-a;fv=false;
+click:#tt-a [data-theme-toggle-icon-dark] svg	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-a;fv=false;
+click:#tt-a [data-theme-toggle-icon-light] svg	theme=dark;stored=dark;a=true|Dark|hidden|shown;b=true|Dark|hidden|shown;active=tt-a;fv=false;
+click:#tt-b [data-theme-toggle-icon-dark]	theme=light;stored=light;a=false|Light|shown|hidden;b=false|Light|shown|hidden;active=tt-b;fv=false;

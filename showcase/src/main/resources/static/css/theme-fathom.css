@@ -351,6 +351,11 @@
     --ash-dropdown-menu-trigger-shadow: 0 0 #0000;
 }
 
+/* A Theme Toggle owns its drop shadow in --ash-theme-toggle-shadow rather than through a Tailwind shadow class, so the rule above no longer reaches it. */
+[data-skin="fathom"] .ash-theme-toggle {
+    --ash-theme-toggle-shadow: 0 0 #0000;
+}
+
 /* L1 - raised. The working surfaces of a page. */
 [data-skin="fathom"] :is([data-card], [data-stat-card], [data-table], section.border) {
     box-shadow: var(--fathom-l1);

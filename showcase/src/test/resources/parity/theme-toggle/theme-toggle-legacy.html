@@ -1,0 +1,8 @@
+<!doctype html>
+<!-- TEST-ONLY. The PRE-MIGRATION Tailwind class strings of Theme Toggle, read verbatim from theme-toggle.jte at commit fe5c359 (the commit before the Theme Toggle migration). The
+     dark icon's wrapper carried the Tailwind `hidden` class (theme.js toggled it), the light icon's wrapper carried none, and both icons were given `h-4 w-4` through the Icon
+     component's `classes` parameter (which renders them after `ash-icon`). It is never served. Tailwind compiles this file (see theme-toggle-oracle-entry.css and
+     theme-toggle-legacy-scoped-entry.css) so the legacy rendering stays reproducible, and the tests read the class strings back out of it: one source of truth for what "legacy" means. -->
+<span data-legacy-role="button" class="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"></span>
+<span data-legacy-role="icon-hidden" class="hidden"></span>
+<span data-legacy-role="icon" class="h-4 w-4"></span>

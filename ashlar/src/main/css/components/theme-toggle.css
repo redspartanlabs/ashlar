@@ -1,0 +1,89 @@
+/* ash-theme-toggle: the button that flips the page between the light and the dark theme (theme.js). The theme itself is not the component's: it is the data-theme
+   attribute on the root element, which theme.js sets and an inline script in the page's head sets before first paint.
+
+   Classes       ash-theme-toggle          the button (data-theme-toggle): its border, background, text, drop shadow and keyboard focus ring
+                 ash-theme-toggle__icon    the wrapper of one of the two icons (data-theme-toggle-icon-light, data-theme-toggle-icon-dark)
+                 ash-theme-toggle__label   the wrapper of the visible word, "Light" or "Dark" (data-theme-toggle-label)
+                 The icon and the label wrappers declare nothing of their own beyond hiding: their class is what gives them the box-sizing the Ashlar base layer gives every
+                 ash- element (Tailwind's preflight gave it to every element), so the button lays out the same with or without Tailwind.
+   Properties    --ash-theme-toggle-bg          the button's background, and --ash-theme-toggle-bg-hover the same under a hovering pointer
+                 --ash-theme-toggle-border      its border color
+                 --ash-theme-toggle-fg          its text color (the icons follow it: they stroke currentColor)
+                 --ash-theme-toggle-ring        its keyboard focus ring
+                 --ash-theme-toggle-shadow      its drop shadow, drawn under the focus ring (see Hooks)
+                 --ash-theme-toggle-leading     its line height, calc(1.25 / 0.875) (Tailwind's text-sm). A property rather than a literal, as in Badge: a CSS minifier folds a
+                                                literal quotient into a rounded number, and leaves a custom property alone.
+                 Set on the button. A customization surface: an inline style, an unlayered rule or a rule in a layer above ash.components.
+
+   State         aria-pressed on the button is "true" while the theme is dark; theme.js sets it, the visible word and the icons together. The wrapper of the icon that does not
+                 apply carries the hidden attribute (display: none). Nothing is styled from aria-pressed: the icons and the word are what change.
+
+   Hooks         The button's drop shadow was Tailwind's shadow-sm, which every showcase skin neutralized through that class; the button now owns it in --ash-theme-toggle-shadow, so a
+                 skin neutralizes it with [data-skin="x"] .ash-theme-toggle { --ash-theme-toggle-shadow: 0 0 #0000 }. data-theme-toggle stays the hook for a skin's other rules (the
+                 Civic masthead restyles it through that attribute).
+
+   Motion        The colors fade for 150ms with the standard ease, as Tailwind's transition-colors did. There is no reduced-motion rule: there was none.
+
+   Color         The palette variables with the exact Tailwind v4 value as the fallback. White, a slate-300 border, slate-700 text, slate-50 under a hovering pointer, a blue-500 focus ring
+                 offset by 2px of white; in dark mode slate-800, slate-600, slate-200, slate-700 under a hovering pointer (the ring offset stays white, as it was). Dark mode follows
+                 data-theme="dark" with the zero-specificity :where() form the Tailwind dark: variant used. The hover rule sits inside @media (hover: hover), as Tailwind's hover: variant
+                 did, so a touch screen has no stuck hover.
+
+   Self-contained: nothing here relies on Tailwind's preflight. The button states its margin, border, padding, font, letter spacing, text transform and appearance (a <button> has
+   the browser's own otherwise). The sizes are what Tailwind's px-3 (0.75rem), py-2 (0.5rem), gap-2 (0.5rem), rounded-md (--radius-md, 0.375rem) and text-sm (0.875rem, line-height
+   1.25 / 0.875) were; a skin that sets --radius-md reshapes the button as it always did. The component adds no global rule. */
+
+.ash-theme-toggle {
+  --ash-theme-toggle-bg: var(--color-white, #fff);
+  --ash-theme-toggle-bg-hover: var(--color-slate-50, oklch(98.4% 0.003 247.858));
+  --ash-theme-toggle-border: var(--color-slate-300, oklch(86.9% 0.022 252.894));
+  --ash-theme-toggle-fg: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+  --ash-theme-toggle-ring: var(--color-blue-500, oklch(62.3% 0.214 259.815));
+  --ash-theme-toggle-shadow: 0 1px 3px 0 #0000001a, 0 1px 2px -1px #0000001a;
+  --ash-theme-toggle-leading: calc(1.25 / 0.875);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  border: 1px solid var(--ash-theme-toggle-border);
+  border-radius: var(--ash-radius-md);
+  background-color: var(--ash-theme-toggle-bg);
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: var(--ash-theme-toggle-leading);
+  font-weight: var(--font-weight-medium, 500);
+  letter-spacing: inherit;
+  color: var(--ash-theme-toggle-fg);
+  text-transform: none;
+  box-shadow: var(--ash-theme-toggle-shadow);
+  appearance: button;
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ash-theme-toggle:where([data-theme="dark"], [data-theme="dark"] *) {
+  --ash-theme-toggle-bg: var(--color-slate-800, oklch(27.9% 0.041 260.031));
+  --ash-theme-toggle-bg-hover: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+  --ash-theme-toggle-border: var(--color-slate-600, oklch(44.6% 0.043 257.281));
+  --ash-theme-toggle-fg: var(--color-slate-200, oklch(92.9% 0.013 255.508));
+}
+
+@media (hover: hover) {
+  .ash-theme-toggle:hover {
+    background-color: var(--ash-theme-toggle-bg-hover);
+  }
+}
+
+.ash-theme-toggle:focus {
+  outline-style: none;
+}
+
+.ash-theme-toggle:focus-visible {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ash-theme-toggle-ring), var(--ash-theme-toggle-shadow);
+}
+
+.ash-theme-toggle__icon[hidden] {
+  display: none;
+}
