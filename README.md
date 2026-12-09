@@ -97,21 +97,29 @@ AshlarAssets.basePath(contextPath + "/ashlar");
 ### Styling
 
 Ashlar has two kinds of styling, because the migration from Tailwind to Ashlar's
-own CSS is not finished:
+own CSS is not finished. How much of it is done depends on the version:
 
-- **Ashlar's own CSS** covers the CSS foundation and five components: Badge,
-  Alert, Divider, Progress and Empty State. Their rules do not depend on
-  Tailwind utility classes or on Tailwind's CSS being present. They can read
-  Tailwind theme variables when available and fall back to fixed values
-  otherwise (see [Compatibility](#compatibility-with-earlier-versions) for what
-  that does and does not mean).
-- **Tailwind CSS** still styles the other 56 components. They use Tailwind
-  utility classes, and your own Tailwind build generates the CSS for them.
+- **Published 0.2.0** (the version in the snippets above). Ashlar's own CSS
+  covers the CSS foundation and five components: Badge, Alert, Divider, Progress
+  and Empty State. Their rules do not depend on Tailwind utility classes or on
+  Tailwind's CSS being present. They can read Tailwind theme variables when
+  available and fall back to fixed values otherwise (see
+  [Compatibility](#compatibility-with-earlier-versions) for what that does and
+  does not mean). Tailwind CSS styles the other 56 components, which use
+  Tailwind utility classes that your own Tailwind build generates the CSS for.
+- **Unreleased `master`** (not published; no version has been chosen for it).
+  Ashlar's own CSS covers the foundation and 62 of the 70 templates: 54 of the
+  61 components and 8 of the 9 layout utilities. Tailwind CSS still styles
+  Select, Combobox, Date Picker, Date Range Picker, Toast, Toast Region, Theme
+  Toggle and Filter Bar. Data Table has no styling of its own; it is built from
+  Table and Badge. Each migration is described in the Unreleased section of the
+  [CHANGELOG](CHANGELOG.md).
 
-An application that uses any of the other 56 components therefore still needs
-Tailwind CSS v4, and the Tailwind setup below. Ashlar's stylesheet is needed for
-the five migrated components and the foundation. On the showcase's pages, in
-Chrome, loading it did not change how the Tailwind-styled components render.
+An application that uses any component that Tailwind still styles therefore
+needs Tailwind CSS v4 and the Tailwind setup below. Ashlar's stylesheet is
+needed for the migrated components and the foundation. In 0.2.0, on the
+showcase's pages, in Chrome, loading it did not change how the Tailwind-styled
+components render.
 
 #### Ashlar's stylesheet
 
@@ -206,9 +214,10 @@ Your own styles can override Ashlar without `!important`:
 - **Layout primitives** (`ash.layout`): `.ash-container`, `.ash-stack`,
   `.ash-grid`, `.ash-split` and `.ash-cluster`, with their modifiers.
 - **Utilities** (`ash.utilities`): `.ash-sr-only` and `.ash-truncate`.
-- **Components** (`ash.components`): `.ash-badge`, `.ash-alert`, `.ash-divider`,
-  `.ash-progress` and `.ash-empty-state`, with their element and modifier
-  classes.
+- **Components** (`ash.components`): in 0.2.0, `.ash-badge`, `.ash-alert`,
+  `.ash-divider`, `.ash-progress` and `.ash-empty-state`, with their element and
+  modifier classes. Unreleased `master` adds a stylesheet for each further
+  migrated component (`ashlar/src/main/css/components/`).
 
 #### Dark mode
 
@@ -228,6 +237,9 @@ Dark mode follows a `data-theme="dark"` attribute, not the operating system's
 
 #### Compatibility with earlier versions
 
+This section describes 0.2.0. The Unreleased section of the
+[CHANGELOG](CHANGELOG.md) lists the compatibility notes of each later migration.
+
 The five migrated components no longer emit the Tailwind utility classes they
 used before (for example `flex`, `text-sm` or `px-6` on an Empty State). Their
 markup structure, parameters, accessibility attributes and `data-*` hooks are
@@ -241,8 +253,9 @@ utility classes being present on those elements will change:
   comparisons indicate that the migrated components' own rules did not rely on
   Tailwind in those comparisons; they do not make Ashlar independent of
   Tailwind. In particular, the icon inside an Empty State is rendered by the Icon
-  component, which has not been migrated and still emits Tailwind classes
-  (`inline-block shrink-0` and the size you pass). Empty State states the few
+  component, which in 0.2.0 has not been migrated and still emits Tailwind
+  classes (`inline-block shrink-0` and the size you pass; on unreleased `master`
+  Icon has its own CSS). Empty State states the few
   properties it needs itself, and its rendering matched the Tailwind version in
   the Tailwind-removed comparison.
 
