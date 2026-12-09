@@ -1,0 +1,40 @@
+/* TEST-ONLY (Theme Toggle migration oracle, scoped). The legacy Theme Toggle's own Tailwind utilities and nothing else: no page-wide preflight, no utilities for any other
+   element on the page.
+
+   The full oracle is the whole former showcase stylesheet, so linking it into a page also restyles everything AROUND the control. That is right for "Tailwind present". For
+   "Tailwind removed" the surroundings must be the same unstyled page on both sides, so the legacy toggle is rendered here with only what it itself used.
+
+   Only the preflight rules the toggle depended on are kept, and only for the elements the fixture marks (every measured element carries data-parity): border-box sizing with no
+   default margin, padding or border width (a 0 solid border), and the button reset a <button> had (inherited font and letter spacing, inherited colour, no radius, a transparent
+   background, the button appearance, a default cursor). The Tailwind-removed comparisons in ThemeTogglePixelTest are what make this scoped rendering a faithful stand-in. */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../resources/parity/theme-toggle/theme-toggle-legacy.html";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+    [data-parity]:not([data-parity="raw"]) {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        border: 0 solid;
+    }
+
+    button[data-parity]:not([data-parity="raw"]) {
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        border-radius: 0;
+        background-color: transparent;
+        opacity: 1;
+        text-transform: none;
+        appearance: button;
+    }
+
+    svg[data-parity]:not([data-parity="raw"]) {
+        display: block;
+        vertical-align: middle;
+    }
+}
