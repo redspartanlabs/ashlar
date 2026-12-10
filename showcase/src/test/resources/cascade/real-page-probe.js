@@ -27,9 +27,10 @@
     // normalizations to exactly those migrated components' elements and to nothing else. (The suffix keeps its first name.) A Modal's dialog and a Drawer's
     // panel themselves (data-modal-dialog, data-drawer-panel), and NOT what is inside them, are marked too: Tailwind composed their shadow-xl from fully
     // transparent zero-size layers the migrated rule does not write (rule H1); everything in the surface is still compared exactly. A Theme Toggle (data-theme-toggle)
-    // and what is inside it is marked for the same reason: Tailwind composed its shadow-sm and focus ring from such layers.
+    // and what is inside it is marked for the same reason: Tailwind composed its shadow-sm and focus ring from such layers. So is a Toast (data-toast) and what is inside it (its shadow-lg, and the close
+    // button's focus ring), and the Toast Region around the toasts (data-toast-region), whose elements are the same migrated component.
     return el.tagName.toLowerCase() + (el.id ? "#" + el.id : "") + (cls ? "." + cls : "")
-        + (el.closest("[data-badge], [data-btn], .ash-tabs__badge") || el.closest("[data-theme-toggle]") || el.matches("[data-modal-dialog], [data-drawer-panel]") ? "~badge" : "");
+        + (el.closest("[data-badge], [data-btn], .ash-tabs__badge") || el.closest("[data-theme-toggle]") || el.closest("[data-toast], [data-toast-region]") || el.matches("[data-modal-dialog], [data-drawer-panel]") ? "~badge" : "");
   }
 
   function layerOrder() {

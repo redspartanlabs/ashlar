@@ -100,6 +100,33 @@
   (it used to toggle the `hidden` class), and the dark icon's wrapper is
   rendered with `hidden`. Code that read the `hidden` class on those wrappers
   should read the `hidden` attribute instead.
+- Toast and Toast Region are styled by Ashlar's own CSS (`components/toast.css`)
+  instead of Tailwind utility classes. Their template parameters and defaults,
+  markup structure, `data-toast*` hooks, ARIA and live-region announcements,
+  auto-dismiss timing (including the pause on hover and focus), stacking,
+  swipe-to-dismiss, Escape handling and the 200ms entry and exit transition are
+  unchanged; the card, its parts and the region now carry `ash-toast`,
+  `ash-toast--success|info|warning|danger|neutral`, `ash-toast__icon`,
+  `ash-toast__content`, `ash-toast__title`, `ash-toast__message`,
+  `ash-toast__actions`, `ash-toast__close` and `ash-toast-region`, and the
+  screen-reader label and the two announcers use `ash-sr-only`. It was compared
+  against its previous Tailwind rendering in headless Chrome, in all 22
+  showcase configurations, with Tailwind present and removed: computed styles,
+  motion (a swipe's inline `transform` still adds to the state's own offset and
+  is still transitioned), skin hooks, and pixels (exactly, with the close
+  button's hover, keyboard focus and press made by real input), and its
+  behavior was run side by side with the previous script on the same trusted
+  input.
+- `ToastStyles.container()` and `ToastStyles.icon()` keep their names and
+  signatures and now return Ashlar classes (`ash-toast ash-toast--<variant>`
+  and `ash-toast__icon`). The variant's colors now come from the container's
+  modifier, so `icon()` returns the same class for every variant.
+- A Toast's title and message are hidden with the `hidden` attribute when they
+  are empty, and `toast.js` sets and clears that attribute on a toast
+  `showToast()` creates (it used to toggle the `hidden` class). The open and
+  closed state is still `data-toast-state` (`hidden`, `closed` or `open`).
+  Code that read the `hidden` class on a toast's title or message should read
+  the `hidden` attribute instead.
 
 ### Fixed
 

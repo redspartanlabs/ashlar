@@ -5,9 +5,10 @@
 
 <%-- The page's single toast host. Render it once, near the end of <body>.
 
-     - data-toast-region: where toasts stack (top-right, full width on narrow
-       screens). Newest toasts are appended below older ones, so a toast
-       someone is reading never shifts when another one arrives.
+     - data-toast-region (ash-toast-region, styled by components/toast.css):
+       where toasts stack (top-right, full width on narrow screens). Newest
+       toasts are appended below older ones, so a toast someone is reading
+       never shifts when another one arrives.
      - data-toast-announcer: two visually hidden live regions, kept separate
        from the visible toasts. Announcing through these (instead of making
        each toast a live region) means a toast's close button and action are
@@ -19,15 +20,15 @@
 <section
         data-toast-region
         aria-label="Notifications"
-        class="pointer-events-none fixed inset-x-4 top-4 z-50 flex flex-col gap-3 sm:left-auto sm:w-96"
+        class="ash-toast-region"
 >
     @if (toasts != null)
         ${toasts}
     @endif
 </section>
 
-<div data-toast-announcer="polite" class="sr-only" aria-live="polite" aria-atomic="false"></div>
-<div data-toast-announcer="assertive" class="sr-only" aria-live="assertive" aria-atomic="false"></div>
+<div data-toast-announcer="polite" class="ash-sr-only" aria-live="polite" aria-atomic="false"></div>
+<div data-toast-announcer="assertive" class="ash-sr-only" aria-live="assertive" aria-atomic="false"></div>
 
 @for (ToastVariant variant : ToastVariant.values())
     <template data-toast-template="${variant.name().toLowerCase()}">

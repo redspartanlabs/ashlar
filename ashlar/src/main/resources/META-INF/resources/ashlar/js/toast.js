@@ -1,4 +1,4 @@
-// Matches duration-200 on the toast container in ToastStyles.java.
+// Matches transition-duration (200ms) on .ash-toast in components/toast.css.
 const TRANSITION_DURATION_MS = 200;
 // How long an announcement stays in a live region before being cleaned up.
 const ANNOUNCEMENT_LIFETIME_MS = 7000;
@@ -173,8 +173,8 @@ function initToast(toast, { removeOnDismiss }) {
     }
 
     // Clears any inline transform/opacity/transition left by a drag, letting the
-    // existing data-[toast-state=...] classes fully own the toast's appearance
-    // again. Safe to call whether or not a drag ever happened.
+    // [data-toast-state=...] rules in components/toast.css fully own the toast's
+    // appearance again. Safe to call whether or not a drag ever happened.
     function resetDragStyles() {
         toast.style.transition = "";
         toast.style.transform = "";
@@ -242,7 +242,7 @@ function initToast(toast, { removeOnDismiss }) {
             dragAxis = Math.abs(dx) > Math.abs(dy) ? "horizontal" : "vertical";
         }
         // Vertical gestures are left alone entirely (no transform, no
-        // preventDefault) so touch-pan-y / native scroll behavior takes over.
+        // preventDefault) so touch-action: pan-y / native scroll behavior takes over.
         if (dragAxis === "vertical") {
             return;
         }
@@ -392,10 +392,11 @@ export function showToast({ variant = "info", title = "", message = "", duration
 
     const titleElement = toast.querySelector("[data-toast-title]");
     const messageElement = toast.querySelector("[data-toast-message]");
+    // The `hidden` attribute, not a class: components/toast.css hides it, with or without Tailwind.
     titleElement.textContent = title;
-    titleElement.classList.toggle("hidden", !title);
+    titleElement.hidden = !title;
     messageElement.textContent = message;
-    messageElement.classList.toggle("hidden", !message);
+    messageElement.hidden = !message;
 
     if (duration !== undefined) {
         toast.dataset.toastDuration = String(Math.max(0, Number(duration) || 0));
