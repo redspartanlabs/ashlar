@@ -1,51 +1,36 @@
 package dev.redspartanlabs.ashlar.toast;
 
+import java.util.Locale;
+
 /**
- * The single place that maps a toast variant to Tailwind classes.
+ * The single place that maps a toast variant to its CSS classes.
+ *
+ * <p>The classes are Ashlar's own ({@code ash-toast} plus one {@code ash-toast--<variant>}
+ * modifier, and {@code ash-toast__*} element classes), styled by {@code components/toast.css} in
+ * the generated {@code ashlar.css}. They no longer depend on Tailwind.
  *
  * <p>Visibility is driven by the {@code data-toast-state} attribute
  * ({@code hidden | closed | open}) rather than by classes toast.js adds and
- * removes: the {@code data-[toast-state=...]:} variants below mean JavaScript
+ * removes: the stylesheet's {@code [data-toast-state=...]} rules mean JavaScript
  * only ever changes that one attribute, and never needs its own copy of any
  * class name.
+ *
+ * <p>The variant now lives in one place - the container's modifier class, which sets the
+ * {@code --ash-toast-accent} and {@code --ash-toast-icon} colour properties. So {@link #icon}
+ * keeps its signature (it is public API) but returns the same class for every variant.
  */
 public final class ToastStyles {
 
     private ToastStyles() {
     }
 
+    /** The full class string for a toast: the base class and exactly one variant modifier. */
     public static String container(ToastVariant variant) {
-        return "pointer-events-auto flex w-full items-start gap-3 rounded-lg border border-l-4 border-slate-200 bg-white p-4 shadow-lg " +
-                "dark:border-slate-700 dark:bg-slate-800 " +
-                "translate-x-4 opacity-0 transition duration-200 ease-out motion-reduce:transition-none " +
-                // touch-pan-y: lets the browser claim a vertical touch gesture as page
-                // scroll natively, so toast.js only ever has to handle horizontal drag.
-                "touch-pan-y " +
-                "data-[toast-state=open]:translate-x-0 data-[toast-state=open]:opacity-100 data-[toast-state=hidden]:hidden " +
-                accent(variant);
+        return "ash-toast ash-toast--" + variant.name().toLowerCase(Locale.ROOT);
     }
 
-    // Each accent is repeated under dark: on purpose. dark:border-slate-700 on
-    // the container sets all four sides and, as a variant rule, is emitted after
-    // every base utility - so without a dark: accent of its own, the left accent
-    // is silently overridden in dark mode.
-    private static String accent(ToastVariant variant) {
-        return switch (variant) {
-            case SUCCESS -> "border-l-green-500 dark:border-l-green-500";
-            case INFO -> "border-l-sky-500 dark:border-l-sky-500";
-            case WARNING -> "border-l-amber-500 dark:border-l-amber-500";
-            case DANGER -> "border-l-red-500 dark:border-l-red-500";
-            case NEUTRAL -> "border-l-slate-400 dark:border-l-slate-500";
-        };
-    }
-
+    /** The icon's class. Its colour comes from the container's variant, not from this class. */
     public static String icon(ToastVariant variant) {
-        return switch (variant) {
-            case SUCCESS -> "text-green-600 dark:text-green-400";
-            case INFO -> "text-sky-600 dark:text-sky-400";
-            case WARNING -> "text-amber-600 dark:text-amber-400";
-            case DANGER -> "text-red-600 dark:text-red-400";
-            case NEUTRAL -> "text-slate-500 dark:text-slate-400";
-        };
+        return "ash-toast__icon";
     }
 }

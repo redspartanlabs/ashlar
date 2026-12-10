@@ -1,0 +1,261 @@
+/* ash-toast and ash-toast-region: a transient notification and the one place the page stacks them (toast.js).
+
+   Classes       ash-toast                     one notification (data-toast): its card, left accent edge, shadow and entry/exit motion
+                 ash-toast--success | --info | --warning | --danger | --neutral
+                                               exactly one variant per toast (ToastStyles.container() returns both classes); it sets the accent edge and the icon colour
+                 ash-toast__icon               the leading severity icon, sized and coloured here (the Icon component adds ash-icon)
+                 ash-toast__content            the column holding the visually hidden severity label, the title, the message and the action
+                 ash-toast__title              the optional heading (data-toast-title); the hidden attribute removes it when there is no title
+                 ash-toast__message            the optional message (data-toast-message); the hidden attribute removes it when there is no message
+                 ash-toast__actions            the optional action slot below the text
+                 ash-toast__close              the dismiss button (data-toast-dismiss, data-toast-close)
+                 ash-toast-region              the page's single fixed stack (data-toast-region): top right, the full width less 1rem a side on a narrow screen
+                 ToastStyles.container() and ToastStyles.icon() return the class names above, so those names are part of the Java contract as well.
+   Properties    --ash-toast-bg                the card's background
+                 --ash-toast-border            the border colour of the top, right and bottom edges
+                 --ash-toast-accent            the left edge's colour (set by the variant)
+                 --ash-toast-icon              the icon's colour (set by the variant)
+                 --ash-toast-title             the title's colour
+                 --ash-toast-text              the message's colour
+                 --ash-toast-shadow            the card's drop shadow
+                 --ash-toast-leading           the title's, the message's and the action's line height, calc(1.25 / 0.875) (Tailwind's text-sm). A property rather than a literal, as
+                                               Badge's: a CSS minifier folds a literal quotient into a rounded number, and leaves a custom property's value as written.
+                 --ash-toast-close, --ash-toast-close-hover, --ash-toast-close-bg-hover, --ash-toast-ring
+                                               the close button's colour, its colour and background under a hovering pointer, and its keyboard focus ring
+                 Set on the toast (the close button's own on the button). A customization surface: an inline style, an unlayered rule or a rule in a layer above ash.components.
+                 Every variant sets both --ash-toast-accent and --ash-toast-icon, so a toast never inherits one from an ancestor.
+
+   State         data-toast-state on the toast is the whole visual state, and toast.js is the only thing that sets it; the CSS never infers it:
+                 "hidden"  not rendered (display: none), before it is shown and after it has left;
+                 "closed"  the entry and exit position: transparent and offset 1rem to the right (the rule on the toast itself, since "closed" has no rule of its own);
+                 "open"    opaque and in place.
+                 The offset is the individual translate property, never transform: toast.js writes an INLINE transform while a swipe drags the toast and while it is thrown
+                 away, and that has to add to the state's offset (as Tailwind's translate-x-4 did) rather than replace it. For the same reason transform is in
+                 transition-property below: the exit slide of a swiped toast is a transition of that inline transform.
+
+   Motion        200ms, ease-out, on the same twenty-three properties as Tailwind's transition utility (opacity, translate and transform among them). toast.js waits
+                 TRANSITION_DURATION_MS (200) plus a 50ms margin for the exit, so the duration here and there must stay the same. toast.js switches the transition off with an
+                 inline style while a pointer drags the toast, and back on to throw it away. Under prefers-reduced-motion: reduce the property becomes none (as
+                 motion-reduce:transition-none was), and toast.js removes or hides the toast at once.
+
+   Stacking      The region is z-index 50, above the overlay band (40, plus at most 9 for a stack of overlays) a Modal or Drawer sits in, and pointer-events: none, so the
+                 empty part of the stack never intercepts a click; a toast sets pointer-events: auto. Newest toasts are appended below older ones.
+
+   Touch         touch-action: pan-y on a toast lets the browser claim a vertical touch gesture as page scroll, so toast.js only ever handles a horizontal drag.
+
+   Hooks         data-toast is what a skin targets: the showcase skins set its box-shadow (unlayered, replacing the whole shadow) and, for Civic and Ledger, its left border
+                 width and colour. The border is therefore one physical shorthand with a single colour, plus the left edge's own width and colour, and nothing logical.
+
+   Color         The palette variables with the exact Tailwind v4 value as the fallback: white with a slate-200 border, a slate-900 title, slate-600 text and a slate-400 close
+                 button (slate-100 behind it and slate-600 on it under a hovering pointer); in dark mode slate-800 with a slate-700 border, a slate-100 title, slate-300 text and
+                 a slate-500 close button (slate-700 behind it and slate-300 on it under a hovering pointer). The accent is green-500, sky-500, amber-500, red-500 or slate-400
+                 (slate-500 in dark mode) and the icon the same hue at 600 (400 in dark mode). Dark mode follows data-theme="dark" with the zero-specificity :where() form the
+                 Tailwind dark: variant used. The hover rules sit inside @media (hover: hover), as Tailwind's hover: variant did, so a touch screen has no stuck hover.
+
+   Self-contained: nothing here relies on Tailwind's preflight. The title and the message state their margin (a <p> has the browser's own otherwise) and the close button its
+   font, border, appearance and background (a <button> has). The sizes are what Tailwind's gap-3 (0.75rem), p-4 (1rem), rounded-lg (--radius-lg, 0.5rem), gap-1 (0.25rem),
+   mt-2 (0.5rem), -m-1, p-1 (0.25rem), rounded-md (--radius-md, 0.375rem), w-96 (24rem) and text-sm (0.875rem, line-height 1.25 / 0.875) were; a skin that sets --radius-lg or
+   --radius-md reshapes the toast as it always did. The component adds no global rule. */
+
+.ash-toast {
+  --ash-toast-bg: var(--color-white, #fff);
+  --ash-toast-border: var(--color-slate-200, oklch(92.9% 0.013 255.508));
+  --ash-toast-title: var(--color-slate-900, oklch(20.8% 0.042 265.755));
+  --ash-toast-text: var(--color-slate-600, oklch(44.6% 0.043 257.281));
+  --ash-toast-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+  --ash-toast-leading: calc(1.25 / 0.875);
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  border: 1px solid var(--ash-toast-border);
+  border-left-width: 4px;
+  border-left-color: var(--ash-toast-accent);
+  border-radius: var(--ash-radius-lg);
+  background-color: var(--ash-toast-bg);
+  padding: 1rem;
+  box-shadow: var(--ash-toast-shadow);
+  translate: 1rem 0;
+  opacity: 0;
+  touch-action: pan-y;
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out, cubic-bezier(0, 0, 0.2, 1));
+}
+
+.ash-toast:where([data-theme="dark"], [data-theme="dark"] *) {
+  --ash-toast-bg: var(--color-slate-800, oklch(27.9% 0.041 260.031));
+  --ash-toast-border: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+  --ash-toast-title: var(--color-slate-100, oklch(96.8% 0.007 247.896));
+  --ash-toast-text: var(--color-slate-300, oklch(86.9% 0.022 252.894));
+}
+
+.ash-toast[data-toast-state="open"] {
+  translate: 0 0;
+  opacity: 1;
+}
+
+.ash-toast[data-toast-state="hidden"] {
+  display: none;
+}
+
+.ash-toast--success {
+  --ash-toast-accent: var(--color-green-500, oklch(72.3% 0.219 149.579));
+  --ash-toast-icon: var(--color-green-600, oklch(62.7% 0.194 149.214));
+}
+
+.ash-toast--success:where([data-theme="dark"], [data-theme="dark"] *) {
+  --ash-toast-accent: var(--color-green-500, oklch(72.3% 0.219 149.579));
+  --ash-toast-icon: var(--color-green-400, oklch(79.2% 0.209 151.711));
+}
+
+.ash-toast--info {
+  --ash-toast-accent: var(--color-sky-500, oklch(68.5% 0.169 237.323));
+  --ash-toast-icon: var(--color-sky-600, oklch(58.8% 0.158 241.966));
+}
+
+.ash-toast--info:where([data-theme="dark"], [data-theme="dark"] *) {
+  --ash-toast-accent: var(--color-sky-500, oklch(68.5% 0.169 237.323));
+  --ash-toast-icon: var(--color-sky-400, oklch(74.6% 0.16 232.661));
+}
+
+.ash-toast--warning {
+  --ash-toast-accent: var(--color-amber-500, oklch(76.9% 0.188 70.08));
+  --ash-toast-icon: var(--color-amber-600, oklch(66.6% 0.179 58.318));
+}
+
+.ash-toast--warning:where([data-theme="dark"], [data-theme="dark"] *) {
+  --ash-toast-accent: var(--color-amber-500, oklch(76.9% 0.188 70.08));
+  --ash-toast-icon: var(--color-amber-400, oklch(82.8% 0.189 84.429));
+}
+
+.ash-toast--danger {
+  --ash-toast-accent: var(--color-red-500, oklch(63.7% 0.237 25.331));
+  --ash-toast-icon: var(--color-red-600, oklch(57.7% 0.245 27.325));
+}
+
+.ash-toast--danger:where([data-theme="dark"], [data-theme="dark"] *) {
+  --ash-toast-accent: var(--color-red-500, oklch(63.7% 0.237 25.331));
+  --ash-toast-icon: var(--color-red-400, oklch(70.4% 0.191 22.216));
+}
+
+.ash-toast--neutral {
+  --ash-toast-accent: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+  --ash-toast-icon: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+}
+
+.ash-toast--neutral:where([data-theme="dark"], [data-theme="dark"] *) {
+  --ash-toast-accent: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+  --ash-toast-icon: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+}
+
+.ash-toast__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+  flex-shrink: 0;
+  color: var(--ash-toast-icon);
+}
+
+.ash-toast__content {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 0%;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ash-toast__title {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: var(--ash-toast-leading);
+  font-weight: 600;
+  color: var(--ash-toast-title);
+}
+
+.ash-toast__message {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: var(--ash-toast-leading);
+  overflow-wrap: break-word;
+  color: var(--ash-toast-text);
+}
+
+.ash-toast__title[hidden],
+.ash-toast__message[hidden] {
+  display: none;
+}
+
+.ash-toast__actions {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  line-height: var(--ash-toast-leading);
+}
+
+.ash-toast__close {
+  --ash-toast-close: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+  --ash-toast-close-hover: var(--color-slate-600, oklch(44.6% 0.043 257.281));
+  --ash-toast-close-bg-hover: var(--color-slate-100, oklch(96.8% 0.007 247.896));
+  --ash-toast-ring: var(--color-blue-500, oklch(62.3% 0.214 259.815));
+  flex-shrink: 0;
+  margin: -0.25rem;
+  border: 0 solid;
+  border-radius: var(--ash-radius-md);
+  background-color: transparent;
+  padding: 0.25rem;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--ash-toast-close);
+  text-transform: none;
+  appearance: button;
+}
+
+.ash-toast__close:where([data-theme="dark"], [data-theme="dark"] *) {
+  --ash-toast-close: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+  --ash-toast-close-hover: var(--color-slate-300, oklch(86.9% 0.022 252.894));
+  --ash-toast-close-bg-hover: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+}
+
+@media (hover: hover) {
+  .ash-toast__close:hover {
+    background-color: var(--ash-toast-close-bg-hover);
+    color: var(--ash-toast-close-hover);
+  }
+}
+
+.ash-toast__close:focus {
+  outline-style: none;
+}
+
+.ash-toast__close:focus-visible {
+  box-shadow: 0 0 0 2px var(--ash-toast-ring);
+}
+
+.ash-toast-region {
+  position: fixed;
+  inset-inline: 1rem;
+  top: 1rem;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  pointer-events: none;
+}
+
+@media (min-width: 40rem) {
+  .ash-toast-region {
+    left: auto;
+    width: 24rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ash-toast {
+    transition-property: none;
+  }
+}

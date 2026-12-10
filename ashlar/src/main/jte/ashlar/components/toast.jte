@@ -18,15 +18,17 @@
      duration: milliseconds; 0 = stays until dismissed; omitted = the
      variant's default (errors persist, everything else 5s). A toast that
      never auto-dismisses is always given a close button, so it can't get
-     stuck on screen. --%>
+     stuck on screen.
+
+     Styling is components/toast.css. The title and the message are hidden with
+     the `hidden` attribute when empty, which toast.js also sets and clears for a
+     toast it creates (it used to toggle a `hidden` class). --%>
 !{ToastVariant resolvedVariant = ToastVariant.from(variant);}
 !{Icon resolvedIcon = icon != null ? icon : resolvedVariant.defaultIcon();}
 !{int resolvedDuration = duration != null ? Math.max(0, duration) : resolvedVariant.defaultDurationMs();}
 !{boolean resolvedDismissible = dismissible || resolvedDuration == 0;}
 !{String idAttr = id.isEmpty() ? null : id;}
 !{String closeLabel = title.isEmpty() ? "Dismiss notification" : "Dismiss notification: " + title;}
-!{String titleVisibility = title.isEmpty() ? "hidden" : "";}
-!{String messageVisibility = message.isEmpty() ? "hidden" : "";}
 
 <div
         id="${idAttr}"
@@ -36,14 +38,14 @@
         data-toast-state="${visible ? "open" : "hidden"}"
         class="${ToastStyles.container(resolvedVariant)}"
 >
-    @template.ashlar.components.icon(icon = resolvedIcon, classes = "mt-0.5 h-5 w-5 " + ToastStyles.icon(resolvedVariant))
+    @template.ashlar.components.icon(icon = resolvedIcon, classes = ToastStyles.icon(resolvedVariant))
 
-    <div class="flex min-w-0 flex-1 flex-col gap-1">
-        <span class="sr-only" data-toast-label>${resolvedVariant.label()}:</span>
-        <p data-toast-title class="${titleVisibility} text-sm font-semibold text-slate-900 dark:text-slate-100">${title}</p>
-        <p data-toast-message class="${messageVisibility} break-words text-sm text-slate-600 dark:text-slate-300">${message}</p>
+    <div class="ash-toast__content">
+        <span class="ash-sr-only" data-toast-label>${resolvedVariant.label()}:</span>
+        <p data-toast-title class="ash-toast__title" hidden="${title.isEmpty()}">${title}</p>
+        <p data-toast-message class="ash-toast__message" hidden="${message.isEmpty()}">${message}</p>
         @if (action != null)
-            <div class="mt-2 flex flex-wrap items-center gap-3 text-sm">${action}</div>
+            <div class="ash-toast__actions">${action}</div>
         @endif
     </div>
 
@@ -53,9 +55,9 @@
                 data-toast-dismiss
                 data-toast-close
                 aria-label="${closeLabel}"
-                class="-m-1 shrink-0 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-500 dark:hover:bg-slate-700 dark:hover:text-slate-300"
+                class="ash-toast__close"
         >
-            @template.ashlar.components.icon(icon = Icon.CLOSE, classes = "h-4 w-4")
+            @template.ashlar.components.icon(icon = Icon.CLOSE, classes = "ash-icon--sm")
         </button>
     @endif
 </div>

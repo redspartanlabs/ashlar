@@ -1,0 +1,97 @@
+## a timed toast dismisses itself after its duration and a persistent one stays
+none	toasts=persist=open/TMX/400/,timed=open/TMX/400/;ann=P[Information: Timed. Dismisses itself.]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+wait|250	toasts=persist=open/TMX/400/,timed=open/TMX/400/;ann=P[Information: Timed. Dismisses itself.]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+wait|1500	toasts=persist=open/TMX/400/,timed=hidden/TMX/-/;ann=P[Information: Timed. Dismisses itself.]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+settle	toasts=persist=open/TMX/400/,timed=hidden/TMX/-/;ann=P[Information: Timed. Dismisses itself.]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+## hovering pauses the timer and leaving it resumes for at least a second
+hover|#long	toasts=long=open/TMX/400/;ann=P[Information: Long. Dismisses itself, later.]A[];active=body;errs=0;
+wait|3000	toasts=long=open/TMX/400/;ann=P[Information: Long. Dismisses itself, later.]A[];active=body;errs=0;
+unhover	toasts=long=open/TMX/400/;ann=P[Information: Long. Dismisses itself, later.]A[];active=body;errs=0;
+wait|600	toasts=long=open/TMX/400/;ann=P[Information: Long. Dismisses itself, later.]A[];active=body;errs=0;
+wait|2000	toasts=long=hidden/TMX/-/;ann=P[Information: Long. Dismisses itself, later.]A[];active=body;errs=0;
+## keyboard focus pauses the timer and leaving it resumes
+focus|#long [data-toast-close]	toasts=long=open/TMX/400/;ann=P[Information: Long. Dismisses itself, later.]A[];active=long:close;errs=0;
+wait|3000	toasts=long=open/TMX/400/;ann=P[Information: Long. Dismisses itself, later.]A[];active=long:close;errs=0;
+blur	toasts=long=open/TMX/400/;ann=P[Information: Long. Dismisses itself, later.]A[];active=body;errs=0;
+wait|600	toasts=long=open/TMX/400/;ann=P[Information: Long. Dismisses itself, later.]A[];active=body;errs=0;
+wait|2000	toasts=long=hidden/TMX/-/;ann=P[Information: Long. Dismisses itself, later.]A[];active=body;errs=0;
+## the close button dismisses the toast and focus moves to the next open toast's button
+focus|#persist [data-toast-close]	toasts=persist=open/TMX/400/,persist2=open/TMX/400/;ann=P[Warning: Second. Also persistent.]A[Error: Save failed. Persistent: no duration, close button forced.];active=persist:close;errs=0;
+click|#persist [data-toast-close]	toasts=persist=closed/TMX/~/,persist2=open/TMX/400/;ann=P[Warning: Second. Also persistent.]A[Error: Save failed. Persistent: no duration, close button forced.];active=persist2:close;errs=0;
+settle	toasts=persist=hidden/TMX/-/,persist2=open/TMX/400/;ann=P[Warning: Second. Also persistent.]A[Error: Save failed. Persistent: no duration, close button forced.];active=persist2:close;errs=0;
+## Escape dismisses a toast that has a close button and leaves one that has none
+focus|#persist [data-toast-close]	toasts=persist=open/TMX/400/,noclose=open/TM-/400/;ann=P[Notification: No close. Timed, no close button, one action.]A[Error: Save failed. Persistent: no duration, close button forced.];active=persist:close;errs=0;
+key|Escape	toasts=persist=closed/TMX/~/,noclose=open/TM-/400/;ann=P[Notification: No close. Timed, no close button, one action.]A[Error: Save failed. Persistent: no duration, close button forced.];active=noclose:act;errs=0;
+settle	toasts=persist=hidden/TMX/-/,noclose=open/TM-/400/;ann=P[Notification: No close. Timed, no close button, one action.]A[Error: Save failed. Persistent: no duration, close button forced.];active=noclose:act;errs=0;
+focus|#act	toasts=persist=hidden/TMX/-/,noclose=open/TM-/400/;ann=P[Notification: No close. Timed, no close button, one action.]A[Error: Save failed. Persistent: no duration, close button forced.];active=noclose:act;errs=0;
+key|Escape	toasts=persist=hidden/TMX/-/,noclose=open/TM-/400/;ann=P[Notification: No close. Timed, no close button, one action.]A[Error: Save failed. Persistent: no duration, close button forced.];active=noclose:act;errs=0;
+wait|300	toasts=persist=hidden/TMX/-/,noclose=open/TM-/400/;ann=P[Notification: No close. Timed, no close button, one action.]A[Error: Save failed. Persistent: no duration, close button forced.];active=noclose:act;errs=0;
+click|#act	toasts=persist=hidden/TMX/-/,noclose=closed/TM-/~/;ann=P[Notification: No close. Timed, no close button, one action.]A[Error: Save failed. Persistent: no duration, close button forced.];active=noclose:act;errs=0;
+settle	toasts=persist=hidden/TMX/-/,noclose=hidden/TM-/-/;ann=P[Notification: No close. Timed, no close button, one action.]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+## a toast raised by a trigger is created, announced and removed after its timer
+none	toasts=;ann=P[]A[];active=body;errs=0;
+click|#trig-full	toasts=#1=open/TMX/~/;ann=P[Success: Saved. Your changes were saved.]A[];active=trig-full;errs=0;
+wait|1500	toasts=;ann=P[Success: Saved. Your changes were saved.]A[];active=trig-full;errs=0;
+settle	toasts=;ann=P[Success: Saved. Your changes were saved.]A[];active=trig-full;errs=0;
+## an empty title or message of a created toast is not displayed
+click|#trig-title	toasts=#1=open/T-X/~/;ann=P[Information: Only a title.]A[];active=trig-title;errs=0;
+click|#trig-message	toasts=#1=open/T-X/~/,#2=open/-MX/~/;ann=P[Information: Only a title.]A[Error: Only a message.];active=trig-message;errs=0;
+## a created toast that is not dismissible has no close button unless it persists
+click|#trig-nodismiss	toasts=#1=open/TM-/~/;ann=P[Notification: Fixed. No close button.]A[];active=trig-nodismiss;errs=0;
+click|#trig-message	toasts=#1=open/TM-/~/,#2=open/-MX/~/;ann=P[Notification: Fixed. No close button.]A[Error: Only a message.];active=trig-message;errs=0;
+## a hidden pre-rendered toast is shown by its button, joins the end of the stack and goes again
+none	toasts=latent=hidden/TMX/-/,persist=open/TMX/400/;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+click|#show-latent	toasts=persist=open/TMX/400/,latent=open/TMX/~/;ann=P[Success: Latent. Shown by a button.]A[Error: Save failed. Persistent: no duration, close button forced.];active=show-latent;errs=0;
+wait|1500	toasts=persist=open/TMX/400/,latent=hidden/TMX/-/;ann=P[Success: Latent. Shown by a button.]A[Error: Save failed. Persistent: no duration, close button forced.];active=show-latent;errs=0;
+settle	toasts=persist=open/TMX/400/,latent=hidden/TMX/-/;ann=P[Success: Latent. Shown by a button.]A[Error: Save failed. Persistent: no duration, close button forced.];active=show-latent;errs=0;
+## swiping past the distance throws the toast away
+press|#persist	toasts=persist=open/TMX/400/transition: none; user-select: none;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+move|60|0	toasts=persist=open/TMX/340/transition: none; user-select: none; transform: translateX(60px); opacity: 0.590909;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+wait|300	toasts=persist=open/TMX/340/transition: none; user-select: none; transform: translateX(60px); opacity: 0.590909;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+move|120|0	toasts=persist=open/TMX/280/transition: none; user-select: none; transform: translateX(120px); opacity: 0.4;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+release	toasts=persist=closed/TMX/~/user-select: none; transform: translateX(464px); opacity: 0;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+settle	toasts=persist=hidden/TMX/-/;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+## swiping leftward past the distance throws the toast away to the left
+press|#persist	toasts=persist=open/TMX/400/transition: none; user-select: none;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+move|-130|0	toasts=persist=open/TMX/530/transition: none; user-select: none; transform: translateX(-130px); opacity: 0.4;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+release	toasts=persist=closed/TMX/~/user-select: none; transform: translateX(-464px); opacity: 0;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+settle	toasts=persist=hidden/TMX/-/;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+## a short slow swipe springs back and the toast stays
+press|#persist	toasts=persist=open/TMX/400/transition: none; user-select: none;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+wait|300	toasts=persist=open/TMX/400/transition: none; user-select: none;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+move|40|0	toasts=persist=open/TMX/360/transition: none; user-select: none; transform: translateX(40px); opacity: 0.727273;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+release	toasts=persist=open/TMX/~/user-select: none;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+wait|400	toasts=persist=open/TMX/400/user-select: none;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+## a short fast flick dismisses the toast
+press|#persist	toasts=persist=open/TMX/400/transition: none; user-select: none;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+move|60|0	toasts=persist=open/TMX/340/transition: none; user-select: none; transform: translateX(60px); opacity: 0.590909;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+release	toasts=persist=closed/TMX/~/user-select: none; transform: translateX(464px); opacity: 0;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+settle	toasts=persist=hidden/TMX/-/;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+## a vertical drag does nothing to the toast
+press|#persist	toasts=persist=open/TMX/400/transition: none; user-select: none;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+move|2|60	toasts=persist=open/TMX/400/transition: none; user-select: none;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+move|2|120	toasts=persist=open/TMX/400/transition: none; user-select: none;;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+release	toasts=persist=open/TMX/400/;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+## a press on the close button is a click and never a drag
+press|#persist [data-toast-close]	toasts=persist=open/TMX/400/;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=persist:close;errs=0;
+move|-130|0	toasts=persist=open/TMX/400/;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=persist:close;errs=0;
+release	toasts=persist=open/TMX/400/;ann=P[]A[Error: Save failed. Persistent: no duration, close button forced.];active=persist:close;errs=0;
+## with reduced motion a dismissed toast goes at once
+click|#persist [data-toast-close]	toasts=persist=hidden/TMX/-/,persist2=open/TMX/400/;ann=P[Warning: Second. Also persistent.]A[Error: Save failed. Persistent: no duration, close button forced.];active=persist2:close;errs=0;
+click|#trig-full	toasts=persist=hidden/TMX/-/,persist2=open/TMX/400/,#3=open/TMX/400/;ann=P[Warning: Second. Also persistent.|Success: Saved. Your changes were saved.]A[Error: Save failed. Persistent: no duration, close button forced.];active=trig-full;errs=0;
+press|#persist2	toasts=persist=hidden/TMX/-/,persist2=open/TMX/400/transition: none; user-select: none;,#3=open/TMX/400/;ann=P[Warning: Second. Also persistent.|Success: Saved. Your changes were saved.]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+move|130|0	toasts=persist=hidden/TMX/-/,persist2=open/TMX/270/transition: none; user-select: none; transform: translateX(130px); opacity: 0.4;,#3=open/TMX/400/;ann=P[Warning: Second. Also persistent.|Success: Saved. Your changes were saved.]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+release	toasts=persist=hidden/TMX/-/,persist2=hidden/TMX/-/,#3=open/TMX/400/;ann=P[Warning: Second. Also persistent.|Success: Saved. Your changes were saved.]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+## a polite and an assertive toast are announced in their own live regions, repeats included
+click|#trig-full	toasts=#1=open/TMX/~/;ann=P[Success: Saved. Your changes were saved.]A[];active=trig-full;errs=0;
+click|#trig-error	toasts=#1=open/TMX/~/,#2=open/TMX/~/;ann=P[Success: Saved. Your changes were saved.]A[Error: Failed. It broke.];active=trig-error;errs=0;
+click|#trig-full	toasts=#1=open/TMX/~/,#2=open/TMX/~/,#3=open/TMX/~/;ann=P[Success: Saved. Your changes were saved.|Success: Saved. Your changes were saved.]A[Error: Failed. It broke.];active=trig-full;errs=0;
+## toasts already open when the page loads are announced shortly after
+none	toasts=long=open/TMX/400/,persist=open/TMX/400/;ann=P[Information: Long. Dismisses itself, later.]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+wait|600	toasts=long=open/TMX/400/,persist=open/TMX/400/;ann=P[Information: Long. Dismisses itself, later.]A[Error: Save failed. Persistent: no duration, close button forced.];active=body;errs=0;
+## a toast hovered late still gets a full second after the pointer leaves
+wait|1000	toasts=mid=open/TMX/400/;ann=P[Information: Mid. Dismisses itself after two seconds.]A[];active=body;errs=0;
+hover|#mid	toasts=mid=open/TMX/400/;ann=P[Information: Mid. Dismisses itself after two seconds.]A[];active=body;errs=0;
+unhover	toasts=mid=open/TMX/400/;ann=P[Information: Mid. Dismisses itself after two seconds.]A[];active=body;errs=0;
+wait|700	toasts=mid=open/TMX/400/;ann=P[Information: Mid. Dismisses itself after two seconds.]A[];active=body;errs=0;
+wait|1500	toasts=mid=hidden/TMX/-/;ann=P[Information: Mid. Dismisses itself after two seconds.]A[];active=body;errs=0;

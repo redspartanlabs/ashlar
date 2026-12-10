@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- TEST-ONLY. The PRE-MIGRATION Tailwind class strings of Toast and Toast Region, read verbatim from ToastStyles.java, toast.jte and toast-region.jte at commit cde74a6 (the commit before the
+     Toast migration). A toast's container was ToastStyles.container(variant): one shared string, then the variant's accent (repeated under dark: because dark:border-slate-700 sets all four
+     sides). Its icon was given `mt-0.5 h-5 w-5` plus ToastStyles.icon(variant) through the Icon component's `classes` parameter (which renders them after `ash-icon`), and the close button's icon
+     `h-4 w-4`. An empty title or message carried the Tailwind `hidden` class in front of the text classes (toast.js toggled it for a created toast); a visible one carried an empty string there.
+     It is never served. Tailwind compiles this file (see toast-oracle-entry.css and toast-legacy-scoped-entry.css) so the legacy rendering stays reproducible, and the tests read the class
+     strings back out of it: one source of truth for what "legacy" means. -->
+<span data-legacy-role="container-success" class="pointer-events-auto flex w-full items-start gap-3 rounded-lg border border-l-4 border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-800 translate-x-4 opacity-0 transition duration-200 ease-out motion-reduce:transition-none touch-pan-y data-[toast-state=open]:translate-x-0 data-[toast-state=open]:opacity-100 data-[toast-state=hidden]:hidden border-l-green-500 dark:border-l-green-500"></span>
+<span data-legacy-role="container-info" class="pointer-events-auto flex w-full items-start gap-3 rounded-lg border border-l-4 border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-800 translate-x-4 opacity-0 transition duration-200 ease-out motion-reduce:transition-none touch-pan-y data-[toast-state=open]:translate-x-0 data-[toast-state=open]:opacity-100 data-[toast-state=hidden]:hidden border-l-sky-500 dark:border-l-sky-500"></span>
+<span data-legacy-role="container-warning" class="pointer-events-auto flex w-full items-start gap-3 rounded-lg border border-l-4 border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-800 translate-x-4 opacity-0 transition duration-200 ease-out motion-reduce:transition-none touch-pan-y data-[toast-state=open]:translate-x-0 data-[toast-state=open]:opacity-100 data-[toast-state=hidden]:hidden border-l-amber-500 dark:border-l-amber-500"></span>
+<span data-legacy-role="container-danger" class="pointer-events-auto flex w-full items-start gap-3 rounded-lg border border-l-4 border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-800 translate-x-4 opacity-0 transition duration-200 ease-out motion-reduce:transition-none touch-pan-y data-[toast-state=open]:translate-x-0 data-[toast-state=open]:opacity-100 data-[toast-state=hidden]:hidden border-l-red-500 dark:border-l-red-500"></span>
+<span data-legacy-role="container-neutral" class="pointer-events-auto flex w-full items-start gap-3 rounded-lg border border-l-4 border-slate-200 bg-white p-4 shadow-lg dark:border-slate-700 dark:bg-slate-800 translate-x-4 opacity-0 transition duration-200 ease-out motion-reduce:transition-none touch-pan-y data-[toast-state=open]:translate-x-0 data-[toast-state=open]:opacity-100 data-[toast-state=hidden]:hidden border-l-slate-400 dark:border-l-slate-500"></span>
+<span data-legacy-role="icon-success" class="mt-0.5 h-5 w-5 text-green-600 dark:text-green-400"></span>
+<span data-legacy-role="icon-info" class="mt-0.5 h-5 w-5 text-sky-600 dark:text-sky-400"></span>
+<span data-legacy-role="icon-warning" class="mt-0.5 h-5 w-5 text-amber-600 dark:text-amber-400"></span>
+<span data-legacy-role="icon-danger" class="mt-0.5 h-5 w-5 text-red-600 dark:text-red-400"></span>
+<span data-legacy-role="icon-neutral" class="mt-0.5 h-5 w-5 text-slate-500 dark:text-slate-400"></span>
+<span data-legacy-role="content" class="flex min-w-0 flex-1 flex-col gap-1"></span>
+<span data-legacy-role="label" class="sr-only"></span>
+<span data-legacy-role="title" class="text-sm font-semibold text-slate-900 dark:text-slate-100"></span>
+<span data-legacy-role="message" class="break-words text-sm text-slate-600 dark:text-slate-300"></span>
+<span data-legacy-role="hidden" class="hidden"></span>
+<span data-legacy-role="actions" class="mt-2 flex flex-wrap items-center gap-3 text-sm"></span>
+<span data-legacy-role="close" class="-m-1 shrink-0 rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-500 dark:hover:bg-slate-700 dark:hover:text-slate-300"></span>
+<span data-legacy-role="close-icon" class="h-4 w-4"></span>
+<span data-legacy-role="region" class="pointer-events-none fixed inset-x-4 top-4 z-50 flex flex-col gap-3 sm:left-auto sm:w-96"></span>
+<span data-legacy-role="announcer" class="sr-only"></span>

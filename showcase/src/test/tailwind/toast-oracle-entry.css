@@ -1,0 +1,7 @@
+/* TEST-ONLY (Toast and Toast Region migration oracle). Cumulative: the Theme Toggle oracle, imported unchanged (which is the Dropdown Menu oracle, the Floating oracle, the Overlay oracle, ... down to
+   the Tailwind-only stylesheet the showcase had before Ashlar's stylesheet was imported), PLUS the Tailwind classes Toast and Toast Region used before they moved to the ash-toast classes.
+
+   Those classes are no longer emitted by the templates or ToastStyles, so Tailwind would purge any of them nothing else uses. Pointing it at the legacy class strings keeps them compiled, which
+   keeps the legacy rendering executable: the parity tests render the same toasts with these classes and with the ash- classes, in the same browser, and compare. */
+@import "./theme-toggle-oracle-entry.css";
+@source "../resources/parity/toast/toast-legacy.html";

@@ -56,9 +56,7 @@ class TailwindVocabularyTest {
 
     @ParameterizedTest(name = "Java-held class {0}")
     @ValueSource(strings = {
-            "pointer-events-auto",     // ToastStyles: a class held only in Java, which a templates-only scan loses
-            "hover:bg-blue-700",        // ButtonStyles: state variant
-            "data-[toast-state=hidden]:hidden", // ToastStyles: a state variant held only in Java
+            "hover:bg-blue-700",        // ButtonStyles: a state variant held only in Java, which a templates-only scan loses
     })
     void capturesJavaHeldClasses(String token) {
         assertTrue(lines.contains(token), token + " is missing from the vocabulary");
@@ -113,8 +111,9 @@ class TailwindVocabularyTest {
     }
 
     @Test
-    void preservesDataVariantsContainingEqualsSigns() {
-        assertTrue(lines.stream().anyMatch(t -> t.startsWith("data-[toast-state=") && t.endsWith("]:translate-x-0")),
+    void preservesDataVariantsContainingEqualsSigns() throws IOException {
+        // ToastStyles held the last library one (data-[toast-state=...]:...), so this is checked on the test-only fixtures, run through the same extraction function.
+        assertTrue(fixtureVocabulary().stream().anyMatch(t -> t.startsWith("data-[state=") && t.endsWith("]:-translate-x-full")),
                 "data-[...=...] variants must survive extraction untouched");
     }
 }
