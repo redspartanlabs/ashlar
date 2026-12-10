@@ -206,6 +206,18 @@
   Escape closes the overlay once focus is back inside it. A toast that dismisses
   itself no longer lets that keydown reach listeners above the toast region, with
   or without an overlay. Verified in Chromium-based headless Chrome only.
+- Pressing the scroll bar of an open Select or Combobox list inside a Modal,
+  a Drawer, a Popover or stacked Modals no longer closes the list. On a plain
+  page it stayed open; inside an overlay the browser moved focus to the dialog
+  as the press began, and the component read that as focus leaving. A press on
+  the scroll bar now keeps the list open and keeps focus on the trigger or input,
+  so the keyboard still works (Escape closes only the list). A Combobox no longer
+  reverts its text, and no longer fires `change`, when its scroll bar is pressed.
+  A press on an option, on the list's padding or anywhere outside it, a Tab,
+  Escape, and a script moving focus away behave as before. Verified in
+  Chromium-based headless Chrome only, with classic scroll bars (an overlay scroll
+  bar takes no press); a scroll bar on the left of a right-to-left page is
+  handled the same way.
 
 ### Removed
 
