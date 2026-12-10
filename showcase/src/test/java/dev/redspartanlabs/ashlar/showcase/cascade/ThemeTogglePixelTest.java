@@ -3,6 +3,7 @@ package dev.redspartanlabs.ashlar.showcase.cascade;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -22,8 +23,23 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * <p>No golden image is stored: painting differs by operating system and browser version, so only a rendering of the same page in the same browser is a fair reference. The fields are
  * captured with forced states (focus-visible, plain focus, hover, active) exactly as the parity suite forces them. Also compared, in five configurations, is the migrated toggle with
  * Ashlar's stylesheet ALONE against the legacy toggle with only its own utilities (no Tailwind page reset), both with the showcase's own page environment.
+ *
+ * <p>Every browser this suite opens, for the comparisons and for the controls, is a {@link #pixelBrowser}: the harness's browser with {@value #RASTER_FLAG}, as {@link TablePixelTest}'s is
+ * (issue #34). Without it, on the Linux CI runner (Chrome 158), 15 of 11352 captures of the legacy-then-migrated comparison differed by 1 to 31 anti-aliased pixels, at most 3 per color
+ * channel, always a forced hover or keyboard-focus state, and the same page captured twice differed at the same rate (9 of 3960 legacy against legacy, 5 of 3960 migrated against migrated),
+ * so the migration is not the cause; with the switch 0 of 7656 differed (diagnostic run 48498077520 of the draft PR #51, one run). Chrome redrawing only part of an already rasterized tile after
+ * a state is forced is the likely cause; Chrome's internals were not traced, and a measurement of zero is no promise for later runs. The comparison itself is unchanged: identical bytes, no
+ * tolerance, no retry. What the switch gives up: a difference that only Chrome's partial redraw would show is not exercised here. {@link TablePixelBrowserTest} pins what the browser is asked for.
  */
 class ThemeTogglePixelTest {
+
+    /** The one switch the browsers of this suite have beyond the harness's own (see the class comment); the same switch as {@link TablePixelTest#RASTER_FLAG}. */
+    static final String RASTER_FLAG = "--disable-partial-raster";
+
+    /** A browser for pixel captures of Theme Toggle. Every browser this suite opens comes from here. */
+    static DevToolsSession pixelBrowser(Path chrome) throws Exception {
+        return DevToolsSession.withStartupFlag(chrome, RASTER_FLAG);
+    }
 
     private static final List<String> MISMATCHES = new ArrayList<>();
     private static final List<String> FREE_MISMATCHES = new ArrayList<>();
@@ -94,7 +110,7 @@ class ThemeTogglePixelTest {
                 Map<String, String> legacy;
                 Map<String, String> migrated;
                 // One browser holds BOTH renderings: the comparison is always between two pictures taken by the same browser process.
-                try (DevToolsSession cdp = new DevToolsSession(session.chrome().executable())) {
+                try (DevToolsSession cdp = pixelBrowser(session.chrome().executable())) {
                     legacy = capture(cdp, legacyUrl);
                     migrated = capture(cdp, migratedUrl);
                 }
@@ -115,7 +131,7 @@ class ThemeTogglePixelTest {
                 String migratedUrl = server.registerRaw(ThemeToggleBrowser.page(List.of(ParityFrames.ASHLAR), config, bodies[0]).replace("</head>", "<style>" + environment + "</style></head>"));
                 Map<String, String> legacy;
                 Map<String, String> migrated;
-                try (DevToolsSession cdp = new DevToolsSession(session.chrome().executable())) {
+                try (DevToolsSession cdp = pixelBrowser(session.chrome().executable())) {
                     legacy = capture(cdp, legacyUrl);
                     migrated = capture(cdp, migratedUrl);
                 }
@@ -125,7 +141,7 @@ class ThemeTogglePixelTest {
             // Controls: the comparison can fail. The light toggle, then the same toggle with one thing wrong.
             ParityConfigs.Config light = ParityConfigs.get("light/none");
             String single = ThemeToggleBrowser.marked(ThemeToggleBrowser.field(ThemeToggleBrowser.CASES.get(0), ThemeToggleBrowser.idOf(0)));
-            try (DevToolsSession cdp = new DevToolsSession(session.chrome().executable())) {
+            try (DevToolsSession cdp = pixelBrowser(session.chrome().executable())) {
                 String page = ThemeToggleBrowser.page(List.of(ParityFrames.APP), light, single);
                 cdp.navigate(server.registerRaw(page));
                 controlOriginal = shot(cdp, ThemeToggleBrowser.idOf(0));

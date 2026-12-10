@@ -18,8 +18,9 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The contract of the browser {@link TablePixelTest} captures with (issue #34): it has partial rasterization switched off, no other suite's browser does, and the switch reaches the browser
- * that is started. These tests say what the browser is asked for; they cannot say that a future Chrome still honors the switch.
+ * The contract of the browsers {@link TablePixelTest} and {@link ThemeTogglePixelTest} capture with (issue #34 for Table; Theme Toggle's is the same switch for the same reason): they have
+ * partial rasterization switched off, no other suite's browser does, and the switch reaches the browser that is started. These tests say what the browsers are asked for; they cannot say
+ * that a future Chrome still honors the switch.
  */
 class TablePixelBrowserTest {
 
@@ -62,12 +63,33 @@ class TablePixelBrowserTest {
     }
 
     @Test
-    void noOtherSuiteAsksForAStartupFlagOrBorrowsTheTablePixelBrowser() throws IOException {
+    void theThemeTogglePixelFlagIsTheSameSwitchAndIsAddedTheSameWay() {
+        assertEquals(FLAG, ThemeTogglePixelTest.RASTER_FLAG);
+        assertEquals(TablePixelTest.RASTER_FLAG, ThemeTogglePixelTest.RASTER_FLAG);
+        List<String> expected = defaultCommand();
+        expected.add(expected.indexOf("about:blank"), FLAG);
+        assertEquals(expected, DevToolsSession.chromeCommand(CHROME, PROFILE, ThemeTogglePixelTest.RASTER_FLAG));
+    }
+
+    @Test
+    void themeTogglePixelTestOpensNoDefaultBrowserAndKeepsItsComparisonExact() {
+        String source = read(SOURCES.resolve("dev/redspartanlabs/ashlar/showcase/cascade/ThemeTogglePixelTest.java"));
+        assertFalse(source.contains("new DevToolsSession("), "ThemeTogglePixelTest must open its browsers through ThemeTogglePixelTest.pixelBrowser");
+        assertEquals(3, occurrences(source, "pixelBrowser(session.chrome().executable())"), "the two comparisons and the controls each open their browser through pixelBrowser");
+        // The picture comparison is still byte for byte: the switch is the only change, so no tolerance, noise envelope or retry has been added to this suite.
+        assertTrue(source.contains("!legacy.get(id).equals(migrated.get(id))"), "the pictures are compared for equal bytes");
+        for (String tolerance : List.of("PixelPolicy", "TablePixelRetry", "TablePixelNoiseEnvelopes", "Tolerance")) {
+            assertFalse(source.contains(tolerance), "ThemeTogglePixelTest must not use " + tolerance);
+        }
+    }
+
+    @Test
+    void onlyTheTableAndThemeTogglePixelSuitesAskForAStartupFlagOrBorrowAPixelBrowser() throws IOException {
         try (Stream<Path> files = Files.walk(SOURCES)) {
             List<String> users = files.filter(f -> f.toString().endsWith(".java"))
                     .filter(f -> Stream.of("withStartupFlag(", "pixelBrowser(", "disable-partial-raster").anyMatch(read(f)::contains))
                     .map(f -> f.getFileName().toString()).sorted().toList();
-            assertEquals(List.of("DevToolsSession.java", "TablePixelBrowserTest.java", "TablePixelTest.java"), users);
+            assertEquals(List.of("DevToolsSession.java", "TablePixelBrowserTest.java", "TablePixelTest.java", "ThemeTogglePixelTest.java"), users);
         }
     }
 
@@ -81,12 +103,16 @@ class TablePixelBrowserTest {
             }
             Assumptions.abort("Chrome not found; the real-browser command line was not tested");
         }
-        try (DevToolsSession pixel = TablePixelTest.pixelBrowser(chrome.get()); DevToolsSession plain = new DevToolsSession(chrome.get())) {
+        try (DevToolsSession pixel = TablePixelTest.pixelBrowser(chrome.get()); DevToolsSession toggle = ThemeTogglePixelTest.pixelBrowser(chrome.get());
+                DevToolsSession plain = new DevToolsSession(chrome.get())) {
             List<String> pixelSwitches = switches(pixel);
+            List<String> toggleSwitches = switches(toggle);
             List<String> plainSwitches = switches(plain);
-            // A switch both have shows that what was read is the command line, so the absence below means something.
-            assertTrue(pixelSwitches.contains("--hide-scrollbars") && plainSwitches.contains("--hide-scrollbars"), pixelSwitches + " / " + plainSwitches);
+            // A switch all three have shows that what was read is the command line, so the absence below means something.
+            assertTrue(pixelSwitches.contains("--hide-scrollbars") && toggleSwitches.contains("--hide-scrollbars") && plainSwitches.contains("--hide-scrollbars"),
+                    pixelSwitches + " / " + toggleSwitches + " / " + plainSwitches);
             assertTrue(pixelSwitches.contains(FLAG), "the Table pixel browser was started with the flag: " + pixelSwitches);
+            assertTrue(toggleSwitches.contains(FLAG), "the Theme Toggle pixel browser was started with the flag: " + toggleSwitches);
             assertFalse(plainSwitches.contains(FLAG), "a default browser was not: " + plainSwitches);
         }
     }
@@ -95,6 +121,14 @@ class TablePixelBrowserTest {
     private static List<String> switches(DevToolsSession cdp) throws Exception {
         cdp.navigate("chrome://version");
         return List.of(cdp.evaluate("document.getElementById('command_line').textContent").trim().split("\\s+"));
+    }
+
+    private static int occurrences(String text, String part) {
+        int count = 0;
+        for (int at = text.indexOf(part); at >= 0; at = text.indexOf(part, at + part.length())) {
+            count++;
+        }
+        return count;
     }
 
     private static String read(Path file) {
