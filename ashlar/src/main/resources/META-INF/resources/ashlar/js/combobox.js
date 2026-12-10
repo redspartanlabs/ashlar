@@ -37,6 +37,28 @@ function optionLabel(option) {
     return option.querySelector("span").textContent.trim();
 }
 
+// Whether a mouse press landed on the scroll bar of `scroller`, rather than on
+// its content, padding or border. The browser reports a press on a scroll bar
+// to the scroller itself (the event target is the listbox), with
+// offsetX/offsetY measured from its padding edge in its own, untransformed
+// units; the content box is `clientWidth` by `clientHeight` after whatever a
+// scroll bar on the left (a right-to-left page) takes, and what lies inside
+// the padding box but outside it is the scroll bar.
+function isScrollbarPress(event, scroller) {
+    if (event.target !== scroller) {
+        return false;
+    }
+    const style = window.getComputedStyle(scroller);
+    const left = scroller.clientLeft - parseFloat(style.borderLeftWidth);
+    const top = scroller.clientTop - parseFloat(style.borderTopWidth);
+    const paddingWidth = scroller.offsetWidth - parseFloat(style.borderLeftWidth) - parseFloat(style.borderRightWidth);
+    const paddingHeight = scroller.offsetHeight - parseFloat(style.borderTopWidth) - parseFloat(style.borderBottomWidth);
+    const { offsetX: x, offsetY: y } = event;
+    const inPadding = x >= 0 && y >= 0 && x < paddingWidth && y < paddingHeight;
+    const inContent = x >= left && x < left + scroller.clientWidth && y >= top && y < top + scroller.clientHeight;
+    return inPadding && !inContent;
+}
+
 function initCombobox(root) {
     const input = root.querySelector("[data-combobox-input]");
     const chevron = root.querySelector("[data-combobox-chevron]");
@@ -358,6 +380,24 @@ function initCombobox(root) {
         if (isOpen() && !event.composedPath().includes(root)) {
             closeMenu();
             revertToCommitted();
+        }
+    });
+
+    // A press on the listbox's own scroll bar must not move focus. On a plain page
+    // it does not. Inside a Modal or a Drawer (or any focusable ancestor) the
+    // browser's default action for the same `mousedown` focuses the nearest
+    // focusable ancestor, the dialog, which is outside this root, and the
+    // focusout handler below read that as the user leaving and closed the listbox
+    // under the pointer. A press on a scroll bar produces no `click`, so the
+    // outside-click listener never saw it either. Cancelling that one default
+    // action keeps focus where it was, so nothing is read as leaving and the keys
+    // still reach the control, and the scroll bar still scrolls (checked in
+    // Chromium: a track press and a thumb drag both move it). Only the scroll bar
+    // is excused: a press on an option, the padding or anywhere else is judged as
+    // before.
+    listbox.addEventListener("mousedown", (event) => {
+        if (isOpen() && !isClosing && isScrollbarPress(event, listbox)) {
+            event.preventDefault();
         }
     });
 
