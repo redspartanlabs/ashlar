@@ -1,0 +1,7 @@
+/* TEST-ONLY (Combobox migration oracle). Cumulative: the Toast oracle, imported unchanged (which is the Theme Toggle oracle, the Dropdown Menu oracle, the Floating oracle, the Overlay oracle, ...
+   down to the Tailwind-only stylesheet the showcase had before Ashlar's stylesheet was imported), PLUS the Tailwind classes the Combobox used before it moved to the ash-combobox classes.
+
+   Those classes are no longer emitted by the template or written by the script, so Tailwind would purge any of them nothing else uses. Pointing it at the legacy markup keeps them compiled, which
+   keeps the legacy rendering executable: the parity tests render the same Combobox with these classes and with the ash- classes, in the same browser, and compare. */
+@import "./toast-oracle-entry.css";
+@source "../resources/parity/combobox/combobox-legacy.html";

@@ -18,8 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The contract of the browsers {@link TablePixelTest} and {@link ThemeTogglePixelTest} capture with (issue #34 for Table; Theme Toggle's is the same switch for the same reason): they have
- * partial rasterization switched off, no other suite's browser does, and the switch reaches the browser that is started. These tests say what the browsers are asked for; they cannot say
+ * The contract of the browsers {@link TablePixelTest}, {@link ThemeTogglePixelTest} and {@link ComboboxPixelTest} capture with (issue #34 for Table; the other two are the same switch for the
+ * same reason): they have partial rasterization switched off, no other suite's browser does, and the switch reaches the browser that is started. These tests say what the browsers are asked for; they cannot say
  * that a future Chrome still honors the switch.
  */
 class TablePixelBrowserTest {
@@ -84,12 +84,33 @@ class TablePixelBrowserTest {
     }
 
     @Test
-    void onlyTheTableAndThemeTogglePixelSuitesAskForAStartupFlagOrBorrowAPixelBrowser() throws IOException {
+    void theComboboxPixelFlagIsTheSameSwitchAndIsAddedTheSameWay() {
+        assertEquals(FLAG, ComboboxPixelTest.RASTER_FLAG);
+        assertEquals(TablePixelTest.RASTER_FLAG, ComboboxPixelTest.RASTER_FLAG);
+        List<String> expected = defaultCommand();
+        expected.add(expected.indexOf("about:blank"), FLAG);
+        assertEquals(expected, DevToolsSession.chromeCommand(CHROME, PROFILE, ComboboxPixelTest.RASTER_FLAG));
+    }
+
+    @Test
+    void comboboxPixelTestOpensNoDefaultBrowserAndKeepsItsComparisonExact() {
+        String source = read(SOURCES.resolve("dev/redspartanlabs/ashlar/showcase/cascade/ComboboxPixelTest.java"));
+        assertFalse(source.contains("new DevToolsSession("), "ComboboxPixelTest must open its browsers through ComboboxPixelTest.pixelBrowser");
+        assertEquals(1, occurrences(source, "pixelBrowser(session.chrome().executable())"), "the comparison and its control share the one browser it opens through pixelBrowser");
+        // The picture comparison is still byte for byte: the switch is the only change, so no tolerance, noise envelope or retry has been added to this suite.
+        assertTrue(source.contains("!e.getValue().equals(current.get(e.getKey()))"), "the pictures are compared for equal bytes");
+        for (String tolerance : List.of("PixelPolicy", "TablePixelRetry", "TablePixelNoiseEnvelopes", "Tolerance")) {
+            assertFalse(source.contains(tolerance), "ComboboxPixelTest must not use " + tolerance);
+        }
+    }
+
+    @Test
+    void onlyTheTableThemeToggleAndComboboxPixelSuitesAskForAStartupFlagOrBorrowAPixelBrowser() throws IOException {
         try (Stream<Path> files = Files.walk(SOURCES)) {
             List<String> users = files.filter(f -> f.toString().endsWith(".java"))
                     .filter(f -> Stream.of("withStartupFlag(", "pixelBrowser(", "disable-partial-raster").anyMatch(read(f)::contains))
                     .map(f -> f.getFileName().toString()).sorted().toList();
-            assertEquals(List.of("DevToolsSession.java", "TablePixelBrowserTest.java", "TablePixelTest.java", "ThemeTogglePixelTest.java"), users);
+            assertEquals(List.of("ComboboxPixelTest.java", "DevToolsSession.java", "TablePixelBrowserTest.java", "TablePixelTest.java", "ThemeTogglePixelTest.java"), users);
         }
     }
 
@@ -104,15 +125,17 @@ class TablePixelBrowserTest {
             Assumptions.abort("Chrome not found; the real-browser command line was not tested");
         }
         try (DevToolsSession pixel = TablePixelTest.pixelBrowser(chrome.get()); DevToolsSession toggle = ThemeTogglePixelTest.pixelBrowser(chrome.get());
-                DevToolsSession plain = new DevToolsSession(chrome.get())) {
+                DevToolsSession combobox = ComboboxPixelTest.pixelBrowser(chrome.get()); DevToolsSession plain = new DevToolsSession(chrome.get())) {
             List<String> pixelSwitches = switches(pixel);
             List<String> toggleSwitches = switches(toggle);
+            List<String> comboboxSwitches = switches(combobox);
             List<String> plainSwitches = switches(plain);
             // A switch all three have shows that what was read is the command line, so the absence below means something.
-            assertTrue(pixelSwitches.contains("--hide-scrollbars") && toggleSwitches.contains("--hide-scrollbars") && plainSwitches.contains("--hide-scrollbars"),
-                    pixelSwitches + " / " + toggleSwitches + " / " + plainSwitches);
+            assertTrue(pixelSwitches.contains("--hide-scrollbars") && toggleSwitches.contains("--hide-scrollbars") && comboboxSwitches.contains("--hide-scrollbars")
+                    && plainSwitches.contains("--hide-scrollbars"), pixelSwitches + " / " + toggleSwitches + " / " + comboboxSwitches + " / " + plainSwitches);
             assertTrue(pixelSwitches.contains(FLAG), "the Table pixel browser was started with the flag: " + pixelSwitches);
             assertTrue(toggleSwitches.contains(FLAG), "the Theme Toggle pixel browser was started with the flag: " + toggleSwitches);
+            assertTrue(comboboxSwitches.contains(FLAG), "the Combobox pixel browser was started with the flag: " + comboboxSwitches);
             assertFalse(plainSwitches.contains(FLAG), "a default browser was not: " + plainSwitches);
         }
     }

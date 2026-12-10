@@ -1,0 +1,389 @@
+package dev.redspartanlabs.ashlar.showcase.cascade;
+
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * The scenarios the Combobox behaviour suites run: one sequence of trusted browser input per scenario, the snapshot ({@link ComboboxBrowser#SCRIPT}) taken once the page has settled after
+ * every step, and the expectations each step carries, written from what a Combobox is for (WAI-ARIA combobox with list autocomplete over a real hidden select), not from either rendering.
+ *
+ * <p>An expectation is a token of the snapshot ({@code exp=true}), {@code !token} (it must not be there) or {@code ~text} (the snapshot contains the text).
+ */
+final class ComboboxScenarios {
+
+    private ComboboxScenarios() {
+    }
+
+    record Step(String action, List<String> expect) {
+    }
+
+    record Scenario(String name, String variant, String host, boolean form, boolean rtl, boolean classic, List<Step> steps) {
+    }
+
+    private static Step s(String action, String... expect) {
+        return new Step(action, List.of(expect));
+    }
+
+    private static Scenario sc(String name, String variant, String host, boolean form, boolean rtl, boolean classic, Step... steps) {
+        return new Scenario(name, variant, host, form, rtl, classic, List.of(steps));
+    }
+
+    private static Scenario page(String name, String variant, Step... steps) {
+        return sc(name, variant, "page", false, false, false, steps);
+    }
+
+    private static final String IN = "#c1-input";
+    private static final String CLOSED = "list=none";
+
+    /** The scenarios of the default browser (no scroll bar to press on). */
+    static List<Scenario> all() {
+        List<Scenario> all = new ArrayList<>();
+        all.add(page("open-by-click", "basic",
+                s("none", "exp=false", CLOSED, "inv=-", "a11y=ok", "text=-", "val=-", "act=-"),
+                s("click|" + IN, "exp=true", "list=shown", "act=Apple", "focus=c1-input", "ad=c1-input-option-apple", "changes=0", "look=1/1/180deg"),
+                s("click|" + IN, "exp=true", "list=shown", "act=Apple"),
+                s("key|Escape", "exp=false", CLOSED, "act=-", "ad=-", "focus=c1-input", "look=0/0.95/none")));
+        all.add(page("open-by-focus-and-tab", "basic",
+                s("click|#before", "focus=before", CLOSED),
+                s("key|Tab", "focus=c1-input", "exp=true", "list=shown"),
+                s("key|Shift+Tab", "focus=before", "exp=false", CLOSED, "changes=1"),
+                s("key|Tab", "focus=c1-input", "exp=true", "list=shown"),
+                // Tab from the open list: where it goes depends on whether the browser makes a scrollable list a tab stop (Chrome does when its content overflows), so only the
+                // transcript pins it; the expectations of this step are the ones true either way.
+                s("key|Tab", "~focus="),
+                s("key|Tab", "~focus=", "exp=false", CLOSED)));
+        all.add(page("keyboard-selection", "basic",
+                s("click|" + IN, "act=Apple", "exp=true"),
+                s("key|ArrowDown", "act=Apricot"),
+                s("key|ArrowDown", "act=Banana"),
+                s("key|ArrowDown", "act=Grape"),
+                s("key|ArrowUp", "act=Banana"),
+                s("key|ArrowUp", "act=Apricot"),
+                s("key|ArrowUp", "act=Apple"),
+                s("key|ArrowUp", "~act=Dragon fruit"),
+                s("key|ArrowDown", "act=Apple"),
+                s("key|ArrowDown", "act=Apricot"),
+                s("key|Enter", "exp=false", CLOSED, "sel=Apricot", "val=apricot", "text=Apricot", "status=Apricot selected", "focus=c1-input", "changes=1", "chk=-"),
+                s("key|ArrowDown", "exp=true", "list=shown", "act=Apricot", "sel=Apricot", "chk=Apricot", "~opts=Apple|Apricot|Banana|Cherry|Grape|Lemon"),
+                s("key|Escape", "exp=false", CLOSED, "sel=Apricot", "val=apricot", "text=Apricot")));
+        all.add(page("arrow-keys-open-a-closed-list", "basic",
+                s("focus|c1-input", "exp=true", "list=shown"),
+                s("key|Escape", "exp=false", CLOSED),
+                s("key|ArrowDown", "exp=true", "list=shown", "act=Apple"),
+                s("key|Escape", CLOSED),
+                s("key|ArrowUp", "exp=true", "list=shown", "act=Apple")));
+        all.add(page("typing-filters", "basic",
+                s("click|" + IN, "exp=true"),
+                s("type|ap", "text=ap", "opts=Apple|Apricot|Grape", "act=Apple", "empty=-", "val=-"),
+                s("type|r", "text=apr", "opts=Apricot", "act=Apricot"),
+                s("key|Enter", "sel=Apricot", "val=apricot", "text=Apricot", CLOSED, "status=Apricot selected", "changes=1"),
+                s("click|" + IN, "exp=true", "~opts=Apple|Apricot|Banana|Cherry", "act=Apricot")));
+        all.add(page("no-match-shows-the-empty-row", "basic",
+                s("click|" + IN),
+                s("type|zz", "empty=shown", "opts=-", "act=-", "ad=-", "list=shown"),
+                s("key|Enter", "empty=shown", "sel=-", "val=-", "changes=0", "list=shown"),
+                s("key|Backspace", "empty=shown", "text=z"),
+                s("key|Backspace", "empty=-", "text=-", "~opts=Apple"),
+                s("type|q", "empty=shown"),
+                s("key|Escape", CLOSED, "text=-", "val=-", "sel=-", "focus=c1-input")));
+        all.add(page("escape-discards-what-was-typed", "selected",
+                s("click|" + IN, "exp=true", "text=Banana", "sel=Banana", "act=Banana", "chk=Banana"),
+                s("type|x", "val=-", "empty=shown", "changes=1"),
+                s("key|Escape", CLOSED, "text=Banana", "val=banana", "sel=Banana", "changes=2"),
+                s("key|Escape", CLOSED, "text=Banana", "changes=2")));
+        all.add(page("emptying-the-text-clears-the-value", "selected",
+                s("click|" + IN, "text=Banana"),
+                s("js|document.getElementById('c1-input').select()", "text=Banana"),
+                s("key|Backspace", "text=-", "val=-", "changes=1", "~opts=Apple"),
+                s("key|Shift+Tab", "focus=before", CLOSED, "text=-", "val=-", "sel=-", "chk=-")));
+        all.add(page("leaving-with-text-typed-reverts", "selected",
+                s("click|" + IN),
+                s("type|app", "val=-"),
+                s("key|Shift+Tab", "focus=before", CLOSED, "text=Banana", "val=banana", "sel=Banana")));
+        all.add(page("outside-click-closes-and-reverts", "basic",
+                s("click|" + IN, "exp=true"),
+                s("type|gr", "text=gr", "opts=Grape"),
+                s("click|#out", CLOSED, "text=-", "val=-", "sel=-", "focus=body", "act=-"),
+                s("click|" + IN, "exp=true", "~opts=Apple|Apricot"),
+                s("click|#pagebtn", CLOSED, "focus=pagebtn")));
+        all.add(page("mouse-selection-of-an-option", "basic",
+                s("click|" + IN, "exp=true"),
+                s("hover|[data-combobox-option]:nth-of-type(3)", "act=Banana"),
+                s("hover|[data-combobox-option]:nth-of-type(5)", "act=Grape"),
+                s("hclick|[data-combobox-option]:nth-of-type(2)", CLOSED, "sel=Apricot", "val=apricot", "text=Apricot", "status=Apricot selected", "focus=c1-input", "exp=false", "changes=2"),
+                s("click|#out", CLOSED, "text=Apricot", "val=apricot")));
+        all.add(page("a-disabled-option-cannot-be-chosen", "basic",
+                s("click|" + IN, "exp=true"),
+                s("hover|[data-combobox-option]:nth-of-type(3)", "act=Banana"),
+                s("hover|[data-combobox-option][aria-disabled=true]", "act=Banana"),
+                s("key|ArrowDown", "act=Grape"),
+                s("hclick|[data-combobox-option][aria-disabled=true]", CLOSED, "sel=-", "val=-", "text=-", "~changes=")));
+        all.add(page("a-held-press-on-an-option-closes-the-list-without-choosing", "basic",
+                s("click|" + IN, "exp=true"),
+                s("hold|option|400", CLOSED, "sel=-", "val=-", "text=-")));
+        all.add(page("a-click-inside-the-input-keeps-it-open-and-selects-the-text", "selected",
+                s("click|" + IN, "exp=true"),
+                s("click|" + IN, "exp=true", "list=shown"),
+                s("key|Escape", CLOSED)));
+        all.add(page("the-scrolling-list-follows-the-active-option", "scroll",
+                s("click|" + IN, "exp=true", "act=Option 1", "opts=40 options", "scrolled=no"),
+                s("key|ArrowUp", "act=Option 40", "scrolled=yes"),
+                s("key|ArrowDown", "act=Option 1", "scrolled=no"),
+                s("type|Option 3", "opts=11 options", "act=Option 3"),
+                s("key|ArrowDown", "act=Option 30"),
+                s("key|Enter", CLOSED, "sel=Option 30", "val=o30")));
+        all.add(page("a-disabled-combobox-does-nothing", "disabled",
+                s("none", "disabled=true", CLOSED, "text=Banana", "val=banana", "a11y=ok"),
+                s("click|" + IN, CLOSED, "focus=body"),
+                s("focus|c1-input", CLOSED, "focus=body"),
+                s("click|#before", "focus=before"),
+                s("key|Tab", "focus=after")));
+        all.add(page("help-text-is-described", "help",
+                s("none", "desc=c1-help", "inv=-", "err=-"),
+                s("click|" + IN, "desc=c1-help"),
+                s("key|Escape", "desc=c1-help")));
+        all.add(sc("required-error-appears-and-clears", "required", "page", true, false, false,
+                s("none", "err=-", "inv=-", "desc=c1-help"),
+                s("click|#submit", "~err=shown:", "inv=true", "~desc=c1-help c1-error", "invalids=1"),
+                s("click|" + IN, "exp=true", "inv=true", "~err=shown:"),
+                s("hclick|[data-combobox-option]:nth-of-type(2)", "err=-", "inv=-", "desc=c1-help", "sel=Apricot", "val=apricot"),
+                s("click|#submit", "err=-", "inv=-", "val=apricot"),
+                s("click|" + IN),
+                s("js|document.getElementById('c1-input').select()"),
+                s("key|Backspace", "val=-", "text=-"),
+                s("key|Shift+Tab", "focus=before", CLOSED, "text=-", "val=-"),
+                s("click|#submit", "~err=shown:", "inv=true", "~desc=c1-help c1-error")));
+        all.add(sc("an-error-set-by-the-server-and-then-cleared", "error", "page", false, false, false,
+                s("none", "~err=shown:Pick a fruit from the list.", "inv=true", "~desc=c1-error", "a11y=ok"),
+                s("click|" + IN, "exp=true", "inv=true", "~err=shown:"),
+                s("key|Enter", "sel=Apple", "err=-", "inv=-", "desc=-", "val=apple"),
+                s("click|" + IN, "err=-", "inv=-")));
+        all.add(sc("an-error-without-a-message-is-invalid-but-silent", "errordefault", "page", false, false, false,
+                s("none", "err=-", "inv=true", "desc=-", "a11y=ok")));
+        all.add(sc("a-required-field-with-a-server-error-validates-natively", "errorrequired", "page", true, false, false,
+                s("none", "~err=shown:Pick a fruit", "inv=true", "invalids=0"),
+                s("click|#submit", "~err=shown:Pick a fruit", "inv=true", "invalids=1"),
+                s("click|" + IN),
+                s("key|Enter", "err=-", "inv=-", "val=apple"),
+                s("click|#submit", "err=-", "inv=-", "invalids=1")));
+
+        for (String host : List.of("modal", "drawer", "popmodal", "stacked")) {
+            String opener = switch (host) {
+                case "modal" -> "#open-mo";
+                case "drawer" -> "#open-dr";
+                case "popmodal" -> "#open-pm";
+                default -> "#open-lo";
+            };
+            List<Step> steps = new ArrayList<>();
+            List<String> shown = new ArrayList<>();
+            steps.add(s("click|" + opener));
+            switch (host) {
+                case "stacked" -> {
+                    steps.add(s("click|#open-up", "up=shown"));
+                    shown.add("up=shown");
+                }
+                case "popmodal" -> {
+                    steps.add(s("click|#pop-t", "popover=open"));
+                    shown.add("popover=open");
+                    shown.add("pm=shown");
+                }
+                case "modal" -> shown.add("mo=shown");
+                default -> shown.add("dr=shown");
+            }
+            steps.add(s("click|" + IN, concat(shown, "exp=true", "list=shown", "focus=c1-input")));
+            steps.add(s("key|ArrowDown", concat(shown, "act=Apricot")));
+            steps.add(s("key|Escape", concat(shown, "exp=false", CLOSED, "text=-", "focus=c1-input")));
+            steps.add(s("click|" + IN, concat(shown, "exp=true", "list=shown")));
+            steps.add(s("hclick|[data-combobox-option]:nth-of-type(3)", concat(shown, CLOSED, "sel=Banana", "val=banana", "focus=c1-input")));
+            steps.add(s("key|ArrowDown", concat(shown, "exp=true", "list=shown")));
+            steps.add(s("key|Escape", concat(shown, "exp=false", CLOSED, "text=Banana")));
+            steps.add(s("click|#before", concat(shown, "focus=before")));
+            steps.add(s("click|" + IN, concat(shown, "exp=true")));
+            steps.add(s("click|#out", concat(shown, CLOSED, "text=Banana", "val=banana")));
+            all.add(sc("inside-" + host + "-escape-closes-only-the-list", "basic", host, false, false, false, steps.toArray(new Step[0])));
+        }
+        all.add(sc("escape-reaches-the-modal-once-the-list-is-closed", "basic", "modal", false, false, false,
+                s("click|#open-mo", "mo=shown"),
+                s("click|" + IN, "exp=true", "mo=shown"),
+                s("key|Escape", CLOSED, "mo=shown"),
+                s("key|Escape", "mo=hidden", "focus=open-mo")));
+        all.add(sc("escape-reaches-the-drawer-once-the-list-is-closed", "basic", "drawer", false, false, false,
+                s("click|#open-dr", "dr=shown"),
+                s("click|" + IN, "exp=true", "dr=shown"),
+                s("key|Escape", CLOSED, "dr=shown"),
+                s("key|Escape", "dr=hidden", "focus=open-dr")));
+        all.add(sc("escape-closes-the-list-then-the-popover-then-the-modal", "basic", "popmodal", false, false, false,
+                s("click|#open-pm", "pm=shown"),
+                s("click|#pop-t", "popover=open"),
+                s("click|" + IN, "exp=true", "popover=open"),
+                s("key|Escape", CLOSED, "popover=open", "pm=shown"),
+                s("key|Escape", "popover=closed", "pm=shown"),
+                s("key|Escape", "pm=hidden")));
+        all.add(sc("the-selection-is-kept-while-a-modal-is-closed-and-reopened", "selected", "modal", false, false, false,
+                s("click|#open-mo", "mo=shown"),
+                s("click|" + IN, "exp=true", "text=Banana", "act=Banana"),
+                s("key|Escape", CLOSED),
+                s("key|Escape", "mo=hidden"),
+                s("click|#open-mo", "mo=shown", "text=Banana", "val=banana", CLOSED)));
+        all.add(sc("in-a-right-to-left-page", "basic", "page", false, true, false,
+                s("click|" + IN, "exp=true", "act=Apple", "list=shown"),
+                s("key|ArrowDown", "act=Apricot"),
+                s("key|Enter", "sel=Apricot", CLOSED, "text=Apricot")));
+        return all;
+    }
+
+    /** The scenarios of the browser with classic scroll bars: a press on the list's scroll bar must not close it, anywhere. */
+    static List<Scenario> classic() {
+        List<Scenario> all = new ArrayList<>();
+        for (String host : List.of("page", "modal", "drawer")) {
+            String opener = host.equals("modal") ? "#open-mo" : host.equals("drawer") ? "#open-dr" : null;
+            List<Step> steps = new ArrayList<>();
+            if (opener != null) {
+                steps.add(s("click|" + opener));
+            }
+            steps.add(s("click|" + IN, "exp=true", "list=shown", "scrolled=no", "focus=c1-input"));
+            steps.add(s("drag|90", "exp=true", "list=shown", "focus=c1-input", "scrolled=yes", "changes=0"));
+            steps.add(s("press|scrollbar", "exp=true", "list=shown", "focus=c1-input", "changes=0"));
+            steps.add(s("key|ArrowDown", "exp=true", "list=shown", "focus=c1-input"));
+            steps.add(s("key|Enter", "exp=false", CLOSED, "focus=c1-input", "changes=1"));
+            all.add(sc("scroll-bar-press-in-" + host, "scroll", host, false, false, true, steps.toArray(new Step[0])));
+        }
+        all.add(sc("scroll-bar-press-in-a-right-to-left-page", "scroll", "page", false, true, true,
+                s("click|" + IN, "exp=true", "list=shown"),
+                s("press|scrollbar", "exp=true", "list=shown", "focus=c1-input"),
+                s("press|out", CLOSED)));
+        all.add(sc("a-press-on-the-list-padding-is-judged-as-before", "scroll", "page", false, false, true,
+                s("click|" + IN, "exp=true", "list=shown"),
+                s("press|padTop", CLOSED)));
+        return all;
+    }
+
+    private static String[] concat(List<String> a, String... b) {
+        List<String> out = new ArrayList<>(a);
+        out.addAll(Arrays.asList(b));
+        return out.toArray(new String[0]);
+    }
+
+    // ---------------------------------------------------------------- running
+
+    /** Navigates, waits for the page, and returns the snapshot after load and after every step (so one more than there are steps). */
+    static List<String> run(DevToolsSession cdp, String url, Scenario scenario, boolean reducedMotion) throws Exception {
+        OverlayBrowser.viewport(cdp, 1000, 1100);
+        OverlayBrowser.reducedMotion(cdp, reducedMotion);
+        cdp.navigate(url);
+        OverlayBrowser.ready(cdp);
+        String sheets = cdp.evaluate("(function(){var ok=[].every.call(document.styleSheets,function(s){try{return s.cssRules.length>0}catch(e){return false}});return document.styleSheets.length+':'+ok})()");
+        if (!sheets.endsWith(":true") || sheets.startsWith("0:")) {
+            throw new IllegalStateException("every stylesheet must have loaded - infrastructure failure, not a result: " + sheets);
+        }
+        ComboboxBrowser.perform(cdp, "leave");
+        List<String> out = new ArrayList<>();
+        out.add(settled(cdp));
+        for (Step step : scenario.steps()) {
+            ComboboxBrowser.perform(cdp, step.action());
+            out.add(settled(cdp));
+        }
+        return out;
+    }
+
+    /**
+     * The snapshot once two readings 80ms apart agree twice in a row while no transition or animation is running anywhere on the page (an overlay's fade is not in the snapshot, but
+     * it ends with the overlay's state changing, so it has to be waited for); at most about three seconds.
+     */
+    static String settled(DevToolsSession cdp) throws Exception {
+        String previous = ComboboxBrowser.snapshot(cdp);
+        int stable = 0;
+        for (int i = 0; i < 40 && stable < 2; i++) {
+            Thread.sleep(80);
+            String now = ComboboxBrowser.snapshot(cdp);
+            boolean idle = cdp.evaluate("String(window.__busy())").equals("0");
+            stable = idle && now.equals(previous) ? stable + 1 : 0;
+            previous = now;
+        }
+        return previous;
+    }
+
+    /** The expectations the snapshots do not meet (empty when every one is met). The first snapshot is the page after load, so step i is checked against snapshot i + 1. */
+    static List<String> unmet(String who, Scenario scenario, List<String> snapshots) {
+        List<String> problems = new ArrayList<>();
+        for (int i = 0; i < scenario.steps().size(); i++) {
+            Step step = scenario.steps().get(i);
+            String snapshot = snapshots.get(i + 1);
+            List<String> tokens = Arrays.asList(snapshot.split(";"));
+            for (String e : step.expect()) {
+                boolean met;
+                if (e.startsWith("~")) {
+                    met = snapshot.contains(e.substring(1));
+                } else if (e.startsWith("!")) {
+                    met = !tokens.contains(e.substring(1));
+                } else {
+                    met = tokens.contains(e);
+                }
+                if (!met) {
+                    problems.add(who + " | " + scenario.name() + " | step #" + i + " " + step.action() + " | expected " + e + "\n    got " + snapshot);
+                }
+            }
+        }
+        return problems;
+    }
+
+    /** The transcript file's text of the scenarios: "## name" then one "action TAB snapshot" line per step (the first line is the page after load). */
+    static String transcript(List<Scenario> scenarios, Map<String, List<String>> snapshots) {
+        StringBuilder sb = new StringBuilder();
+        for (Scenario s : scenarios) {
+            sb.append("## ").append(s.name()).append('\n');
+            List<String> shots = snapshots.get(s.name());
+            sb.append("load\t").append(shots.get(0)).append('\n');
+            for (int i = 0; i < s.steps().size(); i++) {
+                sb.append(s.steps().get(i).action()).append('\t').append(shots.get(i + 1)).append('\n');
+            }
+        }
+        return sb.toString();
+    }
+
+    static Map<String, List<String>> parse(String transcript) {
+        Map<String, List<String>> out = new LinkedHashMap<>();
+        String name = null;
+        for (String line : transcript.split("\n")) {
+            if (line.startsWith("## ")) {
+                name = line.substring(3);
+                out.put(name, new ArrayList<>());
+            } else if (!line.isBlank() && name != null) {
+                out.get(name).add(line.substring(line.indexOf('\t') + 1));
+            }
+        }
+        return out;
+    }
+
+    /**
+     * Every scenario in its own fresh browser (the default one, or the one with classic scroll bars), once per rendering: the legacy markup with the frozen legacy script, or the real
+     * template's markup with the real script. Returns the snapshots of each scenario by name.
+     */
+    static Map<String, List<String>> runAll(ParitySession session, CascadeFixtureServer server, boolean legacyRendering, List<Scenario> scenarios, boolean reducedMotion) throws Exception {
+        String base = legacyRendering ? server.registerScriptsOverAshlar(Map.of("combobox.js", ComboboxBrowser.resource("/parity/combobox/combobox-legacy.js"))) : server.ashlarScript("");
+        Map<String, List<String>> out = new LinkedHashMap<>();
+        for (Scenario scenario : scenarios) {
+            String url = server.registerRaw(ComboboxBrowser.page(legacyRendering, scenario.variant(), scenario.host(), scenario.form(), scenario.rtl(), base));
+            try (DevToolsSession cdp = open(scenario.classic(), session.chrome().executable())) {
+                out.put(scenario.name(), run(cdp, url, scenario, reducedMotion));
+            }
+        }
+        return out;
+    }
+
+    /** The scenarios of both browsers, in the order the transcript file holds them. */
+    static List<Scenario> everything() {
+        List<Scenario> all = new ArrayList<>(all());
+        all.addAll(classic());
+        return all;
+    }
+
+    /** The default browser: a Chrome the harness launches. */
+    static DevToolsSession open(boolean classic, Path chrome) throws Exception {
+        return classic ? ComboboxBrowser.classicScrollbars(chrome) : new DevToolsSession(chrome);
+    }
+}
