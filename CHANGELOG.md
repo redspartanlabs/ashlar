@@ -128,6 +128,44 @@
   Code that read the `hidden` class on a toast's title or message should read
   the `hidden` attribute instead.
 
+- Combobox is styled by Ashlar's own CSS (`components/combobox.css`, with the
+  internal list primitives in `components/listbox.css`, and the field chrome it
+  shares with Text Input, Number Input, Textarea and Search Input in
+  `components/field.css`) instead of Tailwind utility classes. Its template
+  parameters and defaults, markup structure, ARIA wiring, `data-combobox-*`
+  hooks, keyboard and mouse behavior, filtering, the hidden `<select>` that
+  submits and validates, Escape handling (one Escape closes only the list), the
+  scroll-bar press fix, the 150ms open and close transition and its
+  reduced-motion behavior are unchanged; the parts now carry `ash-field`,
+  `ash-combobox`, `ash-combobox__input`, `ash-combobox__chevron`,
+  `ash-listbox`, `ash-listbox__option`, `ash-listbox__label`,
+  `ash-listbox__check` and `ash-listbox__empty`, and the hidden select and the
+  status line use `ash-sr-only`. It was compared against its previous Tailwind
+  rendering in headless Chrome, in all 22 showcase configurations: computed
+  styles, motion, skin hooks and pixels (exactly, every state made by real
+  input), and its behavior was run side by side with the previous script on the
+  same trusted input. It now needs `ashlar.css` (it no longer works with
+  Tailwind's utilities alone).
+- The Combobox's open and closed state is no longer expressed with classes. The
+  list carries the `hidden` attribute when closed (it was the `hidden` class)
+  and `data-state` (`closed` or `open`) selects its visual state (the script
+  used to toggle `opacity-*` and `scale-*` classes); the chevron's `data-state`
+  replaces `rotate-180`; and the "No matching options" row and the error
+  paragraph are shown and hidden with the `hidden` attribute. Code that read
+  those classes to tell whether a Combobox is open, or whether its error is
+  shown, should read `hidden` or `data-state` instead.
+- `data-combobox-error-classes` is removed from the Combobox's input, and the
+  script no longer swaps class lists. The invalid look is drawn from
+  `aria-invalid="true"`, as Text Input's is. Select, Date Picker and Date Range
+  Picker keep theirs.
+- A Combobox rendered with `error = true` and a message now shows the red error
+  border, hover and focus ring from the first paint. Before, it announced
+  `aria-invalid="true"` and showed the message but kept the normal border, and
+  turned red only after the first native `invalid` event. A Combobox with
+  `error = true` and no message is styled the same way (it still renders no
+  message, as before). `aria-describedby`, the error message rules and native
+  validation are unchanged.
+
 ### Fixed
 
 - Closing a Drawer under a Modal no longer unlocks the page while the Modal is

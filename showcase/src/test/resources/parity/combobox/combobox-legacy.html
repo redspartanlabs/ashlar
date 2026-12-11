@@ -1,0 +1,4848 @@
+<!doctype html>
+<!-- TEST-ONLY. The PRE-MIGRATION markup of the Combobox: what combobox.jte (blob 1319aa0c378e4aca7d53bb95f4693b4f03089708) rendered at commit cf40a90 (the commit before the Combobox migration)
+     for each variant ComboboxBrowser.VARIANTS lists, with the name "zzcb" (a page replaces it with its own). It is never served. Tailwind compiles this file (see
+     combobox-oracle-entry.css and combobox-legacy-scoped-entry.css) so the legacy rendering stays reproducible, and the tests read the class strings back out of it: one source
+     of truth for what "legacy" means. The icons are the Icon component's current ash-icon h-4 w-4, which IconLegacyMarkup writes back to the Tailwind classes the Icon had
+     before it moved, exactly as the other families do. Each variant starts at its marker line; text before the first marker is not markup.
+     The classes the script adds at run time are not in any variant's initial markup, so the state roles below carry them (the script adds opacity-100 and scale-100 to open the
+     list and removes them (opacity-0 scale-95) to close it, adds rotate-180 to the chevron, and removes hidden to show the list, the empty row and the error): -->
+<div data-legacy-role="open-list" class="opacity-100 scale-100"></div>
+<div data-legacy-role="open-chevron" class="rotate-180"></div>
+<!-- ==== variant: basic ==== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="mb-6" data-combobox data-placeholder="Search...">
+    <label id="zzcb-label" for="zzcb-input" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Fruit
+        
+    </label>
+
+    <div class="relative w-full max-w-sm">
+        <input
+                type="text"
+                id="zzcb-input"
+                data-combobox-input
+                value=""
+                placeholder="Search..."
+               
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="zzcb-listbox"
+                aria-autocomplete="list"
+               
+               
+               
+                data-combobox-error-classes="block w-full rounded-md border border-red-500 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="block w-full rounded-md border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+        >
+        
+        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500">
+            <span data-combobox-chevron class="inline-flex transition-transform duration-150 ease-out motion-reduce:transition-none">
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+
+            </span>
+        </span>
+
+        
+        <select
+                name="zzcb"
+                data-combobox-value
+                class="sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+        >
+            <option value=""></option>
+            
+                <option value="apple">Apple</option>
+            
+                <option value="apricot">Apricot</option>
+            
+                <option value="banana">Banana</option>
+            
+                <option value="cherry" disabled>Cherry</option>
+            
+                <option value="grape">Grape</option>
+            
+                <option value="lemon">Lemon</option>
+            
+                <option value="dragon">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</option>
+            
+        </select>
+
+        <ul
+                id="zzcb-listbox"
+                data-combobox-listbox
+                role="listbox"
+                aria-labelledby="zzcb-label"
+                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+        >
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apple"
+                        data-combobox-option
+                        data-combobox-option-value="apple"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apple</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apricot"
+                        data-combobox-option
+                        data-combobox-option-value="apricot"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apricot</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-banana"
+                        data-combobox-option
+                        data-combobox-option-value="banana"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Banana</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-cherry"
+                        data-combobox-option
+                        data-combobox-option-value="cherry"
+                        role="option"
+                        aria-selected="false"
+                        aria-disabled="true"
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Cherry</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-grape"
+                        data-combobox-option
+                        data-combobox-option-value="grape"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Grape</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-lemon"
+                        data-combobox-option
+                        data-combobox-option-value="lemon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Lemon</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-dragon"
+                        data-combobox-option
+                        data-combobox-option-value="dragon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+            <li data-combobox-empty class="hidden px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No matching options</li>
+        </ul>
+
+        <p class="sr-only" data-combobox-status aria-live="polite"></p>
+    </div>
+
+    
+    
+
+    <p id="zzcb-error" data-combobox-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">Please make a selection.</p>
+</div>
+
+<script type="module" src="/ashlar/js/combobox.js"></script>
+<!-- ==== variant: selected ==== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="mb-6" data-combobox data-placeholder="Search...">
+    <label id="zzcb-label" for="zzcb-input" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Fruit
+        
+    </label>
+
+    <div class="relative w-full max-w-sm">
+        <input
+                type="text"
+                id="zzcb-input"
+                data-combobox-input
+                value="Banana"
+                placeholder="Search..."
+               
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="zzcb-listbox"
+                aria-autocomplete="list"
+               
+               
+               
+                data-combobox-error-classes="block w-full rounded-md border border-red-500 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="block w-full rounded-md border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+        >
+        
+        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500">
+            <span data-combobox-chevron class="inline-flex transition-transform duration-150 ease-out motion-reduce:transition-none">
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+
+            </span>
+        </span>
+
+        
+        <select
+                name="zzcb"
+                data-combobox-value
+                class="sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+        >
+            <option value=""></option>
+            
+                <option value="apple">Apple</option>
+            
+                <option value="apricot">Apricot</option>
+            
+                <option value="banana" selected>Banana</option>
+            
+                <option value="cherry" disabled>Cherry</option>
+            
+                <option value="grape">Grape</option>
+            
+                <option value="lemon">Lemon</option>
+            
+                <option value="dragon">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</option>
+            
+        </select>
+
+        <ul
+                id="zzcb-listbox"
+                data-combobox-listbox
+                role="listbox"
+                aria-labelledby="zzcb-label"
+                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+        >
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apple"
+                        data-combobox-option
+                        data-combobox-option-value="apple"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apple</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apricot"
+                        data-combobox-option
+                        data-combobox-option-value="apricot"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apricot</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-banana"
+                        data-combobox-option
+                        data-combobox-option-value="banana"
+                        role="option"
+                        aria-selected="true"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Banana</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-cherry"
+                        data-combobox-option
+                        data-combobox-option-value="cherry"
+                        role="option"
+                        aria-selected="false"
+                        aria-disabled="true"
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Cherry</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-grape"
+                        data-combobox-option
+                        data-combobox-option-value="grape"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Grape</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-lemon"
+                        data-combobox-option
+                        data-combobox-option-value="lemon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Lemon</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-dragon"
+                        data-combobox-option
+                        data-combobox-option-value="dragon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+            <li data-combobox-empty class="hidden px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No matching options</li>
+        </ul>
+
+        <p class="sr-only" data-combobox-status aria-live="polite"></p>
+    </div>
+
+    
+    
+
+    <p id="zzcb-error" data-combobox-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">Please make a selection.</p>
+</div>
+
+<script type="module" src="/ashlar/js/combobox.js"></script>
+<!-- ==== variant: scroll ==== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="mb-6" data-combobox data-placeholder="Search...">
+    <label id="zzcb-label" for="zzcb-input" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Number
+        
+    </label>
+
+    <div class="relative w-full max-w-sm">
+        <input
+                type="text"
+                id="zzcb-input"
+                data-combobox-input
+                value=""
+                placeholder="Search..."
+               
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="zzcb-listbox"
+                aria-autocomplete="list"
+               
+               
+               
+                data-combobox-error-classes="block w-full rounded-md border border-red-500 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="block w-full rounded-md border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+        >
+        
+        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500">
+            <span data-combobox-chevron class="inline-flex transition-transform duration-150 ease-out motion-reduce:transition-none">
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+
+            </span>
+        </span>
+
+        
+        <select
+                name="zzcb"
+                data-combobox-value
+                class="sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+        >
+            <option value=""></option>
+            
+                <option value="o1">Option 1</option>
+            
+                <option value="o2">Option 2</option>
+            
+                <option value="o3">Option 3</option>
+            
+                <option value="o4">Option 4</option>
+            
+                <option value="o5">Option 5</option>
+            
+                <option value="o6">Option 6</option>
+            
+                <option value="o7">Option 7</option>
+            
+                <option value="o8">Option 8</option>
+            
+                <option value="o9">Option 9</option>
+            
+                <option value="o10">Option 10</option>
+            
+                <option value="o11">Option 11</option>
+            
+                <option value="o12">Option 12</option>
+            
+                <option value="o13">Option 13</option>
+            
+                <option value="o14">Option 14</option>
+            
+                <option value="o15">Option 15</option>
+            
+                <option value="o16">Option 16</option>
+            
+                <option value="o17">Option 17</option>
+            
+                <option value="o18">Option 18</option>
+            
+                <option value="o19">Option 19</option>
+            
+                <option value="o20">Option 20</option>
+            
+                <option value="o21">Option 21</option>
+            
+                <option value="o22">Option 22</option>
+            
+                <option value="o23">Option 23</option>
+            
+                <option value="o24">Option 24</option>
+            
+                <option value="o25">Option 25</option>
+            
+                <option value="o26">Option 26</option>
+            
+                <option value="o27">Option 27</option>
+            
+                <option value="o28">Option 28</option>
+            
+                <option value="o29">Option 29</option>
+            
+                <option value="o30">Option 30</option>
+            
+                <option value="o31">Option 31</option>
+            
+                <option value="o32">Option 32</option>
+            
+                <option value="o33">Option 33</option>
+            
+                <option value="o34">Option 34</option>
+            
+                <option value="o35">Option 35</option>
+            
+                <option value="o36">Option 36</option>
+            
+                <option value="o37">Option 37</option>
+            
+                <option value="o38">Option 38</option>
+            
+                <option value="o39">Option 39</option>
+            
+                <option value="o40">Option 40</option>
+            
+        </select>
+
+        <ul
+                id="zzcb-listbox"
+                data-combobox-listbox
+                role="listbox"
+                aria-labelledby="zzcb-label"
+                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+        >
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o1"
+                        data-combobox-option
+                        data-combobox-option-value="o1"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 1</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o2"
+                        data-combobox-option
+                        data-combobox-option-value="o2"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 2</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o3"
+                        data-combobox-option
+                        data-combobox-option-value="o3"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 3</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o4"
+                        data-combobox-option
+                        data-combobox-option-value="o4"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 4</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o5"
+                        data-combobox-option
+                        data-combobox-option-value="o5"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 5</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o6"
+                        data-combobox-option
+                        data-combobox-option-value="o6"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 6</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o7"
+                        data-combobox-option
+                        data-combobox-option-value="o7"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 7</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o8"
+                        data-combobox-option
+                        data-combobox-option-value="o8"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 8</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o9"
+                        data-combobox-option
+                        data-combobox-option-value="o9"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 9</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o10"
+                        data-combobox-option
+                        data-combobox-option-value="o10"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 10</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o11"
+                        data-combobox-option
+                        data-combobox-option-value="o11"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 11</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o12"
+                        data-combobox-option
+                        data-combobox-option-value="o12"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 12</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o13"
+                        data-combobox-option
+                        data-combobox-option-value="o13"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 13</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o14"
+                        data-combobox-option
+                        data-combobox-option-value="o14"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 14</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o15"
+                        data-combobox-option
+                        data-combobox-option-value="o15"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 15</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o16"
+                        data-combobox-option
+                        data-combobox-option-value="o16"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 16</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o17"
+                        data-combobox-option
+                        data-combobox-option-value="o17"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 17</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o18"
+                        data-combobox-option
+                        data-combobox-option-value="o18"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 18</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o19"
+                        data-combobox-option
+                        data-combobox-option-value="o19"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 19</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o20"
+                        data-combobox-option
+                        data-combobox-option-value="o20"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 20</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o21"
+                        data-combobox-option
+                        data-combobox-option-value="o21"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 21</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o22"
+                        data-combobox-option
+                        data-combobox-option-value="o22"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 22</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o23"
+                        data-combobox-option
+                        data-combobox-option-value="o23"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 23</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o24"
+                        data-combobox-option
+                        data-combobox-option-value="o24"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 24</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o25"
+                        data-combobox-option
+                        data-combobox-option-value="o25"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 25</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o26"
+                        data-combobox-option
+                        data-combobox-option-value="o26"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 26</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o27"
+                        data-combobox-option
+                        data-combobox-option-value="o27"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 27</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o28"
+                        data-combobox-option
+                        data-combobox-option-value="o28"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 28</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o29"
+                        data-combobox-option
+                        data-combobox-option-value="o29"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 29</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o30"
+                        data-combobox-option
+                        data-combobox-option-value="o30"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 30</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o31"
+                        data-combobox-option
+                        data-combobox-option-value="o31"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 31</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o32"
+                        data-combobox-option
+                        data-combobox-option-value="o32"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 32</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o33"
+                        data-combobox-option
+                        data-combobox-option-value="o33"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 33</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o34"
+                        data-combobox-option
+                        data-combobox-option-value="o34"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 34</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o35"
+                        data-combobox-option
+                        data-combobox-option-value="o35"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 35</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o36"
+                        data-combobox-option
+                        data-combobox-option-value="o36"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 36</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o37"
+                        data-combobox-option
+                        data-combobox-option-value="o37"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 37</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o38"
+                        data-combobox-option
+                        data-combobox-option-value="o38"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 38</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o39"
+                        data-combobox-option
+                        data-combobox-option-value="o39"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 39</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-o40"
+                        data-combobox-option
+                        data-combobox-option-value="o40"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Option 40</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+            <li data-combobox-empty class="hidden px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No matching options</li>
+        </ul>
+
+        <p class="sr-only" data-combobox-status aria-live="polite"></p>
+    </div>
+
+    
+    
+
+    <p id="zzcb-error" data-combobox-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">Please make a selection.</p>
+</div>
+
+<script type="module" src="/ashlar/js/combobox.js"></script>
+<!-- ==== variant: disabled ==== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="mb-6" data-combobox data-placeholder="Search...">
+    <label id="zzcb-label" for="zzcb-input" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Fruit
+        
+    </label>
+
+    <div class="relative w-full max-w-sm">
+        <input
+                type="text"
+                id="zzcb-input"
+                data-combobox-input
+                value="Banana"
+                placeholder="Search..."
+                disabled
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="zzcb-listbox"
+                aria-autocomplete="list"
+               
+               
+               
+                data-combobox-error-classes="block w-full rounded-md border border-red-500 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="block w-full rounded-md border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+        >
+        
+        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500">
+            <span data-combobox-chevron class="inline-flex transition-transform duration-150 ease-out motion-reduce:transition-none">
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+
+            </span>
+        </span>
+
+        
+        <select
+                name="zzcb"
+                data-combobox-value
+                class="sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+                disabled
+               
+        >
+            <option value=""></option>
+            
+                <option value="apple">Apple</option>
+            
+                <option value="apricot">Apricot</option>
+            
+                <option value="banana" selected>Banana</option>
+            
+                <option value="cherry" disabled>Cherry</option>
+            
+                <option value="grape">Grape</option>
+            
+                <option value="lemon">Lemon</option>
+            
+                <option value="dragon">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</option>
+            
+        </select>
+
+        <ul
+                id="zzcb-listbox"
+                data-combobox-listbox
+                role="listbox"
+                aria-labelledby="zzcb-label"
+                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+        >
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apple"
+                        data-combobox-option
+                        data-combobox-option-value="apple"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apple</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apricot"
+                        data-combobox-option
+                        data-combobox-option-value="apricot"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apricot</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-banana"
+                        data-combobox-option
+                        data-combobox-option-value="banana"
+                        role="option"
+                        aria-selected="true"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Banana</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-cherry"
+                        data-combobox-option
+                        data-combobox-option-value="cherry"
+                        role="option"
+                        aria-selected="false"
+                        aria-disabled="true"
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Cherry</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-grape"
+                        data-combobox-option
+                        data-combobox-option-value="grape"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Grape</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-lemon"
+                        data-combobox-option
+                        data-combobox-option-value="lemon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Lemon</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-dragon"
+                        data-combobox-option
+                        data-combobox-option-value="dragon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+            <li data-combobox-empty class="hidden px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No matching options</li>
+        </ul>
+
+        <p class="sr-only" data-combobox-status aria-live="polite"></p>
+    </div>
+
+    
+    
+
+    <p id="zzcb-error" data-combobox-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">Please make a selection.</p>
+</div>
+
+<script type="module" src="/ashlar/js/combobox.js"></script>
+<!-- ==== variant: help ==== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="mb-6" data-combobox data-placeholder="Search...">
+    <label id="zzcb-label" for="zzcb-input" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Fruit
+        
+    </label>
+
+    <div class="relative w-full max-w-sm">
+        <input
+                type="text"
+                id="zzcb-input"
+                data-combobox-input
+                value=""
+                placeholder="Search..."
+               
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="zzcb-listbox"
+                aria-autocomplete="list"
+               
+               
+                aria-describedby="zzcb-help"
+                data-combobox-error-classes="block w-full rounded-md border border-red-500 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="block w-full rounded-md border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+        >
+        
+        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500">
+            <span data-combobox-chevron class="inline-flex transition-transform duration-150 ease-out motion-reduce:transition-none">
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+
+            </span>
+        </span>
+
+        
+        <select
+                name="zzcb"
+                data-combobox-value
+                class="sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+        >
+            <option value=""></option>
+            
+                <option value="apple">Apple</option>
+            
+                <option value="apricot">Apricot</option>
+            
+                <option value="banana">Banana</option>
+            
+                <option value="cherry" disabled>Cherry</option>
+            
+                <option value="grape">Grape</option>
+            
+                <option value="lemon">Lemon</option>
+            
+                <option value="dragon">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</option>
+            
+        </select>
+
+        <ul
+                id="zzcb-listbox"
+                data-combobox-listbox
+                role="listbox"
+                aria-labelledby="zzcb-label"
+                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+        >
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apple"
+                        data-combobox-option
+                        data-combobox-option-value="apple"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apple</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apricot"
+                        data-combobox-option
+                        data-combobox-option-value="apricot"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apricot</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-banana"
+                        data-combobox-option
+                        data-combobox-option-value="banana"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Banana</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-cherry"
+                        data-combobox-option
+                        data-combobox-option-value="cherry"
+                        role="option"
+                        aria-selected="false"
+                        aria-disabled="true"
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Cherry</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-grape"
+                        data-combobox-option
+                        data-combobox-option-value="grape"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Grape</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-lemon"
+                        data-combobox-option
+                        data-combobox-option-value="lemon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Lemon</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-dragon"
+                        data-combobox-option
+                        data-combobox-option-value="dragon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+            <li data-combobox-empty class="hidden px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No matching options</li>
+        </ul>
+
+        <p class="sr-only" data-combobox-status aria-live="polite"></p>
+    </div>
+
+    
+    
+        <p id="zzcb-help" class="mt-1 text-sm text-slate-500 dark:text-slate-400">Pick the fruit you want.</p>
+    
+
+    <p id="zzcb-error" data-combobox-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">Please make a selection.</p>
+</div>
+
+<script type="module" src="/ashlar/js/combobox.js"></script>
+<!-- ==== variant: required ==== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="mb-6" data-combobox data-placeholder="Search...">
+    <label id="zzcb-label" for="zzcb-input" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Fruit
+        
+            <span class="text-red-600 dark:text-red-400" aria-hidden="true"> *</span>
+        
+    </label>
+
+    <div class="relative w-full max-w-sm">
+        <input
+                type="text"
+                id="zzcb-input"
+                data-combobox-input
+                value=""
+                placeholder="Search..."
+               
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="zzcb-listbox"
+                aria-autocomplete="list"
+                aria-required="true"
+               
+                aria-describedby="zzcb-help"
+                data-combobox-error-classes="block w-full rounded-md border border-red-500 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="block w-full rounded-md border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+        >
+        
+        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500">
+            <span data-combobox-chevron class="inline-flex transition-transform duration-150 ease-out motion-reduce:transition-none">
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+
+            </span>
+        </span>
+
+        
+        <select
+                name="zzcb"
+                data-combobox-value
+                class="sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+                required
+        >
+            <option value=""></option>
+            
+                <option value="apple">Apple</option>
+            
+                <option value="apricot">Apricot</option>
+            
+                <option value="banana">Banana</option>
+            
+                <option value="cherry" disabled>Cherry</option>
+            
+                <option value="grape">Grape</option>
+            
+                <option value="lemon">Lemon</option>
+            
+                <option value="dragon">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</option>
+            
+        </select>
+
+        <ul
+                id="zzcb-listbox"
+                data-combobox-listbox
+                role="listbox"
+                aria-labelledby="zzcb-label"
+                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+        >
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apple"
+                        data-combobox-option
+                        data-combobox-option-value="apple"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apple</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apricot"
+                        data-combobox-option
+                        data-combobox-option-value="apricot"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apricot</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-banana"
+                        data-combobox-option
+                        data-combobox-option-value="banana"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Banana</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-cherry"
+                        data-combobox-option
+                        data-combobox-option-value="cherry"
+                        role="option"
+                        aria-selected="false"
+                        aria-disabled="true"
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Cherry</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-grape"
+                        data-combobox-option
+                        data-combobox-option-value="grape"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Grape</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-lemon"
+                        data-combobox-option
+                        data-combobox-option-value="lemon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Lemon</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-dragon"
+                        data-combobox-option
+                        data-combobox-option-value="dragon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+            <li data-combobox-empty class="hidden px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No matching options</li>
+        </ul>
+
+        <p class="sr-only" data-combobox-status aria-live="polite"></p>
+    </div>
+
+    
+    
+        <p id="zzcb-help" class="mt-1 text-sm text-slate-500 dark:text-slate-400">Pick the fruit you want.</p>
+    
+
+    <p id="zzcb-error" data-combobox-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">Please make a selection.</p>
+</div>
+
+<script type="module" src="/ashlar/js/combobox.js"></script>
+<!-- ==== variant: error ==== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="mb-6" data-combobox data-placeholder="Search...">
+    <label id="zzcb-label" for="zzcb-input" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Fruit
+        
+    </label>
+
+    <div class="relative w-full max-w-sm">
+        <input
+                type="text"
+                id="zzcb-input"
+                data-combobox-input
+                value=""
+                placeholder="Search..."
+               
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="zzcb-listbox"
+                aria-autocomplete="list"
+               
+                aria-invalid="true"
+                aria-describedby="zzcb-error"
+                data-combobox-error-classes="block w-full rounded-md border border-red-500 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="block w-full rounded-md border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+        >
+        
+        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500">
+            <span data-combobox-chevron class="inline-flex transition-transform duration-150 ease-out motion-reduce:transition-none">
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+
+            </span>
+        </span>
+
+        
+        <select
+                name="zzcb"
+                data-combobox-value
+                class="sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+        >
+            <option value=""></option>
+            
+                <option value="apple">Apple</option>
+            
+                <option value="apricot">Apricot</option>
+            
+                <option value="banana">Banana</option>
+            
+                <option value="cherry" disabled>Cherry</option>
+            
+                <option value="grape">Grape</option>
+            
+                <option value="lemon">Lemon</option>
+            
+                <option value="dragon">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</option>
+            
+        </select>
+
+        <ul
+                id="zzcb-listbox"
+                data-combobox-listbox
+                role="listbox"
+                aria-labelledby="zzcb-label"
+                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+        >
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apple"
+                        data-combobox-option
+                        data-combobox-option-value="apple"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apple</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apricot"
+                        data-combobox-option
+                        data-combobox-option-value="apricot"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apricot</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-banana"
+                        data-combobox-option
+                        data-combobox-option-value="banana"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Banana</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-cherry"
+                        data-combobox-option
+                        data-combobox-option-value="cherry"
+                        role="option"
+                        aria-selected="false"
+                        aria-disabled="true"
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Cherry</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-grape"
+                        data-combobox-option
+                        data-combobox-option-value="grape"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Grape</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-lemon"
+                        data-combobox-option
+                        data-combobox-option-value="lemon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Lemon</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-dragon"
+                        data-combobox-option
+                        data-combobox-option-value="dragon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+            <li data-combobox-empty class="hidden px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No matching options</li>
+        </ul>
+
+        <p class="sr-only" data-combobox-status aria-live="polite"></p>
+    </div>
+
+    
+    
+
+    <p id="zzcb-error" data-combobox-error class="mt-1  text-sm text-red-600 dark:text-red-400" role="alert">Pick a fruit from the list.</p>
+</div>
+
+<script type="module" src="/ashlar/js/combobox.js"></script>
+<!-- ==== variant: errordefault ==== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="mb-6" data-combobox data-placeholder="Search...">
+    <label id="zzcb-label" for="zzcb-input" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Fruit
+        
+    </label>
+
+    <div class="relative w-full max-w-sm">
+        <input
+                type="text"
+                id="zzcb-input"
+                data-combobox-input
+                value=""
+                placeholder="Search..."
+               
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="zzcb-listbox"
+                aria-autocomplete="list"
+               
+                aria-invalid="true"
+               
+                data-combobox-error-classes="block w-full rounded-md border border-red-500 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="block w-full rounded-md border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+        >
+        
+        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500">
+            <span data-combobox-chevron class="inline-flex transition-transform duration-150 ease-out motion-reduce:transition-none">
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+
+            </span>
+        </span>
+
+        
+        <select
+                name="zzcb"
+                data-combobox-value
+                class="sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+        >
+            <option value=""></option>
+            
+                <option value="apple">Apple</option>
+            
+                <option value="apricot">Apricot</option>
+            
+                <option value="banana">Banana</option>
+            
+                <option value="cherry" disabled>Cherry</option>
+            
+                <option value="grape">Grape</option>
+            
+                <option value="lemon">Lemon</option>
+            
+                <option value="dragon">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</option>
+            
+        </select>
+
+        <ul
+                id="zzcb-listbox"
+                data-combobox-listbox
+                role="listbox"
+                aria-labelledby="zzcb-label"
+                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+        >
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apple"
+                        data-combobox-option
+                        data-combobox-option-value="apple"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apple</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apricot"
+                        data-combobox-option
+                        data-combobox-option-value="apricot"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apricot</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-banana"
+                        data-combobox-option
+                        data-combobox-option-value="banana"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Banana</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-cherry"
+                        data-combobox-option
+                        data-combobox-option-value="cherry"
+                        role="option"
+                        aria-selected="false"
+                        aria-disabled="true"
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Cherry</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-grape"
+                        data-combobox-option
+                        data-combobox-option-value="grape"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Grape</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-lemon"
+                        data-combobox-option
+                        data-combobox-option-value="lemon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Lemon</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-dragon"
+                        data-combobox-option
+                        data-combobox-option-value="dragon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+            <li data-combobox-empty class="hidden px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No matching options</li>
+        </ul>
+
+        <p class="sr-only" data-combobox-status aria-live="polite"></p>
+    </div>
+
+    
+    
+
+    <p id="zzcb-error" data-combobox-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">Please make a selection.</p>
+</div>
+
+<script type="module" src="/ashlar/js/combobox.js"></script>
+<!-- ==== variant: errorrequired ==== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="mb-6" data-combobox data-placeholder="Search...">
+    <label id="zzcb-label" for="zzcb-input" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Fruit
+        
+            <span class="text-red-600 dark:text-red-400" aria-hidden="true"> *</span>
+        
+    </label>
+
+    <div class="relative w-full max-w-sm">
+        <input
+                type="text"
+                id="zzcb-input"
+                data-combobox-input
+                value=""
+                placeholder="Search..."
+               
+                autocomplete="off"
+                spellcheck="false"
+                role="combobox"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="zzcb-listbox"
+                aria-autocomplete="list"
+                aria-required="true"
+                aria-invalid="true"
+                aria-describedby="zzcb-error"
+                data-combobox-error-classes="block w-full rounded-md border border-red-500 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="block w-full rounded-md border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+        >
+        
+        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500">
+            <span data-combobox-chevron class="inline-flex transition-transform duration-150 ease-out motion-reduce:transition-none">
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="6 9 12 15 18 9"></polyline>
+</svg>
+
+            </span>
+        </span>
+
+        
+        <select
+                name="zzcb"
+                data-combobox-value
+                class="sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+                required
+        >
+            <option value=""></option>
+            
+                <option value="apple">Apple</option>
+            
+                <option value="apricot">Apricot</option>
+            
+                <option value="banana">Banana</option>
+            
+                <option value="cherry" disabled>Cherry</option>
+            
+                <option value="grape">Grape</option>
+            
+                <option value="lemon">Lemon</option>
+            
+                <option value="dragon">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</option>
+            
+        </select>
+
+        <ul
+                id="zzcb-listbox"
+                data-combobox-listbox
+                role="listbox"
+                aria-labelledby="zzcb-label"
+                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+        >
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apple"
+                        data-combobox-option
+                        data-combobox-option-value="apple"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apple</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-apricot"
+                        data-combobox-option
+                        data-combobox-option-value="apricot"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Apricot</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-banana"
+                        data-combobox-option
+                        data-combobox-option-value="banana"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Banana</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-cherry"
+                        data-combobox-option
+                        data-combobox-option-value="cherry"
+                        role="option"
+                        aria-selected="false"
+                        aria-disabled="true"
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Cherry</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-grape"
+                        data-combobox-option
+                        data-combobox-option-value="grape"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Grape</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-lemon"
+                        data-combobox-option
+                        data-combobox-option-value="lemon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Lemon</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+                
+                
+                <li
+                        id="zzcb-input-option-dragon"
+                        data-combobox-option
+                        data-combobox-option-value="dragon"
+                        role="option"
+                        aria-selected="false"
+                       
+                        data-active="false"
+                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                >
+                    <span class="truncate">Dragon fruit, also known as pitaya, which has an unusually long name for a fruit</span>
+                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
+                        
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="20 6 9 17 4 12"></polyline>
+</svg>
+
+                    </span>
+                </li>
+            
+            <li data-combobox-empty class="hidden px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No matching options</li>
+        </ul>
+
+        <p class="sr-only" data-combobox-status aria-live="polite"></p>
+    </div>
+
+    
+    
+
+    <p id="zzcb-error" data-combobox-error class="mt-1  text-sm text-red-600 dark:text-red-400" role="alert">Pick a fruit from the list.</p>
+</div>
+
+<script type="module" src="/ashlar/js/combobox.js"></script>

@@ -47,25 +47,24 @@
      hidden <select>, not the visible input - so combobox.js has to listen
      for its native 'invalid' event and reveal this error text itself,
      the same way select.js already does. That means this paragraph must
-     always exist in the DOM (hidden via class, not omitted via @if), or
+     always exist in the DOM (hidden via the hidden attribute, not omitted via @if), or
      there would be nothing for a native required-validation failure to
      reveal on an instance that didn't start in an error state. --%>
 !{String resolvedErrorMessage = errorMessage.isEmpty() ? "Please make a selection." : errorMessage;}
-!{String triggerErrorClasses = "block w-full rounded-md border border-red-500 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500";}
 
 <%-- Smart attributes: a null/false expression makes JTE omit the attribute entirely. --%>
 !{String requiredAttr = required ? "true" : null;}
 !{String ariaInvalidAttr = error ? "true" : null;}
 
-<div class="mb-6" data-combobox data-placeholder="${placeholder}">
-    <label id="${labelId}" for="${inputId}" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+<div class="ash-field ash-combobox" data-combobox data-placeholder="${placeholder}">
+    <label id="${labelId}" for="${inputId}" class="ash-field__label">
         ${label}
         @if (required)
-            <span class="text-red-600 dark:text-red-400" aria-hidden="true"> *</span>
+            <span class="ash-field__required" aria-hidden="true"> *</span>
         @endif
     </label>
 
-    <div class="relative w-full max-w-sm">
+    <div class="ash-field__box">
         <input
                 type="text"
                 id="${inputId}"
@@ -83,8 +82,7 @@
                 aria-required="${requiredAttr}"
                 aria-invalid="${ariaInvalidAttr}"
                 aria-describedby="${describedByAttr}"
-                data-combobox-error-classes="${triggerErrorClasses}"
-                class="block w-full rounded-md border border-slate-300 bg-white py-2 pl-3 pr-8 text-sm text-slate-900 shadow-sm placeholder:text-slate-400 hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="ash-field__control ash-combobox__input"
         >
         <%-- Positioning (absolute + the pr-3 inset) lives on this outer span,
              which never rotates - it stays a static 28x38 box regardless of
@@ -96,9 +94,9 @@
              that center sits off to the icon's side, and rotating there
              swings the icon through a visible arc instead of flipping it
              in place - the "opens out to the right" artifact this fixes. --%>
-        <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3 text-slate-400 dark:text-slate-500">
-            <span data-combobox-chevron class="inline-flex transition-transform duration-150 ease-out motion-reduce:transition-none">
-                @template.ashlar.components.icon(icon = Icon.CHEVRON_DOWN, classes = "h-4 w-4")
+        <span class="ash-field__icon ash-field__icon--end">
+            <span data-combobox-chevron data-state="closed" class="ash-combobox__chevron">
+                @template.ashlar.components.icon(icon = Icon.CHEVRON_DOWN, classes = "ash-icon--sm")
             </span>
         </span>
 
@@ -109,7 +107,7 @@
         <select
                 name="${name}"
                 data-combobox-value
-                class="sr-only"
+                class="ash-sr-only"
                 tabindex="-1"
                 aria-hidden="true"
                 disabled="${disabled}"
@@ -126,7 +124,9 @@
                 data-combobox-listbox
                 role="listbox"
                 aria-labelledby="${labelId}"
-                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+                class="ash-listbox"
+                hidden
+                data-state="closed"
         >
             @for (SelectOption option : options)
                 !{String optionId = inputId + "-option-" + option.value();}
@@ -139,18 +139,18 @@
                         aria-selected="${String.valueOf(isSelected)}"
                         aria-disabled="${option.disabled() ? "true" : null}"
                         data-active="false"
-                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                        class="ash-listbox__option"
                 >
-                    <span class="truncate">${option.label()}</span>
-                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
-                        @template.ashlar.components.icon(icon = Icon.CHECK, classes = "h-4 w-4")
+                    <span class="ash-listbox__label">${option.label()}</span>
+                    <span class="ash-listbox__check">
+                        @template.ashlar.components.icon(icon = Icon.CHECK, classes = "ash-icon--sm")
                     </span>
                 </li>
             @endfor
-            <li data-combobox-empty class="hidden px-3 py-2 text-sm text-slate-500 dark:text-slate-400">No matching options</li>
+            <li data-combobox-empty class="ash-listbox__empty" hidden>No matching options</li>
         </ul>
 
-        <p class="sr-only" data-combobox-status aria-live="polite"></p>
+        <p class="ash-sr-only" data-combobox-status aria-live="polite"></p>
     </div>
 
     <%-- Deliberately siblings of the `.relative` wrapper above, not nested
@@ -161,10 +161,10 @@
          input - visibly off-center. Matches text-input.jte's own
          leading/trailing-icon wrapper for the same reason. --%>
     @if (hasHelp)
-        <p id="${helpId}" class="mt-1 text-sm text-slate-500 dark:text-slate-400">${helpText}</p>
+        <p id="${helpId}" class="ash-field__help">${helpText}</p>
     @endif
 
-    <p id="${errorId}" data-combobox-error class="mt-1 ${showError ? "" : "hidden"} text-sm text-red-600 dark:text-red-400" role="alert">${resolvedErrorMessage}</p>
+    <p id="${errorId}" data-combobox-error class="ash-field__error" hidden="${!showError}" role="alert">${resolvedErrorMessage}</p>
 </div>
 
 <script type="module" src="${AshlarAssets.js("combobox.js")}"></script>

@@ -1,0 +1,57 @@
+/* ash-combobox: an editable text field that drives a listbox of choices (combobox.js): the WAI-ARIA combobox with list autocomplete, over a real hidden <select> that submits and
+   validates. The field chrome is field.css (the Text Entry family's), the list is listbox.css; this file holds only what the Combobox adds to them.
+
+   Classes       ash-combobox                 the root (data-combobox): the field wrapper, with ash-field (the label, help and error are ash-field__label, ash-field__help and
+                                              ash-field__error, the control's box ash-field__box, the chevron's slot ash-field__icon ash-field__icon--end)
+                 ash-combobox__input          the text input (data-combobox-input), beside ash-field__control: room for the chevron on the right, and the dark hover of an
+                                              invalid field
+                 ash-combobox__chevron        the chevron (data-combobox-chevron), which turns over while the list is open
+   Properties    None of its own: --ash-field-* (field.css) and --ash-listbox-* (listbox.css), set on the control, the list or an ancestor.
+
+   State         combobox.js writes it. aria-invalid="true" on the input is the invalid state, and is the ONLY thing that makes the field look invalid: the server writes it for an
+                 error, and the script writes it when the hidden select reports a native `invalid` event and removes it when a choice is made. (The legacy Combobox gave a field
+                 that was invalid from the first paint a normal border and only turned it red after the first `invalid` event; the red border is now there from the first paint. It
+                 was a visual inconsistency with the state the field already announced, not a contract.) data-state on the chevron says whether it is turned over ("open").
+                 hidden on the error paragraph is the error not shown.
+
+   Space         The input's right padding is 2rem (Tailwind's pr-8), the chevron's room; field.css's trailing padding is 2.25rem, and the Combobox kept its own measure.
+
+   Dark          An invalid field under a hovering pointer is red-400 in dark mode (Tailwind's dark:hover:border-red-400 on the legacy error class list); field.css gives every
+                 other family red-600 there. It is a Combobox rule on purpose and --ash-field-invalid-hover still wins, so a skin that sets it sets both.
+
+   Motion        The chevron's rotate animates for 150ms, ease-out, with the list's own transition (combobox.js waits for the list's exit); none under prefers-reduced-motion.
+
+   Hooks         data-combobox-input is what a skin lists in its :disabled rule, and data-combobox-listbox what it sets the list's shadow on. Both stay.
+
+   Self-contained: nothing here relies on Tailwind's preflight; the chevron wrapper is inline-flex as it was. The component adds no global rule. */
+
+.ash-combobox__input {
+  padding-right: 2rem;
+}
+
+@media (hover: hover) {
+  .ash-combobox__input:where([data-theme="dark"], [data-theme="dark"] *)[aria-invalid="true"]:hover {
+    border-color: var(--ash-field-invalid-hover, var(--color-red-400, oklch(70.4% 0.191 22.216)));
+  }
+}
+
+.ash-combobox__chevron {
+  display: inline-flex;
+  transition-property: rotate;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out, cubic-bezier(0, 0, 0.2, 1));
+}
+
+.ash-combobox__chevron[data-state="open"] {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ash-combobox__chevron {
+    transition-property: none;
+  }
+}
+
+.ash-combobox .ash-field__error[hidden] {
+  display: none;
+}

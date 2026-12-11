@@ -1,0 +1,206 @@
+/* ash-listbox: the popup list of choices a Combobox opens (combobox.js), and its options. INTERNAL: an implementation detail of the Combobox, as overlay.css is of the Modal and
+   Drawer. It has no template of its own and is not part of the public vocabulary: a page that wants a Combobox uses the Combobox component, and the class names below may change
+   with it. It exists as its own file so the Select and Date Picker, when they move, can share it rather than copy it.
+
+   Classes       ash-listbox                the list itself (data-combobox-listbox, role="listbox"): positioned under its control, 16rem high at most, scrolling, its background,
+                                            ring and shadow
+                 ash-listbox__option        one option (data-combobox-option, role="option"): a row with its label and, when selected, a check mark
+                 ash-listbox__label         the option's text, truncated with an ellipsis
+                 ash-listbox__check         the check mark of the selected option, an icon in a wrapper
+                 ash-listbox__empty         the row shown when nothing matches (data-combobox-empty)
+   Properties    --ash-listbox-bg           the list's background
+                 --ash-listbox-ring         the list's 1px ring
+                 --ash-listbox-shadow       the list's drop shadow, drawn under the ring
+                 --ash-listbox-option-fg    an option's text color, --ash-listbox-option-bg-hover the background of an enabled option under a hovering pointer, and
+                 --ash-listbox-option-bg-active the background of the active (highlighted) option
+                 --ash-listbox-leading      the line height of an option and of the empty row, calc(1.25 / 0.875) (Tailwind's text-sm), a property for the reason Badge's is
+                 Set on the part they style. A customization surface: an inline style, an unlayered rule or a rule in a layer above ash.components.
+
+   State         combobox.js writes it, the CSS never infers one state from another. hidden on the list is the closed, not-rendered list. data-state on the list is the visual
+                 state it transitions between: "closed" (transparent, at 95%) and "open" (opaque, at full size); the values are what Tailwind's opacity-0, scale-95, opacity-100 and
+                 scale-100 computed to. An option is styled from the ARIA state it already carries: aria-selected="true" (semibold, blue, and the check mark), aria-disabled="true"
+                 (not-allowed, light, no hover) and, set by the script as the highlight moves, data-active="true". The check mark is shown by the selected OPTION's aria-selected,
+                 as Tailwind's group-aria-selected variant showed it. hidden on an option is an option the filter removed, and on the empty row the row not shown.
+
+   Cascade       The order of the option rules is the compiled Tailwind order and is kept: the hover background first, then disabled, then selected, then the active background, so a
+                 highlighted option under the pointer shows the highlight; in dark mode the hover background comes after the light active one and wins, as before. Do not reorder.
+
+   Motion        The list's opacity and scale animate for 150ms, ease-out: combobox.js waits 150ms (plus a 50ms margin) for the exit before it hides the list, so the duration here
+                 and there must stay the same. Those are the properties that change between the states (Tailwind's transition utility listed twenty-three, and no others ever
+                 changed). Under prefers-reduced-motion: reduce the transition is none (motion-reduce:transition-none).
+
+   Hooks         data-combobox-listbox is what a skin targets for the list: the showcase skins set its box-shadow there, unlayered, which replaces the ring and the shadow together,
+                 exactly as it replaced Tailwind's ring-1 and shadow-lg (both were layers of the one box-shadow). The ring is therefore a box-shadow layer, never a border or an
+                 outline.
+
+   Stacking      z-index 10, below Tooltip (20), Popover (30) and the overlay band (40), as before. The list is absolutely positioned in the control's box, which is the
+                 positioning context; it makes no stacking context of its own beyond what z-index gives it.
+
+   Color         The palette variables with the exact Tailwind v4 value as the fallback. The list: white with a slate-200 ring; slate-800 with a slate-700 ring in dark mode. An option:
+                 slate-700 text (slate-200 in dark mode), a slate-50 hover background (slate-700), a blue-50 active background (slate-700), blue-600 selected text (blue-400),
+                 slate-300 disabled text (slate-600), and no hover background when disabled. The check mark is blue-600 (blue-400). The empty row is slate-500 (slate-400). Dark mode
+                 follows data-theme="dark" with the zero-specificity :where() form the Tailwind dark: variant used. The hover rules sit inside @media (hover: hover), as Tailwind's
+                 hover: variant did, so a touch screen has no stuck hover.
+
+   Self-contained: nothing here relies on Tailwind's preflight. The list states its list style, margin and padding (a <ul> has the browser's own otherwise), and an option its own
+   display, since the browser's hidden is only a default. The sizes are what Tailwind's mt-1 (0.25rem), max-h-64 (16rem), py-1 (0.25rem), rounded-md (--ash-radius-md), px-3
+   (0.75rem), py-2 (0.5rem), gap-2 (0.5rem) and text-sm (0.875rem, line-height 1.25 / 0.875) were. The component adds no global rule. */
+
+.ash-listbox {
+  --ash-listbox-bg: var(--color-white, #fff);
+  --ash-listbox-ring: var(--color-slate-200, oklch(92.9% 0.013 255.508));
+  --ash-listbox-shadow: 0 10px 15px -3px #0000001a, 0 4px 6px -4px #0000001a;
+  --ash-listbox-leading: calc(1.25 / 0.875);
+  position: absolute;
+  z-index: 10;
+  margin: 0;
+  margin-top: 0.25rem;
+  width: 100%;
+  max-height: 16rem;
+  overflow: auto;
+  list-style: none;
+  transform-origin: top;
+  border-radius: var(--ash-radius-md);
+  background-color: var(--ash-listbox-bg);
+  padding: 0;
+  padding-block: 0.25rem;
+  box-shadow: 0 0 0 1px var(--ash-listbox-ring), var(--ash-listbox-shadow);
+  opacity: 0;
+  scale: 95% 95%;
+  transition-property: opacity, scale;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-out, cubic-bezier(0, 0, 0.2, 1));
+}
+
+.ash-listbox:where([data-theme="dark"], [data-theme="dark"] *) {
+  --ash-listbox-bg: var(--color-slate-800, oklch(27.9% 0.041 260.031));
+  --ash-listbox-ring: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+}
+
+.ash-listbox[hidden] {
+  display: none;
+}
+
+.ash-listbox[data-state="open"] {
+  opacity: 1;
+  scale: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ash-listbox {
+    transition-property: none;
+  }
+}
+
+/* ---- one option ---- */
+
+.ash-listbox__option {
+  --ash-listbox-option-fg: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+  --ash-listbox-option-bg-hover: var(--color-slate-50, oklch(98.4% 0.003 247.858));
+  --ash-listbox-option-bg-active: var(--color-blue-50, oklch(97% 0.014 254.604));
+  display: flex;
+  cursor: pointer;
+  user-select: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: var(--ash-listbox-leading);
+  color: var(--ash-listbox-option-fg);
+}
+
+.ash-listbox__option[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .ash-listbox__option:hover {
+    background-color: var(--ash-listbox-option-bg-hover);
+  }
+}
+
+.ash-listbox__option[aria-disabled="true"] {
+  cursor: not-allowed;
+  --ash-listbox-option-fg: var(--color-slate-300, oklch(86.9% 0.022 252.894));
+}
+
+@media (hover: hover) {
+  .ash-listbox__option[aria-disabled="true"]:hover {
+    background-color: transparent;
+  }
+}
+
+.ash-listbox__option[aria-selected="true"] {
+  --ash-listbox-option-fg: var(--color-blue-600, oklch(54.6% 0.245 262.881));
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.ash-listbox__option[data-active="true"] {
+  background-color: var(--ash-listbox-option-bg-active);
+}
+
+.ash-listbox__option:where([data-theme="dark"], [data-theme="dark"] *) {
+  --ash-listbox-option-fg: var(--color-slate-200, oklch(92.9% 0.013 255.508));
+}
+
+@media (hover: hover) {
+  .ash-listbox__option:where([data-theme="dark"], [data-theme="dark"] *):hover {
+    background-color: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+  }
+}
+
+.ash-listbox__option:where([data-theme="dark"], [data-theme="dark"] *)[aria-disabled="true"] {
+  --ash-listbox-option-fg: var(--color-slate-600, oklch(44.6% 0.043 257.281));
+}
+
+@media (hover: hover) {
+  .ash-listbox__option:where([data-theme="dark"], [data-theme="dark"] *)[aria-disabled="true"]:hover {
+    background-color: transparent;
+  }
+}
+
+.ash-listbox__option:where([data-theme="dark"], [data-theme="dark"] *)[aria-selected="true"] {
+  --ash-listbox-option-fg: var(--color-blue-400, oklch(70.7% 0.165 254.624));
+}
+
+.ash-listbox__option:where([data-theme="dark"], [data-theme="dark"] *)[data-active="true"] {
+  background-color: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+}
+
+.ash-listbox__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ash-listbox__check {
+  display: none;
+  flex-shrink: 0;
+  color: var(--color-blue-600, oklch(54.6% 0.245 262.881));
+}
+
+.ash-listbox__option[aria-selected="true"] .ash-listbox__check {
+  display: inline-flex;
+}
+
+.ash-listbox__check:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-blue-400, oklch(70.7% 0.165 254.624));
+}
+
+.ash-listbox__empty {
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: var(--ash-listbox-leading);
+  color: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+}
+
+.ash-listbox__empty:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+}
+
+.ash-listbox__empty[hidden] {
+  display: none;
+}

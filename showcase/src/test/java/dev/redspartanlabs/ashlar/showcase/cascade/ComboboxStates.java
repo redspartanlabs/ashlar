@@ -1,0 +1,185 @@
+package dev.redspartanlabs.ashlar.showcase.cascade;
+
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * The states the Combobox parity and pixel suites compare, and the page that holds them: one wrapper per case ({@code data-field="s0"}, {@code "s1"}, ...), each with its own instance of one
+ * variant (the instance name is the wrapper's), so one page per configuration and rendering holds every case. Every state is made with TRUSTED browser input (a real click, a real pointer move,
+ * real typing and keys), never by forcing a pseudo-class or by writing a class or an attribute, so what is measured and painted is what a person gets. The page switches transitions off, so a
+ * state is measured at rest; the script's own timers still run (the list is hidden when its close has "finished", which is why a measured state is never a closing list).
+ *
+ * <p>An action's {@code {f}} is the case's wrapper selector ({@code [data-field="s3"]}) and {@code {i}} its instance name.
+ */
+final class ComboboxStates {
+
+    private ComboboxStates() {
+    }
+
+    /**
+     * A state: the variant, whether it sits in a form with a submit button, the input that makes the state, and whether it is the legacy first-paint error the migration corrects (D1:
+     * a field rendered with {@code error = true} had {@code aria-invalid="true"} and its message from the first paint but the normal border until its first {@code invalid} event).
+     * {@code reference}, when there is one, is the key of the case whose LEGACY rendering (the same field after its {@code invalid} event) the migrated first paint must now equal.
+     */
+    record Case(String key, String variant, boolean form, List<String> actions, boolean firstPaintError, String reference) {
+    }
+
+    private static Case c(String key, String variant, boolean form, boolean firstPaintError, String... actions) {
+        return new Case(key, variant, form, List.of(actions), firstPaintError, null);
+    }
+
+    private static Case first(String key, String reference, String... actions) {
+        return new Case(key, "errorrequired", true, List.of(actions), true, reference);
+    }
+
+    static final String INPUT = "#{i}-input";
+    private static final String OPTION3 = "{f} [data-combobox-option]:nth-of-type(3)";
+    private static final String OPTION5 = "{f} [data-combobox-option]:nth-of-type(5)";
+
+    static final List<Case> CASES = List.of(
+            c("rest-basic", "basic", false, false),
+            c("rest-selected", "selected", false, false),
+            c("rest-disabled", "disabled", false, false),
+            c("rest-help", "help", false, false),
+            c("rest-required", "required", true, false),
+            c("rest-error", "error", false, true),
+            c("rest-error-without-a-message", "errordefault", false, true),
+            c("rest-scroll", "scroll", false, false),
+            c("hover-input", "basic", false, false, "hover|" + INPUT),
+            c("hover-error", "error", false, true, "hover|" + INPUT),
+            c("hover-disabled", "disabled", false, false, "hover|" + INPUT),
+            c("open-basic", "basic", false, false, "click|" + INPUT),
+            c("open-error", "error", false, true, "click|" + INPUT),
+            c("open-hover-option", "basic", false, false, "click|" + INPUT, "hover|" + OPTION3),
+            c("open-hover-disabled-option", "basic", false, false, "click|" + INPUT, "hover|{f} [data-combobox-option][aria-disabled=true]"),
+            // The pointer rests on an option and the keyboard moves the highlight on: the option under the pointer is hovered but not active, the one state in which the hover
+            // background itself (and not the active one that every mouseenter sets) is what shows.
+            c("open-hover-option-then-key", "basic", false, false, "click|" + INPUT, "hover|" + OPTION3, "key|ArrowDown"),
+            c("open-selected", "selected", false, false, "click|" + INPUT),
+            c("open-selected-hover-other", "selected", false, false, "click|" + INPUT, "hover|" + OPTION5),
+            c("open-scroll-last", "scroll", false, false, "click|" + INPUT, "key|ArrowUp"),
+            c("open-filtered", "basic", false, false, "click|" + INPUT, "type|ap"),
+            c("open-no-match", "basic", false, false, "click|" + INPUT, "type|zz"),
+            c("invalid-after-submit", "required", true, false, "click|#{i}-submit"),
+            c("invalid-hover", "required", true, false, "click|#{i}-submit", "hover|" + INPUT),
+            c("invalid-open", "required", true, false, "click|#{i}-submit", "click|" + INPUT),
+            c("invalid-with-a-server-error", "errorrequired", true, false, "click|#{i}-submit"),
+            c("invalid-server-hover", "errorrequired", true, false, "click|#{i}-submit", "hover|" + INPUT),
+            c("invalid-server-open", "errorrequired", true, false, "click|#{i}-submit", "click|" + INPUT),
+            first("first-paint-server-error-rest", "invalid-with-a-server-error"),
+            first("first-paint-server-error-hover", "invalid-server-hover", "hover|" + INPUT),
+            first("first-paint-server-error-open", "invalid-server-open", "click|" + INPUT));
+
+    static int indexOf(String key) {
+        for (int i = 0; i < CASES.size(); i++) {
+            if (CASES.get(i).key().equals(key)) {
+                return i;
+            }
+        }
+        throw new IllegalArgumentException(key);
+    }
+
+    static String id(int index) {
+        return "s" + index;
+    }
+
+    /** The page: every case's wrapper in the rendering asked for, with the skin and theme of {@code config}. {@code scriptBase} is where the scripts come from (it ends in "/"). */
+    static String page(List<String> sheets, ParityConfigs.Config config, boolean legacyRendering, String scriptBase) throws IOException {
+        return page(sheets, config, legacyRendering, scriptBase, false, "");
+    }
+
+    /**
+     * Every element of the component's markup marked {@code data-parity} (what the scoped legacy stylesheet's resets are keyed on); the form and the submit button around it are marked raw,
+     * and so are the hidden select and its options: they are clipped to a pixel and invisible, and the Tailwind-free suite compares them as the browser's own, unreset form control on both sides.
+     */
+    private static String mark(String markup) {
+        return java.util.regex.Pattern.compile("<((?!script)[a-z][a-z0-9]*)(?=[\\s>])").matcher(markup)
+                .replaceAll(m -> "<" + m.group(1) + (m.group(1).equals("select") || m.group(1).equals("option") ? " data-parity=\"raw\"" : " data-parity=\"p\""));
+    }
+
+    /**
+     * As {@link #page(List, ParityConfigs.Config, boolean, String)}, with {@code mark} the component's elements marked for the Tailwind-free suite and {@code environment} the showcase's page
+     * environment (a stylesheet's text, inserted into the head) so both bare pages inherit the same things from the page.
+     */
+    static String page(List<String> sheets, ParityConfigs.Config config, boolean legacyRendering, String scriptBase, boolean mark, String environment) throws IOException {
+        StringBuilder links = new StringBuilder();
+        sheets.forEach(href -> links.append("<link rel=\"stylesheet\" href=\"").append(href).append("\">"));
+        if (config.skin() != null) {
+            links.append("<link rel=\"stylesheet\" href=\"/css/theme-").append(config.skin()).append(".css\">");
+        }
+        String skin = config.skin() == null ? "" : " data-skin=\"" + config.skin() + "\"";
+        StringBuilder body = new StringBuilder();
+        for (int i = 0; i < CASES.size(); i++) {
+            Case c = CASES.get(i);
+            String markup = ComboboxBrowser.markup(legacyRendering, c.variant(), id(i));
+            if (mark) {
+                markup = mark(markup);
+            }
+            String raw = mark ? " data-parity=\"raw\"" : "";
+            body.append("<div data-field=\"").append(id(i)).append("\" data-parity=\"raw\" style=\"height:400px;position:relative;margin-bottom:24px\">");
+            body.append(c.form() ? "<form" + raw + " onsubmit=\"event.preventDefault()\" action=\"#\">" + markup + "<button" + raw + " id=\"" + id(i) + "-submit\" type=\"submit\">submit</button></form>" : markup);
+            body.append("</div>");
+        }
+        return "<!doctype html><html data-theme=\"" + config.theme() + "\"" + skin + "><head><meta charset=\"utf-8\">" + links
+                + "<style>*,*::before,*::after{transition:none !important;animation-play-state:paused !important}</style>" + (environment.isEmpty() ? "" : "<style>" + environment + "</style>") + "</head><body style=\"margin:8px;width:600px\">"
+                + "<div style=\"font-family:Arial,Helvetica,sans-serif;color:rgb(15, 23, 42)\">" + OverlayBrowser.withScripts(body + "<div data-parity=\"raw\" style=\"height:900px\"></div>", scriptBase) + "</div></body></html>";
+    }
+
+    /** Scrolls a case's wrapper to the middle of the viewport, takes focus and the pointer away from whatever the last case left, and lets the page settle. */
+    static void prepare(DevToolsSession cdp, int index) throws Exception {
+        cdp.evaluate("(function(){if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();document.querySelector('[data-field=\"" + id(index)
+                + "\"]').scrollIntoView({block:'center'});return 'ok'})()");
+        ComboboxBrowser.perform(cdp, "leave");
+        settle(cdp);
+    }
+
+    /** Makes the state of the case with real input. */
+    static void make(DevToolsSession cdp, int index) throws Exception {
+        String field = "[data-field=\"" + id(index) + "\"]";
+        for (String action : CASES.get(index).actions()) {
+            ComboboxBrowser.perform(cdp, action.replace("{f}", field).replace("{i}", id(index)));
+        }
+        settle(cdp);
+    }
+
+    /** What undoes a case: focus goes away (the list closes and the input reverts), and the pointer leaves. */
+    static void undo(DevToolsSession cdp) throws Exception {
+        cdp.evaluate("(function(){if(document.activeElement&&document.activeElement!==document.body)document.activeElement.blur();return 'ok'})()");
+        ComboboxBrowser.perform(cdp, "leave");
+    }
+
+    /** Two animation frames and a short wait, so what was just made has been laid out and painted, and the script's timers (the focusout and the close) have run. */
+    static void settle(DevToolsSession cdp) throws Exception {
+        Thread.sleep(120);
+        cdp.call("Runtime.evaluate", "{\"expression\":\"new Promise(function(r){requestAnimationFrame(function(){requestAnimationFrame(function(){r('ok')})})})\",\"awaitPromise\":true,\"returnByValue\":true}");
+    }
+
+    /** The state really is the one the case asks for (the input did what it was meant to), or the suite fails: a picture of another state would be an infrastructure result, not a parity one. */
+    static void verify(DevToolsSession cdp, int index) throws Exception {
+        Case c = CASES.get(index);
+        String f = "[data-field=\"" + id(index) + "\"]";
+        boolean open = c.actions().contains("click|" + INPUT);
+        boolean hoverInput = c.actions().stream().anyMatch(a -> a.equals("hover|" + INPUT));
+        String check = "(function(){var r=document.querySelector('" + f + "'),i=r.querySelector('[data-combobox-input]'),l=r.querySelector('[data-combobox-listbox]');"
+                + "return JSON.stringify({open:l.getClientRects().length>0,expanded:i.getAttribute('aria-expanded'),hover:i.matches(':hover'),focus:document.activeElement===i,invalid:i.getAttribute('aria-invalid')})})()";
+        String state = cdp.evaluate(check);
+        boolean listShown = state.contains("\"open\":true");
+        if (open != listShown) {
+            throw new IllegalStateException("the real input did not make the state of " + c.key() + ": " + state + " - infrastructure failure, not a result");
+        }
+        if (hoverInput && !state.contains("\"hover\":true")) {
+            throw new IllegalStateException("the pointer is not on the input in " + c.key() + ": " + state);
+        }
+        if (c.actions().stream().anyMatch(a -> a.contains("submit")) && !state.contains("\"invalid\":\"true\"")) {
+            throw new IllegalStateException("the submit did not make the field invalid in " + c.key() + ": " + state);
+        }
+    }
+
+    /** All the ids of the cases, in order (for a failure message). */
+    static List<String> keys() {
+        List<String> keys = new ArrayList<>();
+        CASES.forEach(c -> keys.add(c.key()));
+        return keys;
+    }
+}

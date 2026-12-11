@@ -77,7 +77,7 @@ class PickerScrollbarPressTest {
               var c = window.__cfg, root = document.querySelector(c.root), trig = root.querySelector(c.trig), list = root.querySelector(c.list), value = root.querySelector(c.value);
               var p = [];
               p.push('expanded=' + trig.getAttribute('aria-expanded'));
-              p.push('list=' + (list.classList.contains('hidden') ? 'hidden' : 'shown'));
+              p.push('list=' + (list.hidden || list.classList.contains('hidden') ? 'hidden' : 'shown'));
               c.overlays.forEach(function (id) {
                 var panel = document.getElementById(id).querySelector('[data-modal-dialog],[data-drawer-panel]');
                 p.push(id + '=' + (panel.getClientRects().length > 0 ? 'shown' : 'hidden'));

@@ -1,4 +1,4 @@
-// Matches combobox.jte's `duration-150` transition class on the listbox.
+// Matches the 150ms transition-duration of the listbox in listbox.css (and of the chevron in combobox.css).
 const TRANSITION_DURATION_MS = 150;
 
 function prefersReducedMotion() {
@@ -71,11 +71,6 @@ function initCombobox(root) {
 
     const placeholder = root.dataset.placeholder || "";
 
-    // Captured once, before any state changes - the same known-class-sets
-    // swap select.js uses for its own error styling.
-    const normalInputClasses = input.className.split(/\s+/).filter(Boolean);
-    const errorInputClasses = (input.dataset.comboboxErrorClasses || "").split(/\s+/).filter(Boolean);
-
     // combobox.jte already computed the correct initial aria-describedby
     // (help id, error id, both, or neither) server-side - captured once here
     // rather than re-derived, so JS never needs its own copy of "does this
@@ -102,7 +97,7 @@ function initCombobox(root) {
     }
 
     function isOpen() {
-        return !listbox.classList.contains("hidden");
+        return !listbox.hidden;
     }
 
     function announce(message) {
@@ -123,23 +118,21 @@ function initCombobox(root) {
         }
     }
 
+    // The invalid look is combobox.css's, drawn from aria-invalid="true" alone;
+    // all this writes is that state and the error text.
     function showError() {
-        input.classList.remove(...normalInputClasses);
-        input.classList.add(...errorInputClasses);
         input.setAttribute("aria-invalid", "true");
         if (errorMessage) {
             applyDescribedBy(true);
-            errorMessage.classList.remove("hidden");
+            errorMessage.hidden = false;
         }
     }
 
     function clearError() {
-        input.classList.remove(...errorInputClasses);
-        input.classList.add(...normalInputClasses);
         input.removeAttribute("aria-invalid");
         if (errorMessage) {
             applyDescribedBy(false);
-            errorMessage.classList.add("hidden");
+            errorMessage.hidden = true;
         }
     }
 
@@ -166,7 +159,7 @@ function initCombobox(root) {
         options.forEach((option) => {
             option.hidden = false;
         });
-        emptyMessage.classList.add("hidden");
+        emptyMessage.hidden = true;
     }
 
     // Hides options whose label doesn't contain the query (simple,
@@ -180,7 +173,7 @@ function initCombobox(root) {
             option.hidden = !matches;
             anyVisible = anyVisible || matches;
         });
-        emptyMessage.classList.toggle("hidden", anyVisible);
+        emptyMessage.hidden = anyVisible;
 
         // Keep the highlight on a visible option whenever possible - if
         // filtering just hid the previously active one (or nothing was
@@ -203,16 +196,15 @@ function initCombobox(root) {
             showAllOptions();
         }
 
-        listbox.classList.remove("hidden");
+        listbox.hidden = false;
         // Force the browser to register the "closed" state above before the
         // next style change flips it to "open" - without this, both
         // changes would land in the same paint and no transition would be
         // visible.
         void listbox.offsetWidth;
-        listbox.classList.remove("opacity-0", "scale-95");
-        listbox.classList.add("opacity-100", "scale-100");
+        listbox.dataset.state = "open";
         input.setAttribute("aria-expanded", "true");
-        chevron.classList.add("rotate-180");
+        chevron.dataset.state = "open";
 
         setActiveOption(committedOption && !committedOption.hidden ? committedOption : visibleEnabledOptions()[0] || null);
     }
@@ -222,14 +214,13 @@ function initCombobox(root) {
             return;
         }
         isClosing = true;
-        listbox.classList.remove("opacity-100", "scale-100");
-        listbox.classList.add("opacity-0", "scale-95");
+        listbox.dataset.state = "closed";
         input.setAttribute("aria-expanded", "false");
-        chevron.classList.remove("rotate-180");
+        chevron.dataset.state = "closed";
         setActiveOption(null);
 
         afterTransition(listbox, () => {
-            listbox.classList.add("hidden");
+            listbox.hidden = true;
             isClosing = false;
         });
     }
