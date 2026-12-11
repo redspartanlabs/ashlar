@@ -29,6 +29,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * the cause; with the switch 60 of 60 were identical. The unfiltered open list was identical 60 of 60 either way. The comparison itself is unchanged: identical bytes, no tolerance, no
  * retry, every state kept. What the switch gives up: a difference that only Chrome's partial redraw would show is not exercised here. {@link TablePixelBrowserTest} pins what the browser is
  * asked for.
+ *
+ * <p>The one intended visual difference (D1, see {@link ComboboxParityTest}) is kept apart from the strict result: the four first-paint error states are required to be painted DIFFERENTLY
+ * from the legacy first paint (the border and focus ring are red now), and the three first-paint cases with a reference are required to be painted exactly as the LEGACY field is after its
+ * {@code invalid} event. Every other state is byte for byte the same.
  */
 class ComboboxPixelTest {
 
@@ -41,6 +45,11 @@ class ComboboxPixelTest {
     }
 
     private static final List<String> MISMATCHES = new ArrayList<>();
+    private static final List<String> CORRECTION_MISMATCHES = new ArrayList<>();
+    private static final List<String> UNCHANGED_FIRST_PAINTS = new ArrayList<>();
+    private static int strictCompared;
+    private static int referenceCompared;
+    private static int correctionCompared;
     private static final Set<String> DISTINCT_LIGHT = new HashSet<>();
     private static final Set<String> DISTINCT_DARK = new HashSet<>();
     private static int compared;
@@ -78,6 +87,29 @@ class ComboboxPixelTest {
         return pictures;
     }
 
+    /**
+     * The picture of a first-paint case, taken in the SLOT of the case it is compared with (the legacy field after its {@code invalid} event): the same field in the same place on the same
+     * page, so the two pictures differ in nothing but what is being compared. (Taken in its own slot further down the page, a picture differs from the same state in another slot by a few
+     * anti-aliased pixels of the chevron, whose pixel rows depend on the field's offset in the page; the legacy and the migrated pictures of one case, always taken in one slot, never do.)
+     * The state is the case's own, made with its own input and checked: invalid from the first paint, with the list open when the case says so.
+     */
+    private static String captureInSlotOf(DevToolsSession cdp, String url, ComboboxStates.Case firstPaint) throws Exception {
+        int slot = ComboboxStates.indexOf(firstPaint.reference());
+        String id = ComboboxStates.id(slot);
+        cdp.navigate(url);
+        OverlayBrowser.ready(cdp);
+        ComboboxStates.prepare(cdp, slot);
+        for (String action : firstPaint.actions()) {
+            ComboboxBrowser.perform(cdp, action.replace("{f}", "[data-field=\"" + id + "\"]").replace("{i}", id));
+        }
+        ComboboxStates.settle(cdp);
+        boolean wantsOpen = firstPaint.actions().contains("click|" + ComboboxStates.INPUT);
+        String state = cdp.evaluate("(function(){var r=document.querySelector('[data-field=\"" + id + "\"]'),i=r.querySelector('[data-combobox-input]'),l=r.querySelector('[data-combobox-listbox]');"
+                + "return i.getAttribute('aria-invalid')+'/'+(l.getClientRects().length>0)})()");
+        assertEquals("true/" + wantsOpen, state, "the first-paint state is the one the case asks for: " + firstPaint.key());
+        return shot(cdp, id);
+    }
+
     @BeforeAll
     static void run() throws Exception {
         ParitySession session = ParitySession.open("combobox-pixels");
@@ -94,6 +126,11 @@ class ComboboxPixelTest {
                     OverlayBrowser.viewport(cdp, 1000, 900);
                     legacy = capture(cdp, legacyUrl, -1);
                     current = capture(cdp, currentUrl, -1);
+                    for (ComboboxStates.Case c : ComboboxStates.CASES) {
+                        if (c.reference() != null) {
+                            current.put(c.key(), captureInSlotOf(cdp, currentUrl, c));
+                        }
+                    }
                     if (config.id().equals("light/none")) {
                         controlOriginal = legacy.get("rest-basic");
                         String broken = ComboboxStates.page(List.of(ParityFrames.generated("combobox-oracle.css")), config, true, legacyBase)
@@ -102,9 +139,24 @@ class ComboboxPixelTest {
                     }
                 }
                 compared += ComboboxStates.CASES.size();
-                for (Map.Entry<String, String> e : legacy.entrySet()) {
-                    if (!e.getValue().equals(current.get(e.getKey()))) {
-                        MISMATCHES.add(config.id() + " " + e.getKey());
+                for (ComboboxStates.Case c : ComboboxStates.CASES) {
+                    String where = config.id() + " " + c.key();
+                    if (c.reference() != null) {
+                        referenceCompared++;
+                        if (!legacy.get(c.reference()).equals(current.get(c.key()))) {
+                            CORRECTION_MISMATCHES.add(where + " (should equal legacy " + c.reference() + ")");
+                        }
+                    } else if (c.firstPaintError()) {
+                        correctionCompared++;
+                        if (legacy.get(c.key()).equals(current.get(c.key()))) {
+                            UNCHANGED_FIRST_PAINTS.add(where);
+                        }
+                    } else {
+                        strictCompared++;
+                        Map.Entry<String, String> e = Map.entry(c.key(), legacy.get(c.key()));
+                        if (!e.getValue().equals(current.get(e.getKey()))) {
+                            MISMATCHES.add(where);
+                        }
                     }
                 }
                 if (config.id().equals("light/none")) {
@@ -122,8 +174,17 @@ class ComboboxPixelTest {
     }
 
     @Test
+    void theApprovedFirstPaintErrorIsPaintedLikeTheLegacyFieldAfterItsInvalidEvent() {
+        assertEquals(List.of(), CORRECTION_MISMATCHES);
+        assertEquals(List.of(), UNCHANGED_FIRST_PAINTS, "the legacy first paint is not red, so the corrected one must be painted differently");
+        assertEquals(22 * 3, referenceCompared);
+        assertEquals(22 * 4, correctionCompared);
+    }
+
+    @Test
     void theComparisonIsNotVacuous() {
         assertEquals(22 * ComboboxStates.CASES.size(), compared);
+        assertEquals(22 * 23, strictCompared);
         assertTrue(DISTINCT_LIGHT.size() >= 20, "the light states are pictured differently from each other: " + DISTINCT_LIGHT.size());
         assertTrue(DISTINCT_DARK.size() >= 20, "the dark states are pictured differently from each other: " + DISTINCT_DARK.size());
         Set<String> both = new HashSet<>(DISTINCT_LIGHT);

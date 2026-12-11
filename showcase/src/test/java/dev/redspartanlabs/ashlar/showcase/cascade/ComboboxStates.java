@@ -17,15 +17,20 @@ final class ComboboxStates {
     private ComboboxStates() {
     }
 
-    /** A state: the variant, whether it sits in a form with a submit button, the input that makes the state, and whether it is the legacy first-paint error the migration corrects (D1). */
-    record Case(String key, String variant, boolean form, List<String> actions, boolean firstPaintError) {
-        String id(int index) {
-            return "s" + index;
-        }
+    /**
+     * A state: the variant, whether it sits in a form with a submit button, the input that makes the state, and whether it is the legacy first-paint error the migration corrects (D1:
+     * a field rendered with {@code error = true} had {@code aria-invalid="true"} and its message from the first paint but the normal border until its first {@code invalid} event).
+     * {@code reference}, when there is one, is the key of the case whose LEGACY rendering (the same field after its {@code invalid} event) the migrated first paint must now equal.
+     */
+    record Case(String key, String variant, boolean form, List<String> actions, boolean firstPaintError, String reference) {
     }
 
     private static Case c(String key, String variant, boolean form, boolean firstPaintError, String... actions) {
-        return new Case(key, variant, form, List.of(actions), firstPaintError);
+        return new Case(key, variant, form, List.of(actions), firstPaintError, null);
+    }
+
+    private static Case first(String key, String reference, String... actions) {
+        return new Case(key, "errorrequired", true, List.of(actions), true, reference);
     }
 
     static final String INPUT = "#{i}-input";
@@ -48,6 +53,9 @@ final class ComboboxStates {
             c("open-error", "error", false, true, "click|" + INPUT),
             c("open-hover-option", "basic", false, false, "click|" + INPUT, "hover|" + OPTION3),
             c("open-hover-disabled-option", "basic", false, false, "click|" + INPUT, "hover|{f} [data-combobox-option][aria-disabled=true]"),
+            // The pointer rests on an option and the keyboard moves the highlight on: the option under the pointer is hovered but not active, the one state in which the hover
+            // background itself (and not the active one that every mouseenter sets) is what shows.
+            c("open-hover-option-then-key", "basic", false, false, "click|" + INPUT, "hover|" + OPTION3, "key|ArrowDown"),
             c("open-selected", "selected", false, false, "click|" + INPUT),
             c("open-selected-hover-other", "selected", false, false, "click|" + INPUT, "hover|" + OPTION5),
             c("open-scroll-last", "scroll", false, false, "click|" + INPUT, "key|ArrowUp"),
@@ -56,7 +64,21 @@ final class ComboboxStates {
             c("invalid-after-submit", "required", true, false, "click|#{i}-submit"),
             c("invalid-hover", "required", true, false, "click|#{i}-submit", "hover|" + INPUT),
             c("invalid-open", "required", true, false, "click|#{i}-submit", "click|" + INPUT),
-            c("invalid-with-a-server-error", "errorrequired", true, false, "click|#{i}-submit"));
+            c("invalid-with-a-server-error", "errorrequired", true, false, "click|#{i}-submit"),
+            c("invalid-server-hover", "errorrequired", true, false, "click|#{i}-submit", "hover|" + INPUT),
+            c("invalid-server-open", "errorrequired", true, false, "click|#{i}-submit", "click|" + INPUT),
+            first("first-paint-server-error-rest", "invalid-with-a-server-error"),
+            first("first-paint-server-error-hover", "invalid-server-hover", "hover|" + INPUT),
+            first("first-paint-server-error-open", "invalid-server-open", "click|" + INPUT));
+
+    static int indexOf(String key) {
+        for (int i = 0; i < CASES.size(); i++) {
+            if (CASES.get(i).key().equals(key)) {
+                return i;
+            }
+        }
+        throw new IllegalArgumentException(key);
+    }
 
     static String id(int index) {
         return "s" + index;
@@ -64,6 +86,23 @@ final class ComboboxStates {
 
     /** The page: every case's wrapper in the rendering asked for, with the skin and theme of {@code config}. {@code scriptBase} is where the scripts come from (it ends in "/"). */
     static String page(List<String> sheets, ParityConfigs.Config config, boolean legacyRendering, String scriptBase) throws IOException {
+        return page(sheets, config, legacyRendering, scriptBase, false, "");
+    }
+
+    /**
+     * Every element of the component's markup marked {@code data-parity} (what the scoped legacy stylesheet's resets are keyed on); the form and the submit button around it are marked raw,
+     * and so are the hidden select and its options: they are clipped to a pixel and invisible, and the Tailwind-free suite compares them as the browser's own, unreset form control on both sides.
+     */
+    private static String mark(String markup) {
+        return java.util.regex.Pattern.compile("<((?!script)[a-z][a-z0-9]*)(?=[\\s>])").matcher(markup)
+                .replaceAll(m -> "<" + m.group(1) + (m.group(1).equals("select") || m.group(1).equals("option") ? " data-parity=\"raw\"" : " data-parity=\"p\""));
+    }
+
+    /**
+     * As {@link #page(List, ParityConfigs.Config, boolean, String)}, with {@code mark} the component's elements marked for the Tailwind-free suite and {@code environment} the showcase's page
+     * environment (a stylesheet's text, inserted into the head) so both bare pages inherit the same things from the page.
+     */
+    static String page(List<String> sheets, ParityConfigs.Config config, boolean legacyRendering, String scriptBase, boolean mark, String environment) throws IOException {
         StringBuilder links = new StringBuilder();
         sheets.forEach(href -> links.append("<link rel=\"stylesheet\" href=\"").append(href).append("\">"));
         if (config.skin() != null) {
@@ -74,13 +113,17 @@ final class ComboboxStates {
         for (int i = 0; i < CASES.size(); i++) {
             Case c = CASES.get(i);
             String markup = ComboboxBrowser.markup(legacyRendering, c.variant(), id(i));
-            body.append("<div data-field=\"").append(id(i)).append("\" data-parity=\"raw\" style=\"height:400px;position:relative\">");
-            body.append(c.form() ? "<form onsubmit=\"event.preventDefault()\" action=\"#\">" + markup + "<button id=\"" + id(i) + "-submit\" type=\"submit\">submit</button></form>" : markup);
+            if (mark) {
+                markup = mark(markup);
+            }
+            String raw = mark ? " data-parity=\"raw\"" : "";
+            body.append("<div data-field=\"").append(id(i)).append("\" data-parity=\"raw\" style=\"height:400px;position:relative;margin-bottom:24px\">");
+            body.append(c.form() ? "<form" + raw + " onsubmit=\"event.preventDefault()\" action=\"#\">" + markup + "<button" + raw + " id=\"" + id(i) + "-submit\" type=\"submit\">submit</button></form>" : markup);
             body.append("</div>");
         }
         return "<!doctype html><html data-theme=\"" + config.theme() + "\"" + skin + "><head><meta charset=\"utf-8\">" + links
-                + "<style>*,*::before,*::after{transition:none !important;animation-play-state:paused !important}</style></head><body style=\"margin:8px;width:600px\">"
-                + "<div style=\"font-family:Arial,Helvetica,sans-serif;color:rgb(15, 23, 42)\">" + OverlayBrowser.withScripts(body.toString(), scriptBase) + "</div></body></html>";
+                + "<style>*,*::before,*::after{transition:none !important;animation-play-state:paused !important}</style>" + (environment.isEmpty() ? "" : "<style>" + environment + "</style>") + "</head><body style=\"margin:8px;width:600px\">"
+                + "<div style=\"font-family:Arial,Helvetica,sans-serif;color:rgb(15, 23, 42)\">" + OverlayBrowser.withScripts(body + "<div data-parity=\"raw\" style=\"height:900px\"></div>", scriptBase) + "</div></body></html>";
     }
 
     /** Scrolls a case's wrapper to the middle of the viewport, takes focus and the pointer away from whatever the last case left, and lets the page settle. */

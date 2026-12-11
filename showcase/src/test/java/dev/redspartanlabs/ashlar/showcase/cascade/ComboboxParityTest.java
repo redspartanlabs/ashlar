@@ -22,10 +22,21 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * legacy classes) against the real template with the real script on the application stylesheet, every property of every element of the component and every element box. Exact, with the
  * single normalization the other families use: a computed box-shadow with its fully transparent zero-size layers removed ({@link TextEntryBrowser#visibleShadow}), because Tailwind composes
  * its shadow from five layers and leaves the unused ones transparent. Every state is made with trusted input.
+ *
+ * <p>The one intended visual difference (D1) is kept apart from the strict result. A field rendered with {@code error = true} had {@code aria-invalid="true"} and its message from the first
+ * paint but a NORMAL border, hover and focus ring until its first native {@code invalid} event turned them red; the migrated field is red from the first paint, because
+ * {@code aria-invalid="true"} is what makes it so. The four cases of that kind ({@link ComboboxStates.Case#firstPaintError}) are therefore not required to equal the legacy first paint. They are
+ * required to differ from it ONLY in the input's border colors and focus ring (nothing else on any element), in every configuration, and the three first-paint cases with a reference are required
+ * to equal, exactly, the LEGACY rendering of the same field after its {@code invalid} event.
  */
 class ComboboxParityTest {
 
     private static final List<String> FINDINGS = new ArrayList<>();
+    private static final List<String> DOCUMENTED = new ArrayList<>();
+    private static final Set<String> DOCUMENTED_CASES = new TreeSet<>();
+    private static final List<String> CORRECTION = new ArrayList<>();
+    private static final Set<String> LEGACY_FIRST_PAINT_IS_NOT_RED = new TreeSet<>();
+    private static final Set<String> DOCUMENTED_PROPERTIES = Set.of("border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "box-shadow");
     private static final Map<String, Integer> APPLIED = new LinkedHashMap<>();
     private static int configurations;
     private static int measuredValues;
@@ -88,15 +99,32 @@ class ComboboxParityTest {
                 measuredValues += legacy.split("\n").length;
                 for (int i = 0; i < ComboboxStates.CASES.size(); i++) {
                     ComboboxStates.Case c = ComboboxStates.CASES.get(i);
-                    FINDINGS.addAll(TextEntryBrowser.differences(config.id() + " " + c.key(), OverlayBrowser.slice(legacy, ComboboxStates.id(i) + ":"),
-                            OverlayBrowser.slice(current, ComboboxStates.id(i) + ":"), APPLIED));
+                    String legacyLines = OverlayBrowser.slice(legacy, ComboboxStates.id(i) + ":");
+                    String currentLines = OverlayBrowser.slice(current, ComboboxStates.id(i) + ":");
+                    String where = config.id() + " " + c.key();
+                    if (c.reference() != null) {
+                        int ref = ComboboxStates.indexOf(c.reference());
+                        String afterInvalid = OverlayBrowser.slice(legacy, ComboboxStates.id(ref) + ":").replace(ComboboxStates.id(ref) + ":", ComboboxStates.id(i) + ":");
+                        CORRECTION.addAll(TextEntryBrowser.differences(where + " == legacy " + c.reference(), afterInvalid, currentLines, APPLIED));
+                        if (!TextEntryBrowser.differences(where, legacyLines, afterInvalid, new LinkedHashMap<>()).isEmpty()) {
+                            LEGACY_FIRST_PAINT_IS_NOT_RED.add(where);
+                        }
+                    } else if (c.firstPaintError()) {
+                        List<String> found = TextEntryBrowser.differences(where, legacyLines, currentLines, APPLIED);
+                        DOCUMENTED.addAll(found);
+                        if (!found.isEmpty()) {
+                            DOCUMENTED_CASES.add(where);
+                        }
+                    } else {
+                        FINDINGS.addAll(TextEntryBrowser.differences(where, legacyLines, currentLines, APPLIED));
+                    }
                 }
             }
         }
     }
 
     /** Navigates, then makes every case's state in turn and measures it. */
-    private static String measure(DevToolsSession cdp, String url) throws Exception {
+    static String measure(DevToolsSession cdp, String url) throws Exception {
         cdp.navigate(url);
         OverlayBrowser.ready(cdp);
         String sheets = cdp.evaluate("(function(){var ok=[].every.call(document.styleSheets,function(s){try{return s.cssRules.length>0}catch(e){return false}});return document.styleSheets.length+':'+ok})()");
@@ -120,9 +148,27 @@ class ComboboxParityTest {
     }
 
     @Test
+    void theApprovedFirstPaintErrorCorrectionChangesOnlyTheInputsBorderAndFocusRingAndNothingElse() {
+        // Every difference between the legacy first-paint error and the migrated one is on the input, in a border color or the focus ring (box-shadow).
+        List<String> elsewhere = DOCUMENTED.stream().filter(line -> {
+            String[] parts = line.split(" \\| ");
+            return !(parts[1].endsWith(":input") && DOCUMENTED_PROPERTIES.contains(parts[2]));
+        }).toList();
+        assertEquals(List.of(), elsewhere.size() > 30 ? elsewhere.subList(0, 30) : elsewhere);
+        // ...and the correction is really there: each of the four cases differs, in each of the 22 configurations.
+        assertEquals(22 * 4, DOCUMENTED_CASES.size(), DOCUMENTED_CASES.toString());
+    }
+
+    @Test
+    void theMigratedFirstPaintErrorEqualsTheLegacyFieldAfterItsInvalidEventExactly() {
+        assertEquals(List.of(), CORRECTION.size() > 30 ? CORRECTION.subList(0, 30) : CORRECTION);
+        assertEquals(22 * 3, LEGACY_FIRST_PAINT_IS_NOT_RED.size(), "the legacy first paint is not the state after the invalid event, in every configuration: " + LEGACY_FIRST_PAINT_IS_NOT_RED);
+    }
+
+    @Test
     void theComparisonIsNotVacuous() {
         assertEquals(22, configurations);
-        assertEquals(24, ComboboxStates.CASES.size());
+        assertEquals(30, ComboboxStates.CASES.size());
         assertTrue(measuredValues > 100_000, "expected over a hundred thousand measured values, got " + measuredValues);
         assertEquals(List.of(), uncompiled, "every legacy class must be compiled into the oracle, or an unstyled legacy would match an unstyled current rendering");
     }
@@ -139,5 +185,6 @@ class ComboboxParityTest {
     @Test
     void theOnlyNormalizationAppliedIsTheDocumentedOne() {
         assertTrue(Set.of("invisible-shadow-layers").containsAll(APPLIED.keySet()), APPLIED.toString());
+        assertTrue(APPLIED.getOrDefault("invisible-shadow-layers", 0) > 0, "Tailwind's unused shadow layers were met and normalized: " + APPLIED);
     }
 }

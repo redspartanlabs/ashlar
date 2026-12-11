@@ -21,7 +21,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * (its SHA-256 is pinned), if the legacy class strings are edited, or if the legacy rendering stops producing the recorded transcripts. Without it, an edit to the copy that "fixed" a
  * difference would make the equality meaningless.
  *
- * <p>Until the migration, the fixture is also checked against the real template: every variant the template renders is the frozen markup, byte for byte.
+ * <p>The migrated template is no longer the frozen markup, which is the point: it is checked here only for what it must no longer carry (a Tailwind class, the error class list), and the
+ * other suites compare what it does with what the frozen markup did.
  */
 class ComboboxLegacyCharacterizationTest {
 
@@ -72,12 +73,32 @@ class ComboboxLegacyCharacterizationTest {
     }
 
     @Test
-    void theFrozenMarkupIsWhatTheTemplateRendersBeforeTheMigration() throws Exception {
-        Map<String, String> frozen = ComboboxBrowser.legacyMarkups();
+    void theMigratedScriptHoldsNoClassListAndDoesNotReadTheRemovedErrorClassAttribute() throws Exception {
+        // D3: data-combobox-error-classes is removed from the template AND the script; the script swaps no class list, and states its state in attributes.
+        String script = OverlayBrowser.script("/META-INF/resources/ashlar/js/combobox.js");
+        assertTrue(!script.contains("error-classes") && !script.contains("errorClasses") && !script.contains("classList"), "no class list is read, swapped or toggled");
+        assertTrue(script.contains("listbox.hidden = true") && script.contains("dataset.state = \"open\"") && script.contains("errorMessage.hidden"), "the state is written as attributes");
+        // The scroll-bar press guard is the one PickerScrollbarPressTest pins, still there and still the only place that cancels a press.
+        assertEquals(2, script.split("isScrollbarPress", -1).length - 1, "the guard's definition and its one call");
+    }
+
+    @Test
+    void theMigratedTemplateCarriesNoTailwindClassAndNoErrorClassList() throws Exception {
+        java.util.regex.Pattern classes = java.util.regex.Pattern.compile("class=\"([^\"]*)\"");
         for (String key : ComboboxBrowser.VARIANTS.keySet()) {
-            String live = ComboboxBrowser.realTemplate(key).replace("\r\n", "\n");
-            assertEquals(frozen.get(key).stripTrailing(), live.stripTrailing(), "variant " + key + " is the template's rendering");
+            String live = ComboboxBrowser.realTemplate(key);
+            assertTrue(!live.contains("data-combobox-error-classes"), key + ": the error class list is gone");
             assertTrue(live.length() > 3000, "variant " + key + " is a whole Combobox");
+            java.util.regex.Matcher m = classes.matcher(live);
+            int seen = 0;
+            while (m.find()) {
+                for (String token : m.group(1).trim().split("\\s+")) {
+                    seen++;
+                    assertTrue(token.startsWith("ash-"), key + ": " + token + " is not an Ashlar class");
+                }
+            }
+            assertTrue(seen > 20, key + ": the classes were read");
+            assertTrue(live.contains("data-combobox-listbox") && live.contains("hidden") && live.contains("data-state=\"closed\""), key + ": the list renders closed, by attribute");
         }
     }
 
