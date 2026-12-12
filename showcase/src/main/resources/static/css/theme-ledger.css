@@ -453,6 +453,13 @@
     color: var(--color-slate-500);
 }
 
+/* The Select now marks its "nothing chosen yet" state with data-state="placeholder" on its value
+   (it used to add the class text-slate-400, which the rule above still matches for the
+   Date Picker and the Date Range Picker); the same contrast floor applies. */
+[data-skin="ledger"] [data-select-value][data-state="placeholder"] {
+    color: var(--color-slate-500);
+}
+
 /* -------------------------------------------------------------------------
    10. FOCUS is never subtle. Components that already draw a ring keep it
    (re-coloured to writing ink by the palette above); this is the safety net

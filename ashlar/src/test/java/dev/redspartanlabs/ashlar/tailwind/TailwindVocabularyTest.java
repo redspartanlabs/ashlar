@@ -64,8 +64,8 @@ class TailwindVocabularyTest {
 
     @ParameterizedTest(name = "JavaScript-held class {0}")
     @ValueSource(strings = {
-            "opacity-100",   // select.js open state
-            "scale-100",     // select.js open state
+            "ring-sky-400",    // date-picker.js today's date
+            "hover:bg-sky-50", // date-picker.js today's date
     })
     void capturesJavaScriptHeldClasses(String token) {
         assertTrue(lines.contains(token), token + " is missing from the vocabulary");

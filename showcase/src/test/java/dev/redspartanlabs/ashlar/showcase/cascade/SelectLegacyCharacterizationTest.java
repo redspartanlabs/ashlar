@@ -21,7 +21,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * SHA-256 is pinned), if the legacy class strings are edited, or if the legacy rendering stops producing the recorded transcripts. Without it, an edit to the copy that "fixed" a difference
  * would make the equality meaningless.
  *
- * <p>While the template is unchanged it is also checked to render exactly the frozen markup, which is what makes the markup a faithful record of it rather than a rewrite.
+ * <p>The migrated template is no longer the frozen markup, which is the point: it is checked here only for what it must no longer carry (a Tailwind class, the error class list), and the other
+ * suites compare what it does with what the frozen markup did. (Until the migration, this test also checked that the unchanged template rendered exactly the frozen markup, which is what makes
+ * the markup a faithful record of it rather than a rewrite; the markup's hash is pinned below instead.)
  */
 class SelectLegacyCharacterizationTest {
 
@@ -72,12 +74,38 @@ class SelectLegacyCharacterizationTest {
     }
 
     @Test
-    void theUnchangedTemplateRendersExactlyTheFrozenMarkup() throws Exception {
-        Map<String, String> frozen = SelectBrowser.legacyMarkups();
+    void theMigratedScriptHoldsNoClassListAndDoesNotReadTheRemovedErrorClassAttribute() throws Exception {
+        // D-S2: data-select-error-classes is removed from the template AND the script; the script swaps no class list, and states its state in attributes.
+        String script = OverlayBrowser.script("/META-INF/resources/ashlar/js/select.js");
+        assertTrue(!script.contains("error-classes") && !script.contains("errorClasses") && !script.contains("classList"), "no class list is read, swapped or toggled");
+        assertTrue(script.contains("menu.hidden = true") && script.contains("dataset.state = \"open\"") && script.contains("errorMessage.hidden") && script.contains("clearButton.hidden"),
+                "the state is written as attributes");
+        // The scroll-bar press guard is the one PickerScrollbarPressTest pins, still there and still the only place that cancels a press.
+        assertEquals(2, script.split("isScrollbarPress", -1).length - 1, "the guard's definition and its one call");
+    }
+
+    @Test
+    void theMigratedTemplateCarriesNoTailwindClassAndNoErrorClassList() throws Exception {
+        java.util.regex.Pattern classes = java.util.regex.Pattern.compile("class=\"([^\"]*)\"");
         for (String key : SelectBrowser.VARIANTS.keySet()) {
             String live = SelectBrowser.realTemplate(key);
-            String fixture = frozen.get(key);
-            assertEquals(live.strip(), fixture.strip(), "variant " + key + ": the frozen markup is what the template renders");
+            assertTrue(!live.contains("data-select-error-classes"), key + ": the error class list is gone");
+            assertTrue(live.length() > 3000, "variant " + key + " is a whole Select");
+            java.util.regex.Matcher m = classes.matcher(live);
+            int seen = 0;
+            while (m.find()) {
+                for (String token : m.group(1).trim().split("\\s+")) {
+                    seen++;
+                    // The navbar's and the Filter Bar's wrappers are the PAGE's own Tailwind (arbitrary variants), not the component's: they are not in the Select's markup.
+                    if (!SelectBrowser.VARIANTS.get(key).before().contains(token)) {
+                        assertTrue(token.startsWith("ash-"), key + ": " + token + " is not an Ashlar class");
+                    }
+                }
+            }
+            assertTrue(seen > 20, key + ": the classes were read");
+            assertTrue(live.contains("data-select-menu") && live.contains("hidden") && live.contains("data-state=\"closed\""), key + ": the list renders closed, by attribute");
+            String state = SelectBrowser.VARIANTS.get(key).params().containsKey("value") ? "chosen" : "placeholder";
+            assertTrue(live.contains("data-select-value data-state=\"" + state + "\""), key + ": the value states whether anything is chosen (" + state + ")");
         }
     }
 

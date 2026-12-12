@@ -534,6 +534,13 @@
     color: var(--color-slate-500);
 }
 
+/* The Select now marks its "nothing chosen yet" state with data-state="placeholder" on its value
+   (it used to add the class text-slate-400, which the rule above still matches for the
+   Date Picker and the Date Range Picker); the same contrast floor applies. */
+[data-skin="civic"] [data-select-value][data-state="placeholder"] {
+    color: var(--color-slate-500);
+}
+
 /* A disabled control should read as unavailable, not as broken or as
    illegible. The components drop it to slate-400; Civic holds the text at
    slate-500 and fills the box instead, so the value can still be read by

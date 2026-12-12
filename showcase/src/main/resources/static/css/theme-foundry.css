@@ -430,6 +430,13 @@
     color: var(--color-slate-500);
 }
 
+/* The Select now marks its "nothing chosen yet" state with data-state="placeholder" on its value
+   (it used to add the class text-slate-400, which the rule above still matches for the
+   Date Picker and the Date Range Picker); the same contrast floor applies. */
+[data-skin="foundry"] [data-select-value][data-state="placeholder"] {
+    color: var(--color-slate-500);
+}
+
 /* -------------------------------------------------------------------------
    8. STATE
    Alerts stay quiet surfaces with a defined semantic edge rather than a

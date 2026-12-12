@@ -461,6 +461,13 @@
     color: var(--color-slate-500);
 }
 
+/* The Select now marks its "nothing chosen yet" state with data-state="placeholder" on its value
+   (it used to add the class text-slate-400, which the rule above still matches for the
+   Date Picker and the Date Range Picker); the same contrast floor applies. */
+[data-skin="sterling"] [data-select-value][data-state="placeholder"] {
+    color: var(--color-slate-500);
+}
+
 [data-skin="sterling"] :is(input, textarea, select, [data-select-trigger], [data-combobox-input], [data-date-picker-trigger]):disabled {
     background-color: var(--sterling-field-disabled);
     color: var(--color-slate-500);

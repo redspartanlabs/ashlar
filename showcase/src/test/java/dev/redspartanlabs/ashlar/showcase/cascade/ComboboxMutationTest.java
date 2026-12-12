@@ -73,8 +73,10 @@ class ComboboxMutationTest {
                     List.of("keyboard-selection", "the-scrolling-list-follows-the-active-option")));
 
     static final List<CssMutant> CSS_MUTANTS = List.of(
-            new CssMutant("CC1", "an invalid field's dark hover is red-600, not the legacy red-400", "    border-color: var(--ash-field-invalid-hover, var(--color-red-400, oklch(70.4% 0.191 22.216)));",
-                    "    border-color: var(--ash-field-invalid-hover, var(--color-red-600, oklch(57.7% 0.245 27.325)));", "border-top-color", "invalid-server-hover", DARK),
+            new CssMutant("CC1", "an invalid field's dark hover is red-600, not the legacy red-400",
+                    // The Select's rule (select.css) carries the same declaration, so the Combobox's is found by its selector.
+                    ".ash-combobox__input:where([data-theme=\"dark\"], [data-theme=\"dark\"] *)[aria-invalid=\"true\"]:hover {\n    border-color: var(--ash-field-invalid-hover, var(--color-red-400, oklch(70.4% 0.191 22.216)));",
+                    ".ash-combobox__input:where([data-theme=\"dark\"], [data-theme=\"dark\"] *)[aria-invalid=\"true\"]:hover {\n    border-color: var(--ash-field-invalid-hover, var(--color-red-600, oklch(57.7% 0.245 27.325)));", "border-top-color", "invalid-server-hover", DARK),
             new CssMutant("CC2", "the input's room for the chevron is 2.25rem", ".ash-combobox__input {\n  padding-right: 2rem;", ".ash-combobox__input {\n  padding-right: 2.25rem;", "padding-right", "rest-basic", LIGHT),
             new CssMutant("CC3", "the chevron is not turned over", ".ash-combobox__chevron[data-state=\"open\"] {\n  rotate: 180deg;", ".ash-combobox__chevron[data-state=\"open\"] {\n  rotate: 0deg;", "rotate", "open-basic", LIGHT),
             new CssMutant("CC4", "the open list is not opaque", ".ash-listbox[data-state=\"open\"] {\n  opacity: 1;", ".ash-listbox[data-state=\"open\"] {\n  opacity: 0.9;", "opacity", "open-basic", LIGHT),

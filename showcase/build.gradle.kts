@@ -232,7 +232,8 @@ val phaseACascadeEntries = listOf(
     Triple("buildCascadeToastLegacyScoped", "src/test/tailwind/toast-legacy-scoped-entry.css", "toast-legacy-scoped.css"),
     Triple("buildCascadeComboboxOracle", "src/test/tailwind/combobox-oracle-entry.css", "combobox-oracle.css"),
     Triple("buildCascadeSelectOracle", "src/test/tailwind/select-oracle-entry.css", "select-oracle.css"),
-    Triple("buildCascadeComboboxLegacyScoped", "src/test/tailwind/combobox-legacy-scoped-entry.css", "combobox-legacy-scoped.css")
+    Triple("buildCascadeComboboxLegacyScoped", "src/test/tailwind/combobox-legacy-scoped-entry.css", "combobox-legacy-scoped.css"),
+    Triple("buildCascadeSelectLegacyScoped", "src/test/tailwind/select-legacy-scoped-entry.css", "select-legacy-scoped.css")
 ).map { (taskName, entry, outputName) -> registerCascadeCss(taskName, entry, outputName) }
 
 val buildCascadeCss = tasks.register("buildCascadeCss") {

@@ -127,6 +127,7 @@ class ShowcaseRuntimeTest {
         AccordionLegacyMarkup accordionLegacy = new AccordionLegacyMarkup();
         TreeLegacyMarkup treeLegacy = new TreeLegacyMarkup();
         TextEntryLegacyMarkup textEntryLegacy = new TextEntryLegacyMarkup();
+        SelectLegacyMarkup selectLegacy = new SelectLegacyMarkup();
         ChoiceLegacyMarkup choiceLegacy = new ChoiceLegacyMarkup();
         ToggleLegacyMarkup toggleLegacy = new ToggleLegacyMarkup();
         FileUploadLegacyMarkup fileUploadLegacy = new FileUploadLegacyMarkup();
@@ -137,7 +138,7 @@ class ShowcaseRuntimeTest {
         ToastLegacyMarkup toastLegacy = new ToastLegacyMarkup();
         IconLegacyMarkup iconLegacy = new IconLegacyMarkup();
         Function<String, String> legacyComponents = html -> iconLegacy.rewrite(toastLegacy.rewrite(themeToggleLegacy.rewrite(overlayLegacy.rewrite(facetLegacy.rewrite(textEntryLegacy.rewrite(choiceLegacy.rewrite(toggleLegacy.rewrite(treeLegacy.rewrite(accordionLegacy.rewrite(tabsLegacy.rewrite(navigationLegacy.rewrite(buttonLegacy.rewrite(tableLegacy.rewrite(fileUploadLegacy.rewrite(cardLegacy.rewrite(pageCompositionLegacy.rewrite(layoutUtilitiesLegacy.rewrite(paginationLegacy.rewrite(breadcrumbsLegacy.rewrite(stepperLegacy.rewrite(timelineLegacy.rewrite(listLegacy.rewrite(skeletonLegacy.rewrite(spinnerLegacy.rewrite(
-                emptyStateLegacy.rewrite(progressLegacy.rewrite(dividerLegacy.rewrite(alertLegacy.rewrite(badgeLegacy.rewrite(html))))))))))))))))))))))))))))));
+                emptyStateLegacy.rewrite(progressLegacy.rewrite(dividerLegacy.rewrite(alertLegacy.rewrite(badgeLegacy.rewrite(selectLegacy.rewrite(html)))))))))))))))))))))))))))))));
 
         try (RunningShowcase app = RunningShowcase.start(Path.of(bootJar)); RealPageProxy proxy = new RealPageProxy(app.port())) {
             for (String slug : pageSlugs()) {
@@ -222,7 +223,9 @@ class ShowcaseRuntimeTest {
             // A migrated Text Entry control (the integrated rendering names it by its class; the legacy one is the same element at the same position) is compared with the
             // normalizer too: Tailwind composes its shadow and ring from fully transparent zero-size layers that the migrated rule does not write (rule H1, decision D11).
             boolean migratedField = b.descriptors().get(i).contains(".ash-field__control") && !a.descriptors().get(i).contains(".ash-field__control");
-            if ((a.descriptors().get(i).endsWith("~badge") && b.descriptors().get(i).endsWith("~badge")) || migratedField) {
+            // A migrated Select's list is compared the same way, for the same reason: its legacy shadow and ring were Tailwind's five composed layers (three of them fully transparent), the migrated one writes two.
+            boolean migratedList = b.descriptors().get(i).contains(".ash-listbox") && !a.descriptors().get(i).contains(".ash-listbox");
+            if ((a.descriptors().get(i).endsWith("~badge") && b.descriptors().get(i).endsWith("~badge")) || migratedField || migratedList) {
                 ParityNormalizer.Result result = ParityNormalizer.compare(
                         ParityNormalizer.side(props, x, null), ParityNormalizer.side(props, y, null));
                 for (ParityNormalizer.Difference d : result.remaining()) {

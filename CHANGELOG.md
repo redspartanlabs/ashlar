@@ -165,6 +165,45 @@
   `error = true` and no message is styled the same way (it still renders no
   message, as before). `aria-describedby`, the error message rules and native
   validation are unchanged.
+- Select is styled by Ashlar's own CSS (`components/select.css`, with the
+  internal list primitives in `components/listbox.css` and the field chrome in
+  `components/field.css`, both shared with Combobox) instead of Tailwind utility
+  classes. Its template parameters and defaults, markup structure, ARIA wiring,
+  `data-select-*` hooks, keyboard and mouse behavior, type-ahead, the hidden
+  `<select>` that submits and validates, native validation timing (the error
+  appears on the first native `invalid` event, never before), Escape handling
+  (one Escape closes only the list), the scroll-bar press fix, the clear
+  button, the 150ms open and close transition and its reduced-motion behavior
+  are unchanged; the parts now carry `ash-field`, `ash-select`,
+  `ash-select__trigger`, `ash-select__value`, `ash-select__chevron`,
+  `ash-select__clear`, `ash-listbox`, `ash-listbox__option`,
+  `ash-listbox__label` and `ash-listbox__check`, and the hidden select and the
+  status line use `ash-sr-only`. The trigger keeps the page's own text size (it
+  never had `text-sm`, unlike the other fields). It was compared against its
+  previous Tailwind rendering in headless Chrome, in all 22 showcase
+  configurations: computed styles, motion, skin hooks and pixels (exactly,
+  every state made by real input), including the navbar's skin Select and the
+  Filter Bar's Selects, and its behavior was run side by side with the previous
+  script on the same trusted input. It now needs `ashlar.css` (it no longer
+  works with Tailwind's utilities alone).
+- The Select's open and closed state is no longer expressed with classes. The
+  list carries the `hidden` attribute when closed (it was the `hidden` class)
+  and `data-state` (`closed` or `open`) selects its visual state (the script
+  used to toggle `opacity-*` and `scale-*` classes); the chevron's `data-state`
+  replaces `rotate-180`; the clear button and the error paragraph are shown
+  and hidden with the `hidden` attribute; and the value's `data-state`
+  (`placeholder` or `chosen`) replaces the `text-slate-400` and
+  `dark:text-slate-500` classes that marked "nothing chosen yet". Code that
+  read those classes should read `hidden` or `data-state` instead.
+- `data-select-error-classes` is removed from the Select's trigger, and the
+  script no longer swaps class lists. The invalid look is drawn from
+  `aria-invalid="true"`, as Text Input's and Combobox's are, with the Select's
+  dark-mode red-400 hover border kept. Date Picker and Date Range Picker keep
+  theirs.
+- Each of the ten skins gains one additive rule that gives the Select's
+  placeholder (`[data-select-value][data-state="placeholder"]`) the same
+  contrast floor it gave the class `text-slate-400`; the existing rules, which
+  the Date Picker and the Date Range Picker still use, are unchanged.
 
 ### Fixed
 

@@ -100,6 +100,15 @@ final class SelectStates {
     }
 
     /**
+     * The classes of the wrappers the navbar and the Filter Bar put around a Select are the PAGE's own Tailwind (arbitrary-variant utilities), not the component's: on a page with no Tailwind
+     * they do nothing, and the scoped legacy stylesheet compiles every class of the frozen markup, so they are taken off on both sides of the Tailwind-free comparison (the wrapper element stays,
+     * marked raw).
+     */
+    private static String withoutPageUtilities(String markup) {
+        return markup.replace(" class=\"" + SelectBrowser.NAV_WRAPPER + "\"", " data-page-wrapper").replace(" class=\"" + SelectBrowser.FILTER_BAR_WRAPPER + "\"", " data-page-wrapper");
+    }
+
+    /**
      * As {@link #page(List, ParityConfigs.Config, boolean, String)}, with {@code mark} the component's elements marked for the Tailwind-free suite and {@code environment} the showcase's page
      * environment (a stylesheet's text, inserted into the head) so both bare pages inherit the same things from the page.
      */
@@ -115,7 +124,8 @@ final class SelectStates {
             Case c = CASES.get(i);
             String markup = SelectBrowser.markup(legacyRendering, c.variant(), id(i));
             if (mark) {
-                markup = mark(markup);
+                // The page's wrapper is the page's own element: raw, unstyled on both sides, like the form and the submit button around a case.
+                markup = mark(withoutPageUtilities(markup)).replace("data-parity=\"p\" data-page-wrapper", "data-parity=\"raw\"");
             }
             String raw = mark ? " data-parity=\"raw\"" : "";
             body.append("<div data-field=\"").append(id(i)).append("\" data-parity=\"raw\" style=\"height:400px;position:relative;margin-bottom:24px\">");

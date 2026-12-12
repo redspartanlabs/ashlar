@@ -43,35 +43,40 @@
      reserving that space either. Before this fix `pr-8` was hardcoded
      unconditionally, so even a `clearable = false` instance showed the
      same wide gap after its chevron as a clearable one, for no reason a
-     caller could see. `triggerPadding` below picks `pr-8` only when
-     `clearable` is true (preserving the exact band the clear-button fix
-     above relies on) and the ordinary `pr-3` - matching the trigger's own
-     `pl-3` - otherwise, so a plain Select's chevron sits with a normal,
+     caller could see. `triggerClasses` below adds `ash-select__trigger--clearable`
+     (select.css: the 2rem the old `pr-8` was) only when `clearable` is
+     true (preserving the exact band the clear-button fix above relies on)
+     and keeps the ordinary 0.75rem - matching the trigger's own left
+     padding - otherwise, so a plain Select's chevron sits with a normal,
      symmetric gutter instead of a one-sided reservation for a button
-     that was never going to render. --%>
-!{String triggerPadding = clearable ? "pr-8" : "pr-3";}
+     that was never going to render.
+
+     STYLING is Ashlar's own CSS (select.css, with field.css's field chrome and
+     listbox.css's list). State is written by select.js as attributes, never
+     as classes: `hidden` on the menu, the clear button and the error, and
+     `data-state` on the menu, the chevron and the value. --%>
+!{String triggerClasses = clearable ? "ash-field__control ash-select__trigger ash-select__trigger--clearable" : "ash-field__control ash-select__trigger";}
 !{SelectOption selected = SelectSupport.resolveSelected(options, value);}
 !{boolean hasSelection = selected != null;}
 !{String triggerId = name + "-trigger";}
 !{String labelId = name + "-label";}
 !{String listboxId = name + "-listbox";}
 !{String errorId = name + "-error";}
-!{String valueClasses = hasSelection ? "" : "text-slate-400 dark:text-slate-500";}
-!{String clearButtonDisplay = (clearable && hasSelection) ? "flex" : "hidden";}
-!{String triggerErrorClasses = "flex w-full items-center justify-between gap-2 rounded-md border border-red-500 bg-white py-2 pl-3 " + triggerPadding + " text-left text-slate-900 shadow-sm hover:border-red-600 focus:border-red-500 focus:outline-none focus:ring-2 focus:ring-red-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:border-red-500 dark:hover:border-red-400 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500";}
+!{String valueState = hasSelection ? "chosen" : "placeholder";}
+!{boolean clearHidden = !(clearable && hasSelection);}
 
 <%-- Smart attributes: a null/false expression makes JTE omit the attribute entirely. --%>
 !{String requiredAttr = required ? "true" : null;}
 
-<div class="mb-6" data-select data-placeholder="${placeholder}">
-    <label id="${labelId}" for="${triggerId}" class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+<div class="ash-field ash-select" data-select data-placeholder="${placeholder}">
+    <label id="${labelId}" for="${triggerId}" class="ash-field__label">
         ${label}
         @if (required)
-            <span class="text-red-600 dark:text-red-400" aria-hidden="true"> *</span>
+            <span class="ash-field__required" aria-hidden="true"> *</span>
         @endif
     </label>
 
-    <div class="relative w-full max-w-sm">
+    <div class="ash-field__box">
         <button
                 type="button"
                 id="${triggerId}"
@@ -82,12 +87,11 @@
                 aria-expanded="false"
                 aria-controls="${listboxId}"
                 aria-required="${requiredAttr}"
-                data-select-error-classes="${triggerErrorClasses}"
-                class="flex w-full items-center justify-between gap-2 rounded-md border border-slate-300 bg-white py-2 pl-3 ${triggerPadding} text-left text-slate-900 shadow-sm hover:border-slate-400 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-400 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-slate-500 dark:disabled:border-slate-700 dark:disabled:bg-slate-800 dark:disabled:text-slate-500"
+                class="${triggerClasses}"
         >
-            <span data-select-value class="${valueClasses} truncate">${hasSelection ? selected.label() : placeholder}</span>
-            <span data-select-chevron class="shrink-0 text-slate-400 transition-transform duration-150 ease-out motion-reduce:transition-none dark:text-slate-500">
-                @template.ashlar.components.icon(icon = Icon.CHEVRON_DOWN, classes = "h-4 w-4")
+            <span data-select-value data-state="${valueState}" class="ash-select__value">${hasSelection ? selected.label() : placeholder}</span>
+            <span data-select-chevron data-state="closed" class="ash-select__chevron">
+                @template.ashlar.components.icon(icon = Icon.CHEVRON_DOWN, classes = "ash-icon--sm")
             </span>
         </button>
 
@@ -97,9 +101,10 @@
                     data-select-clear
                     disabled="${disabled}"
                     aria-label="Clear selection"
-                    class="${clearButtonDisplay} absolute inset-y-0 right-1 items-center rounded px-1 text-slate-400 hover:text-slate-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:opacity-40 dark:text-slate-500 dark:hover:text-slate-300"
+                    hidden="${clearHidden}"
+                    class="ash-select__clear"
             >
-                @template.ashlar.components.icon(icon = Icon.CLOSE, classes = "h-4 w-4")
+                @template.ashlar.components.icon(icon = Icon.CLOSE, classes = "ash-icon--sm")
             </button>
         @endif
 
@@ -111,7 +116,7 @@
         <select
                 name="${name}"
                 data-select-input
-                class="sr-only"
+                class="ash-sr-only"
                 tabindex="-1"
                 aria-hidden="true"
                 disabled="${disabled}"
@@ -128,7 +133,9 @@
                 data-select-menu
                 role="listbox"
                 aria-labelledby="${labelId}"
-                class="absolute z-10 mt-1 hidden max-h-64 w-full origin-top scale-95 overflow-auto rounded-md bg-white py-1 opacity-0 shadow-lg ring-1 ring-slate-200 transition duration-150 ease-out motion-reduce:transition-none dark:bg-slate-800 dark:ring-slate-700"
+                class="ash-listbox"
+                hidden
+                data-state="closed"
         >
             @for (SelectOption option : options)
                 !{String optionId = triggerId + "-option-" + option.value();}
@@ -141,19 +148,19 @@
                         aria-selected="${String.valueOf(isSelected)}"
                         aria-disabled="${option.disabled() ? "true" : null}"
                         data-active="false"
-                        class="group flex cursor-pointer select-none items-center justify-between gap-2 px-3 py-2 text-sm text-slate-700 hover:bg-slate-50 data-[active=true]:bg-blue-50 aria-selected:font-semibold aria-selected:text-blue-600 aria-disabled:cursor-not-allowed aria-disabled:text-slate-300 aria-disabled:hover:bg-transparent dark:text-slate-200 dark:hover:bg-slate-700 dark:data-[active=true]:bg-slate-700 dark:aria-selected:text-blue-400 dark:aria-disabled:text-slate-600 dark:aria-disabled:hover:bg-transparent"
+                        class="ash-listbox__option"
                 >
-                    <span class="truncate">${option.label()}</span>
-                    <span class="hidden shrink-0 text-blue-600 group-aria-selected:inline-flex dark:text-blue-400">
-                        @template.ashlar.components.icon(icon = Icon.CHECK, classes = "h-4 w-4")
+                    <span class="ash-listbox__label">${option.label()}</span>
+                    <span class="ash-listbox__check">
+                        @template.ashlar.components.icon(icon = Icon.CHECK, classes = "ash-icon--sm")
                     </span>
                 </li>
             @endfor
         </ul>
 
-        <p class="sr-only" data-select-status aria-live="polite"></p>
+        <p class="ash-sr-only" data-select-status aria-live="polite"></p>
 
-        <p id="${errorId}" data-select-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">${requiredMessage}</p>
+        <p id="${errorId}" data-select-error class="ash-field__error" hidden role="alert">${requiredMessage}</p>
     </div>
 </div>
 

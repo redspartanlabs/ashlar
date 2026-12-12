@@ -1,4 +1,4 @@
-// Matches select.jte's `duration-150` transition class on the listbox menu.
+// Matches the 150ms opacity and scale transition select.css (through listbox.css) gives the listbox menu.
 const TRANSITION_DURATION_MS = 150;
 
 // A run of keystrokes counts as one type-ahead search as long as each new
@@ -77,15 +77,6 @@ function initSelect(root) {
 
     const placeholder = root.dataset.placeholder || "Select an option";
 
-    // Captured once, before any state changes: the trigger's own
-    // server-rendered classes are the "valid" look, and its
-    // data-select-error-classes attribute (the same ButtonStyles-style
-    // pattern used by date-picker.js) is the "invalid" look. Swapping
-    // between two known class sets keeps this from drifting out of sync
-    // with the template.
-    const normalTriggerClasses = trigger.className.split(/\s+/).filter(Boolean);
-    const errorTriggerClasses = (trigger.dataset.selectErrorClasses || "").split(/\s+/).filter(Boolean);
-
     // All state below is private to this instance - nothing here is shared
     // with any other Select on the page.
     let activeOption = null; // the currently highlighted option, independent of selection
@@ -102,7 +93,7 @@ function initSelect(root) {
     }
 
     function isOpen() {
-        return !menu.classList.contains("hidden");
+        return !menu.hidden;
     }
 
     function announce(message) {
@@ -113,24 +104,21 @@ function initSelect(root) {
 
     // Reflects an actual validation failure (a real submit attempt while
     // required and empty) - never set just because the trigger was
-    // focused, opened, or tabbed away from.
+    // focused, opened, or tabbed away from. The invalid look is select.css's,
+    // drawn from aria-invalid="true" alone.
     function showError() {
-        trigger.classList.remove(...normalTriggerClasses);
-        trigger.classList.add(...errorTriggerClasses);
         trigger.setAttribute("aria-invalid", "true");
         if (errorMessage) {
             trigger.setAttribute("aria-describedby", errorMessage.id);
-            errorMessage.classList.remove("hidden");
+            errorMessage.hidden = false;
         }
     }
 
     function clearError() {
-        trigger.classList.remove(...errorTriggerClasses);
-        trigger.classList.add(...normalTriggerClasses);
         trigger.removeAttribute("aria-invalid");
         if (errorMessage) {
             trigger.removeAttribute("aria-describedby");
-            errorMessage.classList.add("hidden");
+            errorMessage.hidden = true;
         }
     }
 
@@ -152,15 +140,14 @@ function initSelect(root) {
         const current = selectedOption();
         if (current) {
             valueLabel.textContent = optionLabel(current);
-            valueLabel.classList.remove("text-slate-400", "dark:text-slate-500");
+            valueLabel.dataset.state = "chosen";
         } else {
             valueLabel.textContent = placeholder;
-            valueLabel.classList.add("text-slate-400", "dark:text-slate-500");
+            valueLabel.dataset.state = "placeholder";
         }
 
         if (clearButton) {
-            clearButton.classList.toggle("hidden", !current);
-            clearButton.classList.toggle("flex", Boolean(current));
+            clearButton.hidden = !current;
         }
     }
 
@@ -169,16 +156,15 @@ function initSelect(root) {
             return;
         }
         isClosing = false;
-        menu.classList.remove("hidden");
+        menu.hidden = false;
         // Force the browser to register the "closed" state above before the
         // next style change flips it to "open" - without this, both
         // changes would land in the same paint and no transition would be
         // visible.
         void menu.offsetWidth;
-        menu.classList.remove("opacity-0", "scale-95");
-        menu.classList.add("opacity-100", "scale-100");
+        menu.dataset.state = "open";
         trigger.setAttribute("aria-expanded", "true");
-        chevron.classList.add("rotate-180");
+        chevron.dataset.state = "open";
 
         setActiveOption(selectedOption() || enabledOptions()[0] || null);
     }
@@ -188,14 +174,13 @@ function initSelect(root) {
             return;
         }
         isClosing = true;
-        menu.classList.remove("opacity-100", "scale-100");
-        menu.classList.add("opacity-0", "scale-95");
+        menu.dataset.state = "closed";
         trigger.setAttribute("aria-expanded", "false");
-        chevron.classList.remove("rotate-180");
+        chevron.dataset.state = "closed";
         setActiveOption(null);
 
         afterTransition(menu, () => {
-            menu.classList.add("hidden");
+            menu.hidden = true;
             isClosing = false;
         });
     }

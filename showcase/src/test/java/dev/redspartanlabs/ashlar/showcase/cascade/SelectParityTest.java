@@ -109,9 +109,19 @@ class SelectParityTest {
             SelectStates.make(cdp, i);
             SelectStates.verify(cdp, i);
             all.append(cdp.evaluate(OverlayBrowser.measureScript(SelectStates.id(i)))).append('\n');
+            all.append(cdp.evaluate(truncationScript(SelectStates.id(i)))).append('\n');
             SelectStates.undo(cdp);
         }
         return all.toString();
+    }
+
+    /**
+     * The one property of the Select's text that the shared property list does not hold, text-overflow (a long value or label is clipped with an ellipsis, not just clipped), of the value and of
+     * every option's label, as extra lines of the case (their element positions are negative, so they never take the place of an element of the component).
+     */
+    private static String truncationScript(String fieldId) {
+        return "(function(){var root=document.querySelector('[data-field=\"" + fieldId + "\"]');var out=[];[].slice.call(root.querySelectorAll('[data-select-value],[data-select-option] > span:first-child'))"
+                + ".forEach(function(e,k){out.push(['" + fieldId + ":-'+(k+1)+':'+e.tagName.toLowerCase(),'text-overflow',getComputedStyle(e).textOverflow].join('\\t'))});return out.join('\\n')})()";
     }
 
     @Test
