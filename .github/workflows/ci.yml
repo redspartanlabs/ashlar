@@ -4,8 +4,8 @@ name: CI
 # the main branches and on every pull request. Nothing here publishes anything
 # and no secret is available to it.
 #
-# The Showcase tests are split across four runners so the build finishes in a
-# quarter of the time. Splitting changes WHERE a test runs, never WHETHER: the
+# The Showcase tests are split across five runners so the build finishes in
+# about a fifth of the time. Splitting changes WHERE a test runs, never WHETHER: the
 # job named `build` at the end is the one branch rules require, and it passes
 # only if every shard passed and the coverage gate proves that the shards
 # together executed every test class that exists, exactly once, with no test
@@ -15,7 +15,7 @@ name: CI
 #
 #   library    the whole build except the Showcase tests (compiles, packages,
 #              runs the fast Ashlar library tests)
-#   showcase   four parallel shards of the Showcase tests; which shard runs a
+#   showcase   five parallel shards of the Showcase tests; which shard runs a
 #              class is decided by .github/scripts/shard-tests.mjs
 #   build      the gate; named `build` because that is the required check
 
@@ -79,7 +79,7 @@ jobs:
       # A failing shard must not cancel the others: the gate wants every shard's evidence.
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        shard: [1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v7
 
