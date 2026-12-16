@@ -1,0 +1,9 @@
+/* TEST-ONLY (Date Picker migration oracle). Cumulative: the Select oracle, imported unchanged (which is the Combobox oracle, the Toast oracle, ... down to the Tailwind-only stylesheet the showcase
+   had before Ashlar's stylesheet was imported), PLUS the Tailwind classes the Date Picker used before it moved to the ash-date-picker classes: the ones in its template AND the ones its script
+   wrote (every grid cell's and the grid's own), which only the frozen copy of the script still names.
+
+   Without these sources Tailwind would purge any of them nothing else uses. Pointing it at the legacy markup and script keeps them compiled, which keeps the legacy rendering executable: the
+   parity tests render the same Date Picker with these classes and with the ash- classes, in the same browser, and compare. */
+@import "./select-oracle-entry.css";
+@source "../resources/parity/date-picker/date-picker-legacy.html";
+@source "../resources/parity/date-picker/date-picker-legacy.js";

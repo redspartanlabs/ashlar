@@ -460,6 +460,11 @@
     color: var(--color-slate-500);
 }
 
+/* The Date Picker says "nothing chosen" with the same attribute now, so the class rule above no longer matches it. */
+[data-skin="ledger"] [data-date-picker-value][data-state="placeholder"] {
+    color: var(--color-slate-500);
+}
+
 /* -------------------------------------------------------------------------
    10. FOCUS is never subtle. Components that already draw a ring keep it
    (re-coloured to writing ink by the palette above); this is the safety net

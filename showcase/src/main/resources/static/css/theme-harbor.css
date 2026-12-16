@@ -511,6 +511,11 @@
     color: var(--color-slate-500);
 }
 
+/* The Date Picker says "nothing chosen" with the same attribute now, so the class rule above no longer matches it. */
+[data-skin="harbor"] [data-date-picker-value][data-state="placeholder"] {
+    color: var(--color-slate-500);
+}
+
 /* The components drop a disabled control to slate-400; Harbor holds the text
    at slate-500 and fills the box instead, so the value can still be read by
    someone who needs to know what it says. */

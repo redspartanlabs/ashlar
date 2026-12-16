@@ -89,6 +89,13 @@ class SelectMutationTest {
             new Mutant("SM28", "a choice does not return focus to the trigger", "        closeMenu();\n        trigger.focus();\n    }\n\n    function clearSelection", "        closeMenu();\n    }\n\n    function clearSelection",
                     List.of("mouse-selection-of-an-option")));
 
+    /**
+     * The opening of the Select trigger's rule and of its clear button's rule, as the assembled stylesheet has them. A stylesheet mutant whose text is only a few declarations long must
+     * start at the selector: {@code date-picker.css} has the same declarations in its own trigger and clear-button rules, so without the selector the text is not the Select's alone.
+     */
+    private static final String TRIGGER_RULE = ".ash-select__trigger {\n  appearance: button;\n  display: flex;\n  align-items: center;\n  justify-content: space-between;\n  gap: 0.5rem;\n";
+    private static final String CLEAR_RULE = ".ash-select__clear {\n  appearance: button;\n  position: absolute;\n  top: 0;\n  right: 0.25rem;\n  bottom: 0;\n  display: flex;\n  align-items: center;\n  margin: 0;\n  border: 0 solid;\n";
+
     static final List<CssMutant> CSS_MUTANTS = List.of(
             new CssMutant("SC1", "an invalid field's dark hover is red-600, not the legacy red-400",
                     ".ash-select__trigger:where([data-theme=\"dark\"], [data-theme=\"dark\"] *)[aria-invalid=\"true\"]:hover {\n    border-color: var(--ash-field-invalid-hover, var(--color-red-400, oklch(70.4% 0.191 22.216)));",
@@ -98,8 +105,8 @@ class SelectMutationTest {
                     "padding-right", "rest-clearable-empty", LIGHT),
             new CssMutant("SC3", "the trigger is not a flex row", ".ash-select__trigger {\n  appearance: button;\n  display: flex;", ".ash-select__trigger {\n  appearance: button;\n  display: block;", "display", "rest-basic", LIGHT),
             new CssMutant("SC4", "the gap between value and chevron is 0.75rem", "  gap: 0.5rem;\n  text-align: left;\n  font-size: inherit;", "  gap: 0.75rem;\n  text-align: left;\n  font-size: inherit;", "column-gap", "rest-basic", LIGHT),
-            new CssMutant("SC5", "the trigger's text is centered", "  text-align: left;\n  font-size: inherit;", "  text-align: center;\n  font-size: inherit;", "text-align", "rest-basic", LIGHT),
-            new CssMutant("SC6", "the trigger's text is 0.875rem, as the other fields'", "  font-size: inherit;\n  line-height: inherit;\n}", "  font-size: 0.875rem;\n  line-height: inherit;\n}", "font-size", "rest-basic", LIGHT),
+            new CssMutant("SC5", "the trigger's text is centered", TRIGGER_RULE + "  text-align: left;", TRIGGER_RULE + "  text-align: center;", "text-align", "rest-basic", LIGHT),
+            new CssMutant("SC6", "the trigger's text is 0.875rem, as the other fields'", TRIGGER_RULE + "  text-align: left;\n  font-size: inherit;\n  line-height: inherit;\n}", TRIGGER_RULE + "  text-align: left;\n  font-size: 0.875rem;\n  line-height: inherit;\n}", "font-size", "rest-basic", LIGHT),
             new CssMutant("SC7", "the placeholder is slate-600 in light", ".ash-select__value[data-state=\"placeholder\"] {\n  color: var(--color-slate-400, oklch(70.4% 0.04 256.788));",
                     ".ash-select__value[data-state=\"placeholder\"] {\n  color: var(--color-slate-600, oklch(44.6% 0.043 257.281));", "color", "rest-basic", LIGHT),
             new CssMutant("SC8", "the placeholder is slate-300 in dark", ".ash-select__value[data-state=\"placeholder\"]:where([data-theme=\"dark\"], [data-theme=\"dark\"] *) {\n  color: var(--color-slate-500, oklch(55.4% 0.046 257.417));",
@@ -113,8 +120,8 @@ class SelectMutationTest {
             new CssMutant("SC13", "the chevron is slate-300 in dark", ".ash-select__chevron:where([data-theme=\"dark\"], [data-theme=\"dark\"] *) {\n  color: var(--color-slate-500, oklch(55.4% 0.046 257.417));",
                     ".ash-select__chevron:where([data-theme=\"dark\"], [data-theme=\"dark\"] *) {\n  color: var(--color-slate-300, oklch(86.9% 0.022 252.894));", "color", "rest-basic", DARK),
             new CssMutant("SC14", "the chevron is not turned over", ".ash-select__chevron[data-state=\"open\"] {\n  rotate: 180deg;", ".ash-select__chevron[data-state=\"open\"] {\n  rotate: 0deg;", "rotate", "open-basic", LIGHT),
-            new CssMutant("SC15", "the clear button is 0.5rem from the edge", "  top: 0;\n  right: 0.25rem;\n  bottom: 0;", "  top: 0;\n  right: 0.5rem;\n  bottom: 0;", "right", "rest-clearable-selected", LIGHT),
-            new CssMutant("SC16", "the clear button's side padding is 0.5rem", "  padding: 0 0.25rem;\n  font: inherit;", "  padding: 0 0.5rem;\n  font: inherit;", "padding-left", "rest-clearable-selected", LIGHT),
+            new CssMutant("SC15", "the clear button is 0.5rem from the edge", ".ash-select__clear {\n  appearance: button;\n  position: absolute;\n  top: 0;\n  right: 0.25rem;", ".ash-select__clear {\n  appearance: button;\n  position: absolute;\n  top: 0;\n  right: 0.5rem;", "right", "rest-clearable-selected", LIGHT),
+            new CssMutant("SC16", "the clear button's side padding is 0.5rem", CLEAR_RULE + "  border-radius: 0.25rem;\n  background-color: transparent;\n  padding: 0 0.25rem;\n  font: inherit;", CLEAR_RULE + "  border-radius: 0.25rem;\n  background-color: transparent;\n  padding: 0 0.5rem;\n  font: inherit;", "padding-left", "rest-clearable-selected", LIGHT),
             new CssMutant("SC17", "the clear button is slate-700 in light",
                     "  letter-spacing: inherit;\n  color: var(--color-slate-400, oklch(70.4% 0.04 256.788));\n}\n\n.ash-select__clear[hidden] {",
                     "  letter-spacing: inherit;\n  color: var(--color-slate-700, oklch(37.2% 0.044 257.287));\n}\n\n.ash-select__clear[hidden] {", "color", "rest-clearable-selected", LIGHT),
@@ -126,8 +133,8 @@ class SelectMutationTest {
             new CssMutant("SC22", "the clear button is slate-300 in dark", ".ash-select__clear:where([data-theme=\"dark\"], [data-theme=\"dark\"] *) {\n  color: var(--color-slate-500, oklch(55.4% 0.046 257.417));",
                     ".ash-select__clear:where([data-theme=\"dark\"], [data-theme=\"dark\"] *) {\n  color: var(--color-slate-300, oklch(86.9% 0.022 252.894));", "color", "rest-clearable-selected", DARK),
             new CssMutant("SC23", "the hidden error paragraph is displayed", ".ash-select .ash-field__error[hidden] {\n  display: none;", ".ash-select .ash-field__error[hidden] {\n  display: block;", "display", "rest-required", LIGHT),
-            new CssMutant("SC24", "the clear button's corners are 0.5rem", "  border-radius: 0.25rem;\n  background-color: transparent;\n  padding: 0 0.25rem;",
-                    "  border-radius: 0.5rem;\n  background-color: transparent;\n  padding: 0 0.25rem;", "border-top-left-radius", "rest-clearable-selected", LIGHT),
+            new CssMutant("SC24", "the clear button's corners are 0.5rem", CLEAR_RULE + "  border-radius: 0.25rem;\n  background-color: transparent;\n  padding: 0 0.25rem;",
+                    CLEAR_RULE + "  border-radius: 0.5rem;\n  background-color: transparent;\n  padding: 0 0.25rem;", "border-top-left-radius", "rest-clearable-selected", LIGHT),
             new CssMutant("SC41", "a long value is clipped without an ellipsis", ".ash-select__value {\n  overflow: hidden;\n  text-overflow: ellipsis;", ".ash-select__value {\n  overflow: hidden;\n  text-overflow: clip;",
                     "text-overflow", "rest-long-selected", LIGHT),
             new CssMutant("SC42", "a long label is clipped without an ellipsis", "  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.ash-listbox__check", "  text-overflow: clip;\n  white-space: nowrap;\n}\n\n.ash-listbox__check",
