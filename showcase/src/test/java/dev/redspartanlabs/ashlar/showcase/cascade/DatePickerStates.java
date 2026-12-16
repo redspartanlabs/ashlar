@@ -101,6 +101,29 @@ final class DatePickerStates {
             c("invalid-open", "required", true, "click|#{i}-submit", OPEN),
             c("invalid-custom-message", "requiredcustom", true, "click|#{i}-submit"));
 
+    /*
+     * The one approved difference among these states (D-P1). The value of "rest-bad-date" (30 February) cannot be formatted by the server, which renders the placeholder's look; the script then
+     * reads it as 2 March and shows it. The legacy script only took away the light placeholder class, so in dark mode the date stayed muted; the migrated script says it is chosen, so it is
+     * drawn like any date, as it already was in light mode. Only the value's text color differs, and what follows the text color.
+     */
+    static final String APPROVED_CASE = "rest-bad-date";
+    private static final List<String> APPROVED_PROPERTIES = List.of("border-bottom-color", "border-left-color", "border-right-color", "border-top-color", "color", "outline-color");
+
+    /** Whether a difference line of the computed-style suites is the approved one: a dark configuration, that case, the value span, one of those properties. */
+    static boolean approved(String finding) {
+        String[] p = finding.split(" \\| ");
+        return p.length >= 3 && p[0].startsWith("dark/") && p[0].split(" ")[1].equals(APPROVED_CASE) && p[1].endsWith(":4:span") && APPROVED_PROPERTIES.contains(p[2]);
+    }
+
+    /** "config property" of an approved difference line, and the whole list of them that must appear: every property in each of the eleven dark configurations. */
+    static List<String> approvedKeys(List<String> findings) {
+        return findings.stream().map(f -> f.split(" ")[0] + " " + f.split(" \\| ")[2]).sorted().toList();
+    }
+
+    static List<String> expectedApprovedKeys() {
+        return ParityConfigs.all().stream().filter(c -> c.theme().equals("dark")).flatMap(c -> APPROVED_PROPERTIES.stream().map(p -> c.id() + " " + p)).sorted().toList();
+    }
+
     static int indexOf(String key) {
         for (int i = 0; i < CASES.size(); i++) {
             if (CASES.get(i).key().equals(key)) {
@@ -119,9 +142,12 @@ final class DatePickerStates {
         return page(sheets, config, legacyRendering, scriptBase, false, "");
     }
 
-    /** Every element of the component's markup marked {@code data-parity} (what the scoped legacy stylesheet's resets are keyed on); the form and the submit button around it are marked raw. */
+    /**
+     * Every element of the component's markup marked {@code data-parity} (what the scoped legacy stylesheet's resets are keyed on), except the hidden input, which the browser styles on both
+     * sides; the form and the submit button around it are marked raw.
+     */
     private static String mark(String markup) {
-        return java.util.regex.Pattern.compile("<((?!script)[a-z][a-z0-9]*)(?=[\\s>])").matcher(markup).replaceAll(m -> "<" + m.group(1) + " data-parity=\"p\"");
+        return java.util.regex.Pattern.compile("<((?!script|input)[a-z][a-z0-9]*)(?=[\\s>])").matcher(markup).replaceAll(m -> "<" + m.group(1) + " data-parity=\"p\"");
     }
 
     /** The classes of the Filter Bar's row are the PAGE's own Tailwind, not the component's: on a page with no Tailwind they do nothing, so they are taken off on both sides of that comparison. */
@@ -220,9 +246,14 @@ final class DatePickerStates {
 
     /** Navigates, then makes every case's state in turn and measures it. */
     static String measure(DevToolsSession cdp, String url) throws Exception {
+        return measure(cdp, url, java.util.stream.IntStream.range(0, CASES.size()).boxed().toList());
+    }
+
+    /** As {@link #measure(DevToolsSession, String)}, for the given cases of the page only. */
+    static String measure(DevToolsSession cdp, String url, List<Integer> cases) throws Exception {
         load(cdp, url);
         StringBuilder all = new StringBuilder();
-        for (int i = 0; i < CASES.size(); i++) {
+        for (int i : cases) {
             prepare(cdp, i);
             make(cdp, i);
             verify(cdp, i);

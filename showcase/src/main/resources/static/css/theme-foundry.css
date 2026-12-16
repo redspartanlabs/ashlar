@@ -437,6 +437,11 @@
     color: var(--color-slate-500);
 }
 
+/* The Date Picker says "nothing chosen" with the same attribute now, so the class rule above no longer matches it. */
+[data-skin="foundry"] [data-date-picker-value][data-state="placeholder"] {
+    color: var(--color-slate-500);
+}
+
 /* -------------------------------------------------------------------------
    8. STATE
    Alerts stay quiet surfaces with a defined semantic edge rather than a

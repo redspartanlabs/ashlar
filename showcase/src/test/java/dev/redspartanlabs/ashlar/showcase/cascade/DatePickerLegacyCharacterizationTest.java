@@ -18,6 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * every step of every scenario of {@link DatePickerScenarios} written down in {@code date-picker-legacy-transcripts.txt}, on a clock fixed at Wednesday 16 December 2026 ({@code en-US},
  * {@code America/New_York}).
  *
+ * <p>It also holds the migrated template to the frozen markup: the same elements, attributes and text, with only the classes, the state attributes and the number of empty lines different.
+ *
  * <p>It fails if the copy of the script is edited (its SHA-256, recomputed here, is the one its provenance header states and the one this test pins), if the legacy markup file is edited (its
  * SHA-256 is pinned), or if the legacy rendering stops producing the recorded transcripts. Without it, an edit to the copy that "fixed" a difference would make the equality meaningless.
  */
@@ -69,10 +71,14 @@ class DatePickerLegacyCharacterizationTest {
     }
 
     @Test
-    void theTemplatesStillRenderExactlyTheFrozenMarkup() throws Exception {
-        // Before the migration: what makes the fixture a faithful record of the templates rather than a rewrite of them.
+    void theTemplatesRenderTheFrozenMarkupWithOnlyTheClassesAndStateAttributesChanged() throws Exception {
+        // In the commit that froze it, the templates rendered the fixture exactly. Since the migration they render it once the Date Picker's classes and state attributes are written back.
+        DatePickerLegacyMarkup legacy = new DatePickerLegacyMarkup();
         for (Map.Entry<String, String> e : DatePickerBrowser.legacyMarkups().entrySet()) {
-            assertEquals(e.getValue().strip(), DatePickerBrowser.realTemplate(e.getKey()).replace("\r\n", "\n").strip(), e.getKey());
+            String migrated = DatePickerBrowser.realTemplate(e.getKey()).replace("\r\n", "\n");
+            assertTrue(migrated.contains("ash-date-picker__trigger") && !migrated.contains("data-date-picker-error-classes"), e.getKey() + " is the migrated markup");
+            // Empty lines only: the template's preamble is two lines shorter than it was, and JTE writes a line for each. Where markup stands around the picker, those lines are inside the output.
+            assertEquals(e.getValue().replaceAll("\\n+", "\n").strip(), legacy.rewrite(migrated, true).replaceAll("\\n+", "\n").strip(), e.getKey());
         }
     }
 

@@ -541,6 +541,11 @@
     color: var(--color-slate-500);
 }
 
+/* The Date Picker says "nothing chosen" with the same attribute now, so the class rule above no longer matches it. */
+[data-skin="civic"] [data-date-picker-value][data-state="placeholder"] {
+    color: var(--color-slate-500);
+}
+
 /* A disabled control should read as unavailable, not as broken or as
    illegible. The components drop it to slate-400; Civic holds the text at
    slate-500 and fills the box instead, so the value can still be read by

@@ -1,0 +1,413 @@
+/* ash-date-picker: a button that opens a calendar dialog (date-picker.js), over a real hidden input that submits the ISO date and validates. The field chrome is field.css (the Text Entry
+   family's); this file holds only what the Date Picker adds to it.
+
+   Classes       ash-date-picker             the root (data-date-picker): the field wrapper, with ash-field (the label and the error are ash-field__label and ash-field__error, the control's
+                                             box ash-field__box)
+                 ash-date-picker__trigger    the button (data-date-picker-trigger), beside ash-field__control: the value on the left, the calendar icon on the right, room for the clear button
+                 ash-date-picker__value      the value text (data-date-picker-value), truncated with an ellipsis
+                 ash-date-picker__icon       the calendar icon
+                 ash-date-picker__clear      the clear button (data-date-picker-clear), over the trigger's right edge
+                 ash-date-picker__panel      the calendar dialog (data-date-picker-panel)
+                 ash-date-picker__header     the row with Previous, the title and Next
+                 ash-date-picker__nav        the Previous and Next buttons
+                 ash-date-picker__title      the title button, which goes up a view
+                 ash-date-picker__weekdays   the weekday names, shown in the day view
+                 ash-date-picker__days       the grid of cells (data-date-picker-days): seven columns of days, or three of months or years
+                 ash-date-picker__cell       a day, month or year button (written by the script)
+                 ash-date-picker__today      the Today button
+
+   State         date-picker.js writes it. aria-invalid="true" on the trigger is the invalid state, and is the only thing that makes the field look invalid. data-state on the value is
+                 "placeholder" while nothing is chosen (the muted text) and "chosen" otherwise. data-view on the grid is "day", "month" or "year". data-tone on a cell is "selected",
+                 "current" (today, or this month or year), "disabled" or "default", in that order of precedence: a current cell that is also disabled keeps the current look. hidden on the
+                 clear button is no date to clear, on the panel the calendar closed, on the weekday row another view than the days, and on the error paragraph the error not shown.
+
+   Dark          An invalid trigger under a hovering pointer is red-400 in dark mode, as the Tailwind classes this replaces made it; field.css gives every other family red-600 there,
+                 and --ash-field-invalid-hover still wins.
+
+   Motion        None.
+
+   Hooks         Every data-date-picker-* attribute stays; the skins read the trigger (disabled), the value (the placeholder's contrast), the panel (the overlay shadow), the grid's buttons
+                 (figures) and the hidden input. A page's own classes around a Date Picker (a Filter Bar's Tailwind arbitrary variants) still win: this file is in a layer below Tailwind's
+                 utilities.
+
+   Self-contained: nothing here relies on Tailwind's preflight; every button states the resets the preflight gave it. The component adds no global rule. */
+
+/* ---- the trigger ---- */
+
+.ash-date-picker__trigger {
+  appearance: button;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-right: 2rem;
+  text-align: left;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+@media (hover: hover) {
+  .ash-date-picker__trigger:where([data-theme="dark"], [data-theme="dark"] *)[aria-invalid="true"]:hover {
+    border-color: var(--ash-field-invalid-hover, var(--color-red-400, oklch(70.4% 0.191 22.216)));
+  }
+}
+
+.ash-date-picker__value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ash-date-picker__value[data-state="placeholder"] {
+  color: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+}
+
+.ash-date-picker__value[data-state="placeholder"]:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+}
+
+.ash-date-picker__icon {
+  color: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+}
+
+.ash-date-picker__icon:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+}
+
+/* ---- the clear button ---- */
+
+.ash-date-picker__clear {
+  appearance: button;
+  position: absolute;
+  top: 0;
+  right: 0.25rem;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  border: 0 solid;
+  border-radius: 0.25rem;
+  background-color: transparent;
+  padding: 0 0.25rem;
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+}
+
+.ash-date-picker__clear[hidden] {
+  display: none;
+}
+
+@media (hover: hover) {
+  .ash-date-picker__clear:hover {
+    color: var(--color-slate-600, oklch(44.6% 0.043 257.281));
+  }
+}
+
+.ash-date-picker__clear:focus {
+  outline-style: none;
+}
+
+.ash-date-picker__clear:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-blue-500, oklch(62.3% 0.214 259.815));
+}
+
+.ash-date-picker__clear:disabled {
+  opacity: 0.4;
+}
+
+.ash-date-picker__clear:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+}
+
+@media (hover: hover) {
+  .ash-date-picker__clear:where([data-theme="dark"], [data-theme="dark"] *):hover {
+    color: var(--color-slate-300, oklch(86.9% 0.022 252.894));
+  }
+}
+
+.ash-date-picker .ash-field__error[hidden] {
+  display: none;
+}
+
+/* ---- the calendar ---- */
+
+.ash-date-picker__panel {
+  position: absolute;
+  z-index: 10;
+  box-sizing: border-box;
+  margin: 0.5rem 0 0;
+  width: 18rem;
+  border-radius: var(--radius-xl, 0.75rem);
+  background-color: var(--color-white, #fff);
+  padding: var(--ash-space-4);
+  box-shadow: 0 0 0 1px var(--color-slate-200, oklch(92.9% 0.013 255.508)), 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.ash-date-picker__panel:where([data-theme="dark"], [data-theme="dark"] *) {
+  background-color: var(--color-slate-800, oklch(27.9% 0.041 260.031));
+  box-shadow: 0 0 0 1px var(--color-slate-700, oklch(37.2% 0.044 257.287)), 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.ash-date-picker__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 var(--ash-space-4);
+}
+
+/* ---- Previous and Next ---- */
+
+.ash-date-picker__nav {
+  appearance: button;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0 solid;
+  border-radius: var(--ash-radius-md);
+  background-color: transparent;
+  padding: var(--ash-space-2);
+  font: inherit;
+  letter-spacing: inherit;
+  color: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+}
+
+@media (hover: hover) {
+  .ash-date-picker__nav:hover {
+    background-color: var(--color-slate-100, oklch(96.8% 0.007 247.896));
+  }
+}
+
+.ash-date-picker__nav:focus {
+  outline-style: none;
+  box-shadow: 0 0 0 2px var(--color-blue-500, oklch(62.3% 0.214 259.815));
+}
+
+.ash-date-picker__nav:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+}
+
+@media (hover: hover) {
+  .ash-date-picker__nav:where([data-theme="dark"], [data-theme="dark"] *):hover {
+    background-color: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+  }
+}
+
+/* ---- the title ---- */
+
+.ash-date-picker__title {
+  appearance: button;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0 solid;
+  border-radius: 0.25rem;
+  background-color: transparent;
+  padding: 0 0.25rem;
+  font: inherit;
+  letter-spacing: inherit;
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-slate-900, oklch(20.8% 0.042 265.755));
+}
+
+@media (hover: hover) {
+  .ash-date-picker__title:hover {
+    color: var(--color-blue-600, oklch(54.6% 0.245 262.881));
+  }
+}
+
+.ash-date-picker__title:focus {
+  outline-style: none;
+  box-shadow: 0 0 0 2px var(--color-blue-500, oklch(62.3% 0.214 259.815));
+}
+
+.ash-date-picker__title:disabled {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .ash-date-picker__title:disabled:hover {
+    color: var(--color-slate-900, oklch(20.8% 0.042 265.755));
+  }
+}
+
+.ash-date-picker__title:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-100, oklch(96.8% 0.007 247.896));
+}
+
+@media (hover: hover) {
+  .ash-date-picker__title:where([data-theme="dark"], [data-theme="dark"] *):hover {
+    color: var(--color-blue-400, oklch(70.7% 0.165 254.624));
+  }
+
+  .ash-date-picker__title:where([data-theme="dark"], [data-theme="dark"] *):disabled:hover {
+    color: var(--color-slate-100, oklch(96.8% 0.007 247.896));
+  }
+}
+
+/* ---- the weekday names and the grid ---- */
+
+.ash-date-picker__weekdays {
+  --ash-date-picker-leading: calc(1 / 0.75);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  margin: 0 0 var(--ash-space-2);
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: var(--ash-date-picker-leading);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+}
+
+.ash-date-picker__weekdays:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+}
+
+.ash-date-picker__weekdays[hidden] {
+  display: none;
+}
+
+.ash-date-picker__days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  text-align: center;
+}
+
+/* The weekday names and the blank cells before day 1: nothing sizes them, but they were border-box like every part. */
+.ash-date-picker__weekdays > *,
+.ash-date-picker__days > * {
+  box-sizing: border-box;
+}
+
+.ash-date-picker__days:is([data-view="month"], [data-view="year"]) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ash-space-2);
+}
+
+/* ---- a cell: a day, a month or a year ---- */
+
+.ash-date-picker__cell {
+  appearance: button;
+  box-sizing: border-box;
+  margin: 0;
+  border: 0 solid;
+  border-radius: var(--ash-radius-md);
+  background-color: transparent;
+  padding: var(--ash-space-2);
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+
+.ash-date-picker__cell[data-tone="default"] {
+  color: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+}
+
+.ash-date-picker__cell[data-tone="disabled"] {
+  cursor: not-allowed;
+  color: var(--color-slate-300, oklch(86.9% 0.022 252.894));
+}
+
+.ash-date-picker__cell[data-tone="current"] {
+  font-weight: var(--font-weight-semibold, 600);
+  color: var(--color-slate-900, oklch(20.8% 0.042 265.755));
+  box-shadow: 0 0 0 1px var(--color-sky-400, oklch(74.6% 0.16 232.661));
+}
+
+.ash-date-picker__cell[data-tone="selected"] {
+  background-color: var(--color-blue-600, oklch(54.6% 0.245 262.881));
+  color: var(--color-white, #fff);
+}
+
+@media (hover: hover) {
+  .ash-date-picker__cell[data-tone="default"]:hover {
+    background-color: var(--color-slate-100, oklch(96.8% 0.007 247.896));
+  }
+
+  .ash-date-picker__cell[data-tone="current"]:hover {
+    background-color: var(--color-sky-50, oklch(97.7% 0.013 236.62));
+  }
+
+  .ash-date-picker__cell[data-tone="selected"]:hover {
+    background-color: var(--color-blue-700, oklch(48.8% 0.243 264.376));
+  }
+}
+
+.ash-date-picker__cell:not([data-tone="disabled"]):focus {
+  outline-style: none;
+  box-shadow: 0 0 0 2px var(--color-blue-500, oklch(62.3% 0.214 259.815));
+}
+
+.ash-date-picker__cell[data-tone="default"]:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-300, oklch(86.9% 0.022 252.894));
+}
+
+.ash-date-picker__cell[data-tone="disabled"]:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-600, oklch(44.6% 0.043 257.281));
+}
+
+.ash-date-picker__cell[data-tone="current"]:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-100, oklch(96.8% 0.007 247.896));
+  box-shadow: 0 0 0 1px var(--color-sky-500, oklch(68.5% 0.169 237.323));
+}
+
+@media (hover: hover) {
+  .ash-date-picker__cell:is([data-tone="default"], [data-tone="current"]):where([data-theme="dark"], [data-theme="dark"] *):hover {
+    background-color: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+  }
+}
+
+/* ---- the Today button ---- */
+
+.ash-date-picker__today {
+  appearance: button;
+  box-sizing: border-box;
+  margin: var(--ash-space-3) 0 0;
+  width: 100%;
+  border: 0 solid;
+  border-radius: var(--ash-radius-md);
+  background-color: transparent;
+  padding: 0.375rem 0;
+  text-align: center;
+  font: inherit;
+  letter-spacing: inherit;
+  font-size: 0.875rem;
+  line-height: var(--ash-field-leading);
+  font-weight: var(--font-weight-medium, 500);
+  color: var(--color-blue-600, oklch(54.6% 0.245 262.881));
+}
+
+@media (hover: hover) {
+  .ash-date-picker__today:hover {
+    background-color: var(--color-blue-50, oklch(97% 0.014 254.604));
+  }
+}
+
+.ash-date-picker__today:focus {
+  outline-style: none;
+  box-shadow: 0 0 0 2px var(--color-blue-500, oklch(62.3% 0.214 259.815));
+}
+
+.ash-date-picker__today:disabled {
+  cursor: not-allowed;
+  color: var(--color-slate-300, oklch(86.9% 0.022 252.894));
+}
+
+@media (hover: hover) {
+  .ash-date-picker__today:disabled:hover {
+    background-color: transparent;
+  }
+}
+
+.ash-date-picker__today:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-blue-400, oklch(70.7% 0.165 254.624));
+}
+
+@media (hover: hover) {
+  .ash-date-picker__today:where([data-theme="dark"], [data-theme="dark"] *):hover {
+    background-color: var(--color-slate-700, oklch(37.2% 0.044 257.287));
+  }
+}
+
+.ash-date-picker__today:where([data-theme="dark"], [data-theme="dark"] *):disabled {
+  color: var(--color-slate-600, oklch(44.6% 0.043 257.281));
+}

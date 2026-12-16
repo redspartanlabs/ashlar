@@ -486,6 +486,11 @@
     color: var(--color-slate-500);
 }
 
+/* The Date Picker says "nothing chosen" with the same attribute now, so the class rule above no longer matches it. */
+[data-skin="fathom"] [data-date-picker-value][data-state="placeholder"] {
+    color: var(--color-slate-500);
+}
+
 [data-skin="fathom"] :is(input, textarea, select, [data-select-trigger], [data-combobox-input], [data-date-picker-trigger]):disabled {
     background-color: var(--fathom-field-disabled);
     color: var(--color-slate-500);

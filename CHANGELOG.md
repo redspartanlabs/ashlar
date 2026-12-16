@@ -156,8 +156,7 @@
   shown, should read `hidden` or `data-state` instead.
 - `data-combobox-error-classes` is removed from the Combobox's input, and the
   script no longer swaps class lists. The invalid look is drawn from
-  `aria-invalid="true"`, as Text Input's is. Select, Date Picker and Date Range
-  Picker keep theirs.
+  `aria-invalid="true"`, as Text Input's is.
 - A Combobox rendered with `error = true` and a message now shows the red error
   border, hover and focus ring from the first paint. Before, it announced
   `aria-invalid="true"` and showed the message but kept the normal border, and
@@ -198,15 +197,51 @@
 - `data-select-error-classes` is removed from the Select's trigger, and the
   script no longer swaps class lists. The invalid look is drawn from
   `aria-invalid="true"`, as Text Input's and Combobox's are, with the Select's
-  dark-mode red-400 hover border kept. Date Picker and Date Range Picker keep
-  theirs.
+  dark-mode red-400 hover border kept.
 - Each of the ten skins gains one additive rule that gives the Select's
   placeholder (`[data-select-value][data-state="placeholder"]`) the same
-  contrast floor it gave the class `text-slate-400`; the existing rules, which
-  the Date Picker and the Date Range Picker still use, are unchanged.
+  contrast floor it gave the class `text-slate-400`; the existing rules are
+  unchanged.
+- Date Picker is styled by Ashlar's own CSS (`components/date-picker.css`, with
+  the field chrome in `components/field.css`) instead of Tailwind utility
+  classes, including the calendar cells its script builds. Its template
+  parameters and defaults, markup structure, ARIA wiring, `data-date-picker-*`
+  hooks, date calculations, `change` events, keyboard, mouse and focus
+  behavior, the hidden input that submits and validates, and native validation
+  timing are unchanged; the parts now carry `ash-field`, `ash-date-picker` and
+  `ash-date-picker__*` classes, and the hidden input and the status line use
+  `ash-sr-only`. It was compared against its previous Tailwind rendering in
+  headless Chrome in all 22 showcase configurations: computed styles and pixels
+  (exactly, every state made by real input), except for the dark-mode colors
+  below, and its behavior was run side by side with the previous script on the
+  same trusted input. It now needs `ashlar.css` (it no longer works with
+  Tailwind's utilities alone). Date Range Picker, which is made of two Date
+  Pickers, is otherwise unchanged and still uses Tailwind for its own parts.
+- The Date Picker's state is no longer expressed with classes. The calendar,
+  the clear button, the weekday row and the error paragraph are shown and
+  hidden with the `hidden` attribute (it was the `hidden` class); `data-state`
+  (`placeholder` or `chosen`) on the value replaces the `text-slate-400` and
+  `dark:text-slate-500` classes; `data-view` (`day`, `month` or `year`) on the
+  grid and `data-tone` (`selected`, `current`, `disabled` or `default`) on each
+  cell replace the class lists the script wrote. Code that read those classes
+  should read the attributes instead.
+- `data-date-picker-error-classes` is removed from the Date Picker's trigger,
+  and the script no longer swaps class lists. The invalid look is drawn from
+  `aria-invalid="true"`, with the dark-mode red-400 hover border kept.
+- Each of the ten skins gains one additive rule that gives the Date Picker's
+  placeholder (`[data-date-picker-value][data-state="placeholder"]`) the same
+  contrast floor it gave the class `text-slate-400`.
 
 ### Fixed
 
+- In dark mode, the color of the Date Picker's trigger text no longer depends
+  on how the value got there. A date chosen on an empty picker stayed in the
+  muted placeholder color; it is now drawn like a date the server rendered. So
+  is a value the server could not format but the script reads (`2026-02-30`,
+  shown as March 2), which stayed muted the same way. With no skin, a cleared
+  value was slate-400; it is now slate-500, like a picker that never had a
+  value. These are the only visual differences from the previous rendering.
+  Light mode is unchanged.
 - Closing a Drawer under a Modal no longer unlocks the page while the Modal is
   open, and closing the Modal afterwards no longer leaves the page locked.
 - Two stacked Modals closed by Escape no longer close together, and no longer

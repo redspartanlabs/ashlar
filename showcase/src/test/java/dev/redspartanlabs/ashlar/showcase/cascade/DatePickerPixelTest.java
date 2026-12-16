@@ -16,7 +16,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * The Date Picker's painting, compared in PIXELS, in the same browser: a screenshot of every state of {@link DatePickerStates#CASES} in the legacy rendering and in the current rendering, in one
- * browser process, in all 22 configurations, with identical bytes required. No golden image is stored: painting differs by operating system and browser version, so only a rendering of the same
+ * browser process, in all 22 configurations, with identical bytes required everywhere but the one approved dark-mode color difference. No golden image is stored: painting differs by operating system and browser version, so only a rendering of the same
  * page in the same browser is a fair reference. The states are made by trusted input on a fixed clock; the page switches transitions off.
  *
  * <p>The browser is started with {@code --disable-partial-raster}. Measured on this component before the Date Picker was migrated: with the default browser, 5 of 531 pictures of the legacy
@@ -25,9 +25,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class DatePickerPixelTest {
 
+    /** The one switch the pixel browsers of the Date Picker have beyond the harness's own (see the class comment); the same switch as {@link TablePixelTest#RASTER_FLAG}. */
+    static final String RASTER_FLAG = "--disable-partial-raster";
+
     /** A browser for pixel captures of the Date Picker. Every browser this suite opens comes from here. */
     static DevToolsSession pixelBrowser(java.nio.file.Path chrome) throws Exception {
-        return DevToolsSession.withStartupFlag(chrome, "--disable-partial-raster");
+        return DevToolsSession.withStartupFlag(chrome, RASTER_FLAG);
     }
 
     private static final List<String> MISMATCHES = new ArrayList<>();
@@ -112,8 +115,9 @@ class DatePickerPixelTest {
     }
 
     @Test
-    void everyStateIsPaintedByteForByteTheSameInEveryConfiguration() {
-        assertEquals(List.of(), MISMATCHES);
+    void everyStateIsPaintedByteForByteTheSameInEveryConfigurationExceptTheApprovedOne() {
+        // The approved D-P1 difference (DatePickerStates.APPROVED_CASE) must be there in every dark configuration, and nothing else anywhere.
+        assertEquals(ParityConfigs.all().stream().filter(c -> c.theme().equals("dark")).map(c -> c.id() + " " + DatePickerStates.APPROVED_CASE).toList(), MISMATCHES);
     }
 
     @Test

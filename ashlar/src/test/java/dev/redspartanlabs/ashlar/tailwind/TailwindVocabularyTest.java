@@ -54,21 +54,45 @@ class TailwindVocabularyTest {
         assertFalse(tokens.contains(""), "no blank lines");
     }
 
+    /** A state variant held only in Java, which a templates-only scan loses: checked on the test-only fixtures, so it does not depend on which component still holds such a class. */
     @ParameterizedTest(name = "Java-held class {0}")
     @ValueSource(strings = {
-            "hover:bg-blue-700",        // ButtonStyles: a state variant held only in Java, which a templates-only scan loses
+            "hover:bg-teal-700",
     })
-    void capturesJavaHeldClasses(String token) {
-        assertTrue(lines.contains(token), token + " is missing from the vocabulary");
+    void capturesJavaHeldClasses(String token) throws IOException {
+        assertTrue(fixtureVocabulary().contains(token), token + " is missing from the fixture vocabulary");
     }
 
-    @ParameterizedTest(name = "JavaScript-held class {0}")
+    @Test
+    void thePublishedVocabularyScansTheLibrarysJava() {
+        // ButtonStyles builds its variant classes from these; no script holds them.
+        assertTrue(lines.contains("ash-btn--xs"), "the published vocabulary does not hold the Java sources' string literals");
+    }
+
+    /**
+     * A class that only a script writes is checked on test-only fixtures ({@code src/test/tailwind-vocabulary}) run through the SAME extraction function as the published vocabulary, so the
+     * check does not depend on which component's script still writes classes.
+     */
+    @ParameterizedTest(name = "script-held class {0}")
     @ValueSource(strings = {
-            "ring-sky-400",    // date-picker.js today's date
-            "hover:bg-sky-50", // date-picker.js today's date
+            "ring-sky-400",                     // double-quoted, assigned to className
+            "hover:bg-sky-50",                  // the same string, under a variant
+            "fixture-single:ring-sky-400",      // single-quoted, added to classList
     })
-    void capturesJavaScriptHeldClasses(String token) {
-        assertTrue(lines.contains(token), token + " is missing from the vocabulary");
+    void capturesScriptHeldClasses(String token) throws IOException {
+        assertTrue(fixtureVocabulary().contains(token), token + " is missing from the fixture vocabulary");
+    }
+
+    /** The control for the check above: the fixture vocabulary is what stands in strings, not every word of the file, so finding a class in it means it was found in a string. */
+    @Test
+    void aClassLikeWordThatStandsInNoStringIsNotCaptured() throws IOException {
+        assertFalse(fixtureVocabulary().contains("fixture-outside-a-string:bg-sky-50"), "a word outside every string was captured");
+    }
+
+    @Test
+    void thePublishedVocabularyScansTheLibrarysScripts() {
+        // Every component script waits for this event, and no Java source names it: without the scripts in the published scan it would not be there.
+        assertTrue(lines.contains("DOMContentLoaded"), "the published vocabulary does not hold the scripts' string literals");
     }
 
     /**
@@ -97,7 +121,7 @@ class TailwindVocabularyTest {
     @Test
     void theFixtureVocabularyIsATestResourceAndNeverPartOfThePublishedOne() throws IOException {
         // The fixture tokens that no library source holds must not leak into the published vocabulary.
-        for (String token : List.of("-mt-2", "hover:-translate-y-px", "data-[state=open]:-translate-x-full", "-top-[3px]", "-ml-4", "focus:-rotate-45", "-inset-x-2", "sm:-bottom-1")) {
+        for (String token : List.of("-mt-2", "hover:-translate-y-px", "data-[state=open]:-translate-x-full", "-top-[3px]", "-ml-4", "focus:-rotate-45", "-inset-x-2", "sm:-bottom-1", "fixture-single:ring-sky-400", "hover:bg-teal-700")) {
             assertFalse(lines.contains(token), token + " is a fixture token and must not be in the published vocabulary");
         }
         assertEquals(null, TailwindVocabularyTest.class.getResource("/ashlar/tailwind-vocabulary-fixture/classes.txt"), "the fixture output is not under ashlar/");

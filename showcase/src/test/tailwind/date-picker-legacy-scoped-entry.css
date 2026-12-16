@@ -1,0 +1,53 @@
+/* TEST-ONLY (Date Picker migration oracle, scoped). The legacy Date Picker's own Tailwind utilities (its template's, its script's and the legacy Icon's) and nothing else: no page-wide preflight,
+   no utilities for any other element on the page.
+
+   The full oracle is the whole former showcase stylesheet, so linking it into a page also restyles everything AROUND the component. That is right for "Tailwind present". For "Tailwind removed"
+   the surroundings must be the same unstyled page on both sides, so the legacy component is rendered here with only what it itself used.
+
+   Only the preflight rules the Date Picker depended on are kept, and only for the elements the fixture marks and the cells its script writes into the grid: border-box sizing with no default
+   margin, padding or border width (a 0 solid border), the form-control reset a <button> had (inherited font, letter spacing and color, no radius, a transparent background, full opacity, a
+   button's appearance), an svg that is display: block with vertical-align: middle, and Preflight's [hidden] rule. The hidden input is not marked: the browser styles it on both sides, but for
+   the border-box sizing Preflight also gave it.
+   DatePickerTailwindFreeTest proves this scoped rendering equals the full legacy rendering, so it is a faithful stand-in. */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../resources/parity/date-picker/date-picker-legacy.html";
+@source "../resources/parity/date-picker/date-picker-legacy.js";
+@source "../resources/parity/icon/icon-legacy.html";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@layer base {
+    [data-parity]:not([data-parity="raw"]),
+    [data-date-picker-days] > * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        border: 0 solid;
+    }
+
+    [data-date-picker-input] {
+        box-sizing: border-box;
+    }
+
+    [data-parity]:not([data-parity="raw"])[hidden]:where(:not([hidden="until-found"])) {
+        display: none !important;
+    }
+
+    button[data-parity]:not([data-parity="raw"]),
+    [data-date-picker-days] > button {
+        appearance: button;
+        font: inherit;
+        letter-spacing: inherit;
+        color: inherit;
+        border-radius: 0;
+        background-color: transparent;
+        opacity: 1;
+    }
+
+    svg[data-parity]:not([data-parity="raw"]) {
+        display: block;
+        vertical-align: middle;
+    }
+}

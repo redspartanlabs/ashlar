@@ -66,21 +66,24 @@ function formatDate(date, pattern) {
     }
 }
 
-// Applies the same visual/roving-tabindex/disabled treatment to a day, month,
-// or year cell button, so the three grids read as one consistent component
-// rather than three unrelated screens.
+// Applies the same roving-tabindex/disabled treatment to a day, month, or
+// year cell button, so the three grids read as one consistent component rather
+// than three unrelated screens. The look is date-picker.css's: data-tone says
+// which one the cell takes.
 function styleGridButton(button, { isSelected, isCurrent, isFocusable, isDisabled }) {
     button.tabIndex = isFocusable ? 0 : -1;
     button.disabled = isDisabled;
 
+    button.className = "ash-date-picker__cell";
+
     if (isSelected) {
-        button.className = "rounded-md p-2 bg-blue-600 text-white hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500";
+        button.dataset.tone = "selected";
     } else if (isCurrent) {
-        button.className = "rounded-md p-2 font-semibold text-slate-900 ring-1 ring-sky-400 hover:bg-sky-50 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-100 dark:ring-sky-500 dark:hover:bg-slate-700";
+        button.dataset.tone = "current";
     } else if (isDisabled) {
-        button.className = "rounded-md p-2 text-slate-300 cursor-not-allowed dark:text-slate-600";
+        button.dataset.tone = "disabled";
     } else {
-        button.className = "rounded-md p-2 text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:text-slate-300 dark:hover:bg-slate-700";
+        button.dataset.tone = "default";
     }
 }
 
@@ -98,17 +101,6 @@ function initDatePicker(root) {
     const todayButton = root.querySelector("[data-date-picker-today]");
     const status = root.querySelector("[data-date-picker-status]");
     const errorMessage = root.querySelector("[data-date-picker-error]");
-
-    // Captured once, before any state changes: the trigger's own
-    // server-rendered classes are the "valid" look, and its
-    // data-date-picker-error-classes attribute (computed by the same
-    // ButtonStyles-style pattern used elsewhere in this project) is the
-    // "invalid" look. Swapping between two known class sets - rather than
-    // hardcoding color names here - is what keeps this from drifting out of
-    // sync with the template, the same fix already applied to the toggle
-    // button component.
-    const normalTriggerClasses = trigger.className.split(/\s+/).filter(Boolean);
-    const errorTriggerClasses = (trigger.dataset.datePickerErrorClasses || "").split(/\s+/).filter(Boolean);
 
     const format = root.dataset.format || "MMM d, yyyy";
     const placeholder = root.dataset.placeholder || "Select a date";
@@ -185,37 +177,32 @@ function initDatePicker(root) {
     // required and empty) - never set just because the field was focused,
     // opened, or tabbed away from.
     function showError() {
-        trigger.classList.remove(...normalTriggerClasses);
-        trigger.classList.add(...errorTriggerClasses);
         trigger.setAttribute("aria-invalid", "true");
         if (errorMessage) {
             trigger.setAttribute("aria-describedby", errorMessage.id);
-            errorMessage.classList.remove("hidden");
+            errorMessage.hidden = false;
         }
     }
 
     function clearError() {
-        trigger.classList.remove(...errorTriggerClasses);
-        trigger.classList.add(...normalTriggerClasses);
         trigger.removeAttribute("aria-invalid");
         if (errorMessage) {
             trigger.removeAttribute("aria-describedby");
-            errorMessage.classList.add("hidden");
+            errorMessage.hidden = true;
         }
     }
 
     function updateTriggerLabel() {
         if (selectedDate) {
             valueLabel.textContent = formatDate(selectedDate, format);
-            valueLabel.classList.remove("text-slate-400");
+            valueLabel.dataset.state = "chosen";
         } else {
             valueLabel.textContent = placeholder;
-            valueLabel.classList.add("text-slate-400");
+            valueLabel.dataset.state = "placeholder";
         }
 
         if (clearButton) {
-            clearButton.classList.toggle("hidden", !selectedDate);
-            clearButton.classList.toggle("flex", Boolean(selectedDate));
+            clearButton.hidden = !selectedDate;
         }
     }
 
@@ -332,17 +319,14 @@ function initDatePicker(root) {
     }
 
     function renderGrid() {
+        weekdaysRow.hidden = view !== "DAY";
+        grid.dataset.view = view.toLowerCase();
+
         if (view === "DAY") {
-            weekdaysRow.classList.remove("hidden");
-            grid.className = "grid grid-cols-7 gap-1 text-center";
             renderDayGrid();
         } else if (view === "MONTH") {
-            weekdaysRow.classList.add("hidden");
-            grid.className = "grid grid-cols-3 gap-2 text-center";
             renderMonthGrid();
         } else {
-            weekdaysRow.classList.add("hidden");
-            grid.className = "grid grid-cols-3 gap-2 text-center";
             renderYearGrid();
         }
     }
@@ -367,19 +351,19 @@ function initDatePicker(root) {
     }
 
     function isOpen() {
-        return !panel.classList.contains("hidden");
+        return !panel.hidden;
     }
 
     function openPanel() {
         view = "DAY"; // always reopen at the primary view
         render();
-        panel.classList.remove("hidden");
+        panel.hidden = false;
         trigger.setAttribute("aria-expanded", "true");
         focusRovingButton();
     }
 
     function closePanel(returnFocus) {
-        panel.classList.add("hidden");
+        panel.hidden = true;
         trigger.setAttribute("aria-expanded", "false");
         if (returnFocus) {
             trigger.focus();

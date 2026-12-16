@@ -89,8 +89,14 @@ class DatePickerParityTest {
     }
 
     @Test
-    void everyStateComputesTheSameInEveryConfigurationWithTailwindPresent() {
-        assertEquals(List.of(), FINDINGS.size() > 60 ? FINDINGS.subList(0, 60) : FINDINGS);
+    void everyStateComputesTheSameInEveryConfigurationWithTailwindPresentExceptTheApprovedColor() {
+        List<String> unexplained = FINDINGS.stream().filter(f -> !DatePickerStates.approved(f)).toList();
+        assertEquals(List.of(), unexplained.size() > 60 ? unexplained.subList(0, 60) : unexplained);
+    }
+
+    @Test
+    void theApprovedDarkColorDifferenceIsExactlyWhereItWasApproved() {
+        assertEquals(DatePickerStates.expectedApprovedKeys(), DatePickerStates.approvedKeys(FINDINGS.stream().filter(DatePickerStates::approved).toList()));
     }
 
     @Test
