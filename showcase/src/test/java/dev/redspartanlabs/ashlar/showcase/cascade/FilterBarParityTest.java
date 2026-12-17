@@ -19,7 +19,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * against the real template on the application stylesheet, every property of every element and every element box, both measured in the same browser. Exact, with the single normalization the
  * other families use (a computed box-shadow without its fully transparent zero-size layers); the hidden legend's clipping is compared separately, by {@link #clipDifferences}.
  *
- * <p>Before the migration both renderings are the same markup, so this proves the harness. After it, it is the migration's parity proof.
+ * <p>Two differences are intended, and each is stated exactly: the hidden legend also computes {@code clip: rect(0px, 0px, 0px, 0px)} ({@code ash-sr-only}), and a consumer's own width or
+ * margin utility on a direct child now wins over the bar's rules.
  */
 class FilterBarParityTest {
 
@@ -30,12 +31,32 @@ class FilterBarParityTest {
     private static int legends;
     private static int measuredValues;
     private static List<String> controlDifferences;
+    private static final Map<String, List<String>> CLIP_CONTROLS = new LinkedHashMap<>();
     private static Map<String, String> consumerLegacy;
     private static Map<String, String> consumerCurrent;
 
-    /** What the hidden legend computes for clipping must be the same in both renderings. */
+    private static final String LEGACY_CLIP = "auto inset(50%)";
+    private static final String NATIVE_CLIP = "rect(0px, 0px, 0px, 0px) inset(50%)";
+
+    /**
+     * The one intended difference of the hidden legend, and nothing else: the frozen rendering's legend computes {@value #LEGACY_CLIP}, the real one {@value #NATIVE_CLIP}. Any other pair of
+     * values, or a legend in one rendering and not the other, is a finding.
+     */
     static List<String> clipDifferences(String where, String legacy, String current) {
-        return TextEntryBrowser.differences(where, legacy, current, new LinkedHashMap<>());
+        List<String> found = new ArrayList<>();
+        List<String> l = legacy.lines().filter(x -> !x.isEmpty()).toList();
+        List<String> c = current.lines().filter(x -> !x.isEmpty()).toList();
+        if (l.size() != c.size()) {
+            found.add(where + " | legends | " + l.size() + " -> " + c.size());
+        }
+        for (int i = 0; i < Math.min(l.size(), c.size()); i++) {
+            String[] x = l.get(i).split("\t", -1);
+            String[] y = c.get(i).split("\t", -1);
+            if (!x[0].equals(y[0]) || !x[2].equals(LEGACY_CLIP) || !y[2].equals(NATIVE_CLIP)) {
+                found.add(where + " | " + x[0] + " clip | " + x[2] + " -> " + y[2]);
+            }
+        }
+        return found;
     }
 
     @BeforeAll
@@ -69,6 +90,11 @@ class FilterBarParityTest {
                         String broken = server.registerRaw(FilterBarStates.page(FilterBarBrowser.sheets(true), config, true, scripts, quick, false, "",
                                 "[data-field] fieldset > div{column-gap:13px !important}"));
                         controlDifferences = TextEntryBrowser.differences("control", FilterBarStates.measure(cdp, plain, 1280, quick), FilterBarStates.measure(cdp, broken, 1280, quick), new LinkedHashMap<>());
+                        String legacyClips = FilterBarStates.clipLines(FilterBarStates.measure(cdp, plain, 1280, quick), true);
+                        for (Map.Entry<String, String> control : Map.of("unclipped", ".ash-sr-only{clip:auto !important}", "clip-path removed", ".ash-sr-only{clip-path:none !important}").entrySet()) {
+                            String url = server.registerRaw(FilterBarStates.page(FilterBarBrowser.sheets(false), config, false, scripts, quick, false, "", control.getValue()));
+                            CLIP_CONTROLS.put(control.getKey(), clipDifferences("control", legacyClips, FilterBarStates.clipLines(FilterBarStates.measure(cdp, url, 1280, quick), true)));
+                        }
                         consumerLegacy = consumer(cdp, server, true);
                         consumerCurrent = consumer(cdp, server, false);
                     }
@@ -102,13 +128,16 @@ class FilterBarParityTest {
     @Test
     void theHiddenLegendIsClippedAsExpected() {
         assertEquals(List.of(), CLIP_FINDINGS.size() > 20 ? CLIP_FINDINGS.subList(0, 20) : CLIP_FINDINGS);
+        assertEquals(2, CLIP_CONTROLS.size());
+        CLIP_CONTROLS.forEach((name, found) -> assertEquals(1, found.size(), "a legend " + name + " must be reported: " + found));
     }
 
     @Test
-    void theBarsVariantsBeatAConsumersOwnUtilitiesOnADirectChild() {
-        Map<String, String> legacy = Map.of("375 div", "359px 0px", "375 button", "256px 0px", "1280 div", "192px 0px", "1280 button", "256px 0px");
-        assertEquals(legacy, consumerLegacy);
-        assertEquals(legacy, consumerCurrent);
+    void aConsumersOwnUtilitiesOnADirectChildNowWin() {
+        // Before: the bar's Tailwind variants, in the same utilities layer and more specific, beat the child's own w-64 and mb-4. A button was never sized by the bar.
+        assertEquals(Map.of("375 div", "359px 0px", "375 button", "256px 0px", "1280 div", "192px 0px", "1280 button", "256px 0px"), consumerLegacy);
+        // After: the bar's rules are in ash.components, a layer below utilities, so the child's own classes apply.
+        assertEquals(Map.of("375 div", "256px 16px", "375 button", "256px 0px", "1280 div", "256px 16px", "1280 button", "256px 0px"), consumerCurrent);
     }
 
     @Test

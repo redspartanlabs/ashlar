@@ -16,8 +16,8 @@
      other.
 
      WHAT IT ACTUALLY SOLVES. Every form control in this library is built
-     for a stacked form: a block <label>, then a control capped at
-     `max-w-sm`, then `mb-6` of trailing rhythm. Drop three of them into a
+     for a stacked form: a block <label>, then a control capped at 24rem,
+     then up to 1.5rem of trailing rhythm. Drop three of them into a
      plain flex row and you get 24px of dead space under the row and fields
      sized by whatever their placeholder text happens to be. That is not a
      hypothetical - table.jte hand-rolled its own search field rather than
@@ -25,21 +25,27 @@
      box model does not fit a toolbar. This utility normalises that in one
      place instead of every consuming page re-solving it:
 
-       * `[&>*]:mb-0` drops the stacked-form trailing margin from whatever
-         controls were handed over, including the `mb-4` ones (Checkbox,
-         Toggle). The container owns the rhythm between filters now, and it
-         is `gap-3` - the same gap page-header.jte and form-actions.jte use
-         between adjacent controls.
-       * `w-full sm:w-48` gives fields one predictable column width instead
-         of letting each size itself from its placeholder. Below `sm` that
-         becomes one full-width field per line, which is the whole of the
-         narrow-screen story: things stack, nothing scrolls sideways. The
-         `max-w-sm` inside each control never binds at 12rem, so it stays
-         out of the way rather than needing to be overridden.
-       * `:not(button)` keeps that width off a Clear/Apply button, which
-         should stay its own size, and `items-end` sits it on the same line
-         as the field boxes rather than the tops of their labels - the same
-         reason it survives a filter label wrapping to two lines.
+       * No direct child keeps a bottom margin, whatever control was handed
+         over. The container owns the rhythm between filters, a 0.75rem gap -
+         the same gap page-header.jte and form-actions.jte use between
+         adjacent controls.
+       * Fields get one predictable column width, 12rem, instead of each
+         sizing itself from its placeholder. Below 40rem that becomes one
+         full-width field per line, which is the whole of the narrow-screen
+         story: things stack, nothing scrolls sideways. The 24rem cap inside
+         each control never binds at 12rem, so it stays out of the way rather
+         than needing to be overridden.
+       * A direct <button> child is left out of that width, so a Clear/Apply
+         button stays its own size, and the row is bottom-aligned so it sits
+         on the same line as the field boxes rather than the tops of their
+         labels - the same reason it survives a filter label wrapping to two
+         lines.
+
+     The rules are in ashlar.css (components/filter-bar.css). It is the only
+     place this utility reaches into what it was given, and only for margin
+     and width: everything inside a control is that control's own. A utility
+     class an application puts on a direct child, to give it a width or a
+     margin, wins over these rules.
 
      NO ACTIONS SLOT. The buttons go in `content`, inline after the last
      filter, which is where the pattern actually puts them. A second slot
@@ -62,15 +68,15 @@
 
      A real <fieldset> with a real <legend>, the grouping facet.jte and
      radio-group.jte already use. The legend names the region for a screen
-     reader with no aria-label or role="group" needed - and it is `sr-only`
+     reader with no aria-label or role="group" needed - and it is visually hidden
      because a row of controls labelled "Status", "Account type" and "Owner"
      sitting under a page heading is already self-evident on screen, the way
      table.jte's <caption> is. A page that wants the word "Filters" visible
      has Page Section for that. --%>
-<fieldset class="min-w-0 border-0 p-0">
-    <legend class="sr-only">${label}</legend>
+<fieldset class="ash-filter-bar">
+    <legend class="ash-sr-only">${label}</legend>
 
-    <div class="flex flex-wrap items-end gap-3 [&>*]:mb-0 [&>*:not(button)]:w-full sm:[&>*:not(button)]:w-48">
+    <div class="ash-filter-bar__row">
         ${content}
     </div>
 </fieldset>
