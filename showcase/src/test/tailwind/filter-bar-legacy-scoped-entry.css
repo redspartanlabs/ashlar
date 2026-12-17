@@ -1,0 +1,18 @@
+/* TEST-ONLY (Filter Bar migration oracle, scoped). The legacy Filter Bar's own Tailwind utilities (its frozen wrapper's classes) and nothing else: no page-wide preflight, no utilities for any other
+   element on the page. The controls inside it are the migrated ones and need no Tailwind; Ashlar's stylesheet gives them theirs.
+
+   Only the preflight rules the wrapper depended on are kept, and only for the elements the harness marks: border-box sizing with no default margin, padding or border width (a 0 solid border).
+   The Tailwind-free suite proves this scoped rendering equals the full legacy rendering, so it is a faithful stand-in. */
+@layer theme, base, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../resources/parity/filter-bar/filter-bar-legacy.html";
+
+@layer base {
+    [data-parity]:not([data-parity="raw"]) {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        border: 0 solid;
+    }
+}

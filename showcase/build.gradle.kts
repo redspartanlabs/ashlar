@@ -237,7 +237,9 @@ val phaseACascadeEntries = listOf(
     Triple("buildCascadeDatePickerOracle", "src/test/tailwind/date-picker-oracle-entry.css", "date-picker-oracle.css"),
     Triple("buildCascadeDatePickerLegacyScoped", "src/test/tailwind/date-picker-legacy-scoped-entry.css", "date-picker-legacy-scoped.css"),
     Triple("buildCascadeDateRangePickerOracle", "src/test/tailwind/date-range-picker-oracle-entry.css", "date-range-picker-oracle.css"),
-    Triple("buildCascadeDateRangePickerLegacyScoped", "src/test/tailwind/date-range-picker-legacy-scoped-entry.css", "date-range-picker-legacy-scoped.css")
+    Triple("buildCascadeDateRangePickerLegacyScoped", "src/test/tailwind/date-range-picker-legacy-scoped-entry.css", "date-range-picker-legacy-scoped.css"),
+    Triple("buildCascadeFilterBarOracle", "src/test/tailwind/filter-bar-oracle-entry.css", "filter-bar-oracle.css"),
+    Triple("buildCascadeFilterBarLegacyScoped", "src/test/tailwind/filter-bar-legacy-scoped-entry.css", "filter-bar-legacy-scoped.css")
 ).map { (taskName, entry, outputName) -> registerCascadeCss(taskName, entry, outputName) }
 
 val buildCascadeCss = tasks.register("buildCascadeCss") {

@@ -1,0 +1,7 @@
+/* TEST-ONLY (Filter Bar migration oracle). Cumulative: the Date Range Picker oracle, imported unchanged (which is the Date Picker oracle, the Select oracle, ... down to the Tailwind-only stylesheet
+   the showcase had before Ashlar's stylesheet was imported), PLUS the Tailwind classes the Filter Bar used before it moved to the ash-filter-bar classes, read from its frozen wrapper.
+
+   The two classes in the inline source are a CONSUMER's own, not the Filter Bar's: the suites put them on a direct child to record which side of the cascade wins, before and after. */
+@import "./date-range-picker-oracle-entry.css";
+@source "../resources/parity/filter-bar/filter-bar-legacy.html";
+@source inline("w-64 mb-4");
