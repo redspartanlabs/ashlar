@@ -7,6 +7,8 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.function.UnaryOperator;
+import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -14,8 +16,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * What the wrapper of a Date Range Picker looks like to the ten skins, in all 22 configurations: the legend's, the required marker's, the help's, the error's and the connector's colors and
  * type (five skins style any {@code legend} of their own), and the fieldset's own box, for a range with nothing chosen, a required one, a backwards one with help and an error, and a
- * disabled one. Recorded from the frozen legacy rendering ({@code date-range-picker-skin-baseline.txt}); the real rendering must paint every recorded value in every configuration, with no
- * exception.
+ * disabled one. Recorded from the frozen legacy rendering ({@code date-range-picker-skin-baseline.txt}); the frozen and the real rendering must both paint every recorded color, type, margin
+ * and display value in every configuration, with no exception.
+ *
+ * <p>The record's last two fields, the rendered width and height, follow the fonts installed on the machine, so a record made on one machine cannot hold another's: they alone are left out of
+ * the comparisons with the record. They are compared, exactly and unrounded, between the frozen and the real rendering made side by side in the same browser.
  *
  * <p>Each color is the computed value normalized to sRGB through a canvas.
  */
@@ -45,12 +50,15 @@ class DateRangePickerSkinTest {
                   var st = getComputedStyle(e), box = e.getBoundingClientRect();
                   out.push(s.dataset.name + ' ' + h[0] + ' color=' + rgb(st.color) + ' background=' + rgb(st.backgroundColor) + ' border=' + rgb(st.borderTopColor) + ' size=' + st.fontSize + ' weight=' + st.fontWeight
                     + ' family=' + st.fontFamily.replace(/\\s+/g, '_') + ' transform=' + st.textTransform + ' spacing=' + st.letterSpacing + ' line=' + st.lineHeight + ' margin=' + st.marginTop + '/' + st.marginBottom
-                    + ' display=' + (box.width > 0 ? st.display : 'none') + ' w=' + Math.round(box.width) + ' h=' + Math.round(box.height * 100) / 100);
+                    + ' display=' + (box.width > 0 ? st.display : 'none') + ' w=' + box.width + ' h=' + box.height);
                 });
               });
               return out.join('\\n');
             })()
             """;
+
+    /** A measured line's rendered width and height: its last two fields, and nothing else. An {@code absent} line has neither. */
+    private static final Pattern SIZE = Pattern.compile(" w=[0-9.]+ h=[0-9.]+$");
 
     private static String recorded;
     private static String actual;
@@ -106,16 +114,21 @@ class DateRangePickerSkinTest {
         Files.writeString(session.generatedDir().resolve("date-range-picker-skin-baseline.actual.txt"), actual);
     }
 
-    private static List<String> differences(String expected, String got) {
+    private static String withoutSize(String line) {
+        return SIZE.matcher(line).replaceFirst("");
+    }
+
+    /** Every line that differs once {@code compared} has been applied to both sides, reported as it was measured. None is left out, so one run shows all there is. */
+    private static List<String> differences(String expected, String got, UnaryOperator<String> compared) {
         List<String> differences = new ArrayList<>();
         String[] r = expected.split("\n");
         String[] a = got.split("\n");
         if (a.length != r.length) {
-            differences.add("lines: recorded " + r.length + ", actual " + a.length);
+            differences.add("lines: expected " + r.length + ", actual " + a.length);
         }
-        for (int i = 0; i < Math.min(a.length, r.length) && differences.size() < 20; i++) {
-            if (!a[i].equals(r[i])) {
-                differences.add("line " + (i + 1) + "\n  recorded: " + r[i] + "\n  actual:   " + a[i]);
+        for (int i = 0; i < Math.min(a.length, r.length); i++) {
+            if (!compared.apply(a[i]).equals(compared.apply(r[i]))) {
+                differences.add("line " + (i + 1) + "\n  expected: " + r[i] + "\n  actual:   " + a[i]);
             }
         }
         return differences;
@@ -123,12 +136,18 @@ class DateRangePickerSkinTest {
 
     @Test
     void theFrozenLegacyRenderingPaintsTheRecordedColorsAndType() {
-        assertEquals(List.of(), differences(recorded, actual));
+        assertEquals(List.of(), differences(recorded, actual, DateRangePickerSkinTest::withoutSize));
     }
 
     @Test
     void theRealRenderingPaintsTheRecordedColorsAndTypeInEveryConfiguration() {
-        assertEquals(List.of(), differences(recorded, migrated));
+        assertEquals(List.of(), differences(recorded, migrated, DateRangePickerSkinTest::withoutSize));
+    }
+
+    @Test
+    void theRealRenderingIsTheFrozenOneInThisBrowserSizesIncluded() {
+        assertEquals(22 * SUBJECTS.size() * 7, actual.split("\n").length);
+        assertEquals(List.of(), differences(actual, migrated, UnaryOperator.identity()));
     }
 
     @Test
@@ -138,6 +157,6 @@ class DateRangePickerSkinTest {
             assertTrue(recorded.contains(config.id() + " empty legend color="), config.id());
         }
         // A skin that styles legends makes its legend look different from the unskinned one; the record must be able to tell.
-        assertTrue(java.util.Arrays.stream(recorded.split("\n")).filter(l -> l.contains(" empty legend ")).map(l -> l.substring(l.indexOf(' '))).distinct().count() >= 4, "the skins differ in their legends");
+        assertTrue(java.util.Arrays.stream(recorded.split("\n")).filter(l -> l.contains(" empty legend ")).map(l -> withoutSize(l.substring(l.indexOf(' ')))).distinct().count() >= 4, "the skins differ in their legends");
     }
 }
