@@ -46,6 +46,12 @@ class DateRangePickerPixelTest {
     private static String controlBrokenLegend;
     private static String controlError;
     private static String controlBrokenError;
+    private static final List<String> REQUIRED_HELP_FINDINGS = new ArrayList<>();
+    private static final Map<String, Integer> REQUIRED_HELP_APPLIED = new LinkedHashMap<>();
+    private static int requiredHelpComparisons;
+    private static String requiredHelpPicture;
+    private static String requiredHelpLowerPicture;
+    private static List<String> requiredHelpLowerDifferences;
 
     private static String clip(DevToolsSession cdp, String box) throws Exception {
         String response = cdp.call("Page.captureScreenshot", "{\"clip\":" + box.replace("}", ",\"scale\":1}") + "}");
@@ -104,6 +110,9 @@ class DateRangePickerPixelTest {
                         controlBrokenLegend = broken(cdp, server, config, legacyBase, "[data-date-range-picker] legend{margin-bottom:9px !important}", "rest-required");
                         controlBrokenError = broken(cdp, server, config, legacyBase, "[data-date-range-error]{color:rgb(0,0,255) !important}", "rest-backwards");
                     }
+                    if (ParityConfigs.reduced().stream().anyMatch(r -> r.id().equals(config.id()))) {
+                        compareRequiredWithHelp(cdp, server, config, legacyBase, currentBase);
+                    }
                 }
                 compared += legacy.size();
                 for (Map.Entry<String, String> e : legacy.entrySet()) {
@@ -148,5 +157,78 @@ class DateRangePickerPixelTest {
         assertNotEquals(controlConnector, controlBrokenConnector, "a red connector icon must make a different picture, or the comparison could not see the connector");
         assertNotEquals(controlLegend, controlBrokenLegend, "a legend nine pixels from its pickers must make a different picture, or the comparison could not see the legend's spacing");
         assertNotEquals(controlError, controlBrokenError, "a blue error must make a different picture, or the comparison could not see the error");
+    }
+
+    /**
+     * Required AND help together, which the variants of the matrices hold only apart: the asterisk on the legend, the help text under the pickers and, after a refused submit, each picker's own
+     * error between them. Its legacy markup is a fixture of its own ({@code date-range-picker-legacy-required-help.html}, rendered by the unchanged template like the other sections), so
+     * the matrices are not grown by it: it is compared here, computed styles with every element box, and pixels, stacked and in a row, in the four configurations of
+     * {@link ParityConfigs#reduced()}, in the browser that took the matrix's pictures. The control is a help text three pixels lower.
+     */
+    private static void compareRequiredWithHelp(DevToolsSession cdp, CascadeFixtureServer server, ParityConfigs.Config config, String legacyBase, String currentBase) throws Exception {
+        String legacyMarkup = SelectBrowser.resource("/parity/date-range-picker/date-range-picker-legacy-required-help.html").replace(DatePickerBrowser.TOKEN, "rh");
+        Map<String, Object> params = new LinkedHashMap<>(DateRangePickerBrowser.VARIANTS.get("rangerequired").params());
+        params.put("helpText", "Both days count.");
+        String currentMarkup = OverlayBrowser.renderComponent("date-range-picker.jte", params).replace(DatePickerBrowser.TOKEN, "rh");
+        String legacyUrl = server.registerRaw(requiredHelpPage(DateRangePickerBrowser.sheets(true), config, legacyMarkup, legacyBase, ""));
+        String currentUrl = server.registerRaw(requiredHelpPage(DateRangePickerBrowser.sheets(false), config, currentMarkup, currentBase, ""));
+        for (int width : new int[] {375, DateRangePickerStates.DESKTOP}) {
+            Map<String, String[]> legacy = requiredHelpStates(cdp, legacyUrl, width);
+            Map<String, String[]> current = requiredHelpStates(cdp, currentUrl, width);
+            for (String state : legacy.keySet()) {
+                requiredHelpComparisons++;
+                String where = config.id() + " " + width + " " + state;
+                REQUIRED_HELP_FINDINGS.addAll(TextEntryBrowser.differences(where, legacy.get(state)[0], current.get(state)[0], REQUIRED_HELP_APPLIED));
+                if (!legacy.get(state)[1].equals(current.get(state)[1])) {
+                    REQUIRED_HELP_FINDINGS.add(where + " | the picture differs");
+                }
+            }
+            if (config.id().equals("light/none") && width == 375) {
+                String lower = requiredHelpPage(DateRangePickerBrowser.sheets(true), config, legacyMarkup, legacyBase, "[id$=\"-help\"]{margin-top:7px !important}");
+                Map<String, String[]> broken = requiredHelpStates(cdp, server.registerRaw(lower), width);
+                requiredHelpPicture = legacy.get("rest")[1];
+                requiredHelpLowerPicture = broken.get("rest")[1];
+                requiredHelpLowerDifferences = TextEntryBrowser.differences("control", legacy.get("rest")[0], broken.get("rest")[0], new LinkedHashMap<>());
+            }
+        }
+    }
+
+    @Test
+    void requiredWithHelpIsComputedSpacedAndPaintedAsItWas() {
+        assertEquals(List.of(), REQUIRED_HELP_FINDINGS.size() > 40 ? REQUIRED_HELP_FINDINGS.subList(0, 40) : REQUIRED_HELP_FINDINGS);
+        assertEquals(16, requiredHelpComparisons);
+        assertTrue(Set.of("invisible-shadow-layers").containsAll(REQUIRED_HELP_APPLIED.keySet()), REQUIRED_HELP_APPLIED.toString());
+        assertNotEquals(requiredHelpPicture, requiredHelpLowerPicture, "a lower help text must make a different picture");
+        assertNotEquals(List.of(), requiredHelpLowerDifferences, "and a different measurement");
+    }
+
+    private static String requiredHelpPage(List<String> sheets, ParityConfigs.Config config, String markup, String scriptBase, String css) throws Exception {
+        StringBuilder links = new StringBuilder();
+        sheets.forEach(href -> links.append("<link rel=\"stylesheet\" href=\"").append(href).append("\">"));
+        return "<!doctype html><html data-theme=\"" + config.theme() + "\"><head><meta charset=\"utf-8\">" + links + "<script>" + DatePickerBrowser.CLOCK + "</script>"
+                + "<style>*,*::before,*::after{transition:none !important;animation-play-state:paused !important}" + css + "</style></head><body style=\"margin:8px\">"
+                + "<div style=\"font-family:Arial,Helvetica,sans-serif;color:rgb(15, 23, 42)\">"
+                + OverlayBrowser.withScripts("<div data-field=\"rh\"><form onsubmit=\"event.preventDefault()\" action=\"#\">" + markup + "<button id=\"rh-submit\" type=\"submit\">submit</button></form></div>",
+                        scriptBase) + "</div></body></html>";
+    }
+
+    /** At rest and after a refused submit: for each, the measurement and the picture. The state is checked before it is taken, so an unmade state cannot pass for parity. */
+    private static Map<String, String[]> requiredHelpStates(DevToolsSession cdp, String url, int width) throws Exception {
+        OverlayBrowser.viewport(cdp, width, 900);
+        DatePickerStates.load(cdp, url);
+        Map<String, String[]> states = new LinkedHashMap<>();
+        for (String state : List.of("rest", "refused")) {
+            if (state.equals("refused")) {
+                DatePickerBrowser.perform(cdp, "click|#rh-submit");
+            }
+            DatePickerBrowser.perform(cdp, "leave");
+            DatePickerStates.settle(cdp);
+            String made = cdp.evaluate("(function(){var f=document.querySelector('[data-field=\"rh\"] [data-date-range-picker]'),h=f.querySelector('[id$=\"-help\"]').getBoundingClientRect(),"
+                    + "r=f.querySelector('[data-date-range-start]').parentNode.getBoundingClientRect();return [f.querySelector('legend span[aria-hidden]')!==null,h.height>0,h.top>=r.bottom,"
+                    + "[].filter.call(f.querySelectorAll('[data-date-picker-error]'),function(e){return e.getClientRects().length>0}).length].join(' ')})()");
+            assertEquals("true true true " + (state.equals("rest") ? 0 : 2), made, "asterisk, help shown, help below the pickers, errors shown: " + state + " at " + width);
+            states.put(state, new String[] {cdp.evaluate(OverlayBrowser.measureScript("rh")), shot(cdp, "rh")});
+        }
+        return states;
     }
 }

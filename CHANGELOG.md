@@ -215,8 +215,7 @@
   (exactly, every state made by real input), except for the dark-mode colors
   below, and its behavior was run side by side with the previous script on the
   same trusted input. It now needs `ashlar.css` (it no longer works with
-  Tailwind's utilities alone). Date Range Picker, which is made of two Date
-  Pickers, is otherwise unchanged and still uses Tailwind for its own parts.
+  Tailwind's utilities alone).
 - The Date Picker's state is no longer expressed with classes. The calendar,
   the clear button, the weekday row and the error paragraph are shown and
   hidden with the `hidden` attribute (it was the `hidden` class); `data-state`
@@ -231,6 +230,28 @@
 - Each of the ten skins gains one additive rule that gives the Date Picker's
   placeholder (`[data-date-picker-value][data-state="placeholder"]`) the same
   contrast floor it gave the class `text-slate-400`.
+- Date Range Picker is styled by Ashlar's own CSS
+  (`components/date-range-picker.css`, with the field chrome in
+  `components/field.css` and the two Date Pickers' own styling) instead of
+  Tailwind utility classes. Its template parameters and defaults, markup
+  structure (the `<fieldset>`, `<legend>`, the two Date Pickers and the
+  connector between them), ARIA wiring, `data-date-range-*` hooks, `change`
+  and submit behavior, and the way each picker's limits follow the other's
+  value are unchanged; the wrapper now carries `ash-field`,
+  `ash-date-range-picker` and `ash-date-range-picker__*` classes. It was
+  compared against its previous Tailwind rendering in headless Chrome in all
+  22 showcase configurations, with Tailwind present and removed: computed
+  styles and pixels (exactly, every state made by real input), at viewport
+  widths of 375, 639, 640, 641 and 1280 pixels, and its behavior was run side
+  by side with the previous script on the same trusted input. It now needs
+  `ashlar.css` (it no longer works with Tailwind's utilities alone).
+- The Date Range Picker's error paragraph (`data-date-range-error`) is shown
+  and hidden with the `hidden` attribute (it was the `hidden` class), and
+  `date-range-picker.js` sets that attribute instead of toggling the class.
+  Code that read the class to tell whether the range error is showing should
+  read `hidden` instead.
+- The Date Range Picker's connector arrow is sized with `ash-icon--sm` (it was
+  `h-4 w-4`).
 
 ### Fixed
 

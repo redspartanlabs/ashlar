@@ -12,7 +12,11 @@ import java.util.stream.IntStream;
  *
  * <p>Each case has a viewport width: the range lays out in a column below 40rem (640px) and in a row from it, so the widths 639, 640 and 641 pixels are measured, as are a phone and a wide desktop.
  * The page is as wide as its viewport, so the width reaches the layout the way it does on a real page. The cases made at the default width are measured in all 22 configurations; the responsive
- * ones in the four of {@link ParityConfigs#reduced()}. The Date Picker's own states (its calendar's views, its day tones) are {@link DatePickerStates}'s, and are not repeated here.
+ * ones in the four of {@link ParityConfigs#reduced()}.
+ *
+ * <p>There is a rest case for each variant because each changes a different part of the wrapper (legend, required mark, help, error, disabled fieldset, long labels, the Filter Bar's row), and
+ * hover, focus, open-calendar and invalid cases because the pickers then sit inside that wrapper: a popup is positioned from its cell, and an error changes the height of the row the connector
+ * is centered in. The Date Picker's own states (its calendar's views, its day tones) are {@link DatePickerStates}'s, and are not repeated here.
  */
 final class DateRangePickerStates {
 
@@ -206,9 +210,14 @@ final class DateRangePickerStates {
 
     /** Navigates, then makes every case's state in turn and measures it (the cases of {@link #casesFor}). */
     static String measure(DevToolsSession cdp, String url, ParityConfigs.Config config) throws Exception {
+        return measure(cdp, url, casesFor(config));
+    }
+
+    /** As {@link #measure(DevToolsSession, String, ParityConfigs.Config)}, for the given cases of the page only. */
+    static String measure(DevToolsSession cdp, String url, List<Integer> cases) throws Exception {
         DatePickerStates.load(cdp, url);
         StringBuilder all = new StringBuilder();
-        for (int i : casesFor(config)) {
+        for (int i : cases) {
             prepare(cdp, i);
             make(cdp, i);
             verify(cdp, i);

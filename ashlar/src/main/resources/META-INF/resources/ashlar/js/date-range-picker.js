@@ -52,7 +52,7 @@ function initDateRangePicker(root) {
 
     function updateRangeError(invalid) {
         if (errorMessage) {
-            errorMessage.classList.toggle("hidden", !invalid);
+            errorMessage.hidden = !invalid;
         }
     }
 

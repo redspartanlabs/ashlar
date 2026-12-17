@@ -74,11 +74,13 @@ class DatePickerLegacyCharacterizationTest {
     void theTemplatesRenderTheFrozenMarkupWithOnlyTheClassesAndStateAttributesChanged() throws Exception {
         // In the commit that froze it, the templates rendered the fixture exactly. Since the migration they render it once the Date Picker's classes and state attributes are written back.
         DatePickerLegacyMarkup legacy = new DatePickerLegacyMarkup();
+        // The range variants render the Date Pickers inside the Date Range Picker's wrapper, migrated since: its classes are written back too.
+        DateRangePickerLegacyMarkup range = new DateRangePickerLegacyMarkup();
         for (Map.Entry<String, String> e : DatePickerBrowser.legacyMarkups().entrySet()) {
             String migrated = DatePickerBrowser.realTemplate(e.getKey()).replace("\r\n", "\n");
             assertTrue(migrated.contains("ash-date-picker__trigger") && !migrated.contains("data-date-picker-error-classes"), e.getKey() + " is the migrated markup");
             // Empty lines only: the template's preamble is two lines shorter than it was, and JTE writes a line for each. Where markup stands around the picker, those lines are inside the output.
-            assertEquals(e.getValue().replaceAll("\\n+", "\n").strip(), legacy.rewrite(migrated, true).replaceAll("\\n+", "\n").strip(), e.getKey());
+            assertEquals(e.getValue().replaceAll("\\n+", "\n").strip(), range.rewrite(legacy.rewrite(migrated, true), true).replaceAll("\\n+", "\n").strip(), e.getKey());
         }
     }
 

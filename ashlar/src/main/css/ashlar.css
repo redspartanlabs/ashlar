@@ -70,6 +70,7 @@
 @import "components/combobox.css" layer(ash.components);
 @import "components/select.css" layer(ash.components);
 @import "components/date-picker.css" layer(ash.components);
+@import "components/date-range-picker.css" layer(ash.components);
 @import "components/search-input.css" layer(ash.components);
 @import "components/textarea.css" layer(ash.components);
 @import "components/choice.css" layer(ash.components);

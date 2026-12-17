@@ -72,10 +72,14 @@ class DateRangePickerLegacyCharacterizationTest {
     }
 
     @Test
-    void theTemplateRendersTheFrozenMarkup() throws Exception {
-        // In the commit that froze it, the template rendered the fixture exactly.
+    void theTemplateRendersTheFrozenMarkupWithOnlyTheClassesAndTheHiddenAttributeChanged() throws Exception {
+        // In the commit that froze it, the template rendered the fixture exactly. Since the migration it renders it once the wrapper's classes and the error's hidden attribute are written back.
+        DateRangePickerLegacyMarkup legacy = new DateRangePickerLegacyMarkup();
         for (Map.Entry<String, String> e : DateRangePickerBrowser.legacyMarkups().entrySet()) {
-            assertEquals(e.getValue(), DateRangePickerBrowser.realTemplate(e.getKey()).replace("\r\n", "\n"), e.getKey());
+            String migrated = DateRangePickerBrowser.realTemplate(e.getKey()).replace("\r\n", "\n");
+            assertTrue(migrated.contains("ash-date-range-picker__row") && !migrated.contains("sm:flex-row"), e.getKey() + " is the migrated markup");
+            // Empty lines only: the template's preamble is the same length, but JTE writes a line for each attribute it leaves out.
+            assertEquals(e.getValue().replaceAll("\\s*\\n+\\s*", "\n").strip(), legacy.rewrite(migrated, true).replaceAll("\\s*\\n+\\s*", "\n").strip(), e.getKey());
         }
     }
 
