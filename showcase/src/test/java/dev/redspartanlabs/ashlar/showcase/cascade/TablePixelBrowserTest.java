@@ -18,8 +18,8 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The contract of the browsers {@link TablePixelTest}, {@link ThemeTogglePixelTest}, {@link ComboboxPixelTest}, {@link SelectPixelTest} and {@link DatePickerPixelTest} (which {@link DatePickerSkinTest} and
- * {@link DateRangeCompositionTest} borrow) capture with (issue #34 for Table; the others are the same switch for the same reason): they have partial rasterization switched off, no other suite's browser does, and the switch reaches the browser that is started. These tests say what the browsers are asked for; they cannot say
+ * The contract of the browsers {@link TablePixelTest}, {@link ThemeTogglePixelTest}, {@link ComboboxPixelTest}, {@link SelectPixelTest}, {@link DatePickerPixelTest} (which {@link DatePickerSkinTest} and
+ * {@link DateRangeCompositionTest} borrow) and {@link DateRangePickerPixelTest} capture with (issue #34 for Table; the others are the same switch for the same reason): they have partial rasterization switched off, no other suite's browser does, and the switch reaches the browser that is started. These tests say what the browsers are asked for; they cannot say
  * that a future Chrome still honors the switch.
  */
 class TablePixelBrowserTest {
@@ -155,12 +155,30 @@ class TablePixelBrowserTest {
     }
 
     @Test
-    void onlyTheTableThemeToggleComboboxSelectAndDatePickerPixelSuitesAskForAStartupFlagOrBorrowAPixelBrowser() throws IOException {
+    void theDateRangePickerPixelSuiteBorrowsTheDatePickersBrowserAndKeepsItsComparisonExact() {
+        String pixel = read(SOURCES.resolve("dev/redspartanlabs/ashlar/showcase/cascade/DateRangePickerPixelTest.java"));
+        assertFalse(pixel.contains("new DevToolsSession("), "DateRangePickerPixelTest must open its browsers through DateRangePickerPixelTest.pixelBrowser");
+        assertEquals(1, occurrences(pixel, "return DatePickerPixelTest.pixelBrowser(chrome);"), "its one browser factory is the Date Picker's, the same switch");
+        assertEquals(1, occurrences(pixel, "pixelBrowser(session.chrome().executable())"), "the comparison and its controls share the one browser it opens through pixelBrowser");
+        // The picture comparison is still byte for byte: the switch is the only change, so no tolerance, noise envelope or retry has been added to this suite.
+        assertTrue(pixel.contains("!e.getValue().equals(current.get(e.getKey()))"), "the pictures are compared for equal bytes");
+        for (String tolerance : List.of("PixelPolicy", "TablePixelRetry", "TablePixelNoiseEnvelopes", "Tolerance")) {
+            assertFalse(pixel.contains(tolerance), "DateRangePickerPixelTest must not use " + tolerance);
+        }
+        // The pictures of the other Date Range Picker suites are not pixel captures: none of them asks for a startup flag or a pixel browser.
+        for (String name : List.of("DateRangePickerSkinTest", "DateRangePickerParityTest", "DateRangePickerBehaviourTest", "DateRangePickerRealPagesTest", "DateRangePickerBrowser", "DateRangePickerStates")) {
+            String source = read(SOURCES.resolve("dev/redspartanlabs/ashlar/showcase/cascade/" + name + ".java"));
+            assertFalse(source.contains("withStartupFlag(") || source.contains("pixelBrowser(") || source.contains("disable-partial-raster"), name + " asks for no startup flag");
+        }
+    }
+
+    @Test
+    void onlyTheTableThemeToggleComboboxSelectDatePickerAndDateRangePickerPixelSuitesAskForAStartupFlagOrBorrowAPixelBrowser() throws IOException {
         try (Stream<Path> files = Files.walk(SOURCES)) {
             List<String> users = files.filter(f -> f.toString().endsWith(".java"))
                     .filter(f -> Stream.of("withStartupFlag(", "pixelBrowser(", "disable-partial-raster").anyMatch(read(f)::contains))
                     .map(f -> f.getFileName().toString()).sorted().toList();
-            assertEquals(List.of("ComboboxPixelTest.java", "DatePickerPixelTest.java", "DatePickerSkinTest.java", "DateRangeCompositionTest.java", "DevToolsSession.java", "SelectPixelTest.java", "TablePixelBrowserTest.java", "TablePixelTest.java", "ThemeTogglePixelTest.java"), users);
+            assertEquals(List.of("ComboboxPixelTest.java", "DatePickerPixelTest.java", "DatePickerSkinTest.java", "DateRangeCompositionTest.java", "DateRangePickerPixelTest.java", "DevToolsSession.java", "SelectPixelTest.java", "TablePixelBrowserTest.java", "TablePixelTest.java", "ThemeTogglePixelTest.java"), users);
         }
     }
 
@@ -176,12 +194,14 @@ class TablePixelBrowserTest {
         }
         try (DevToolsSession pixel = TablePixelTest.pixelBrowser(chrome.get()); DevToolsSession toggle = ThemeTogglePixelTest.pixelBrowser(chrome.get());
                 DevToolsSession combobox = ComboboxPixelTest.pixelBrowser(chrome.get()); DevToolsSession select = SelectPixelTest.pixelBrowser(chrome.get());
-                DevToolsSession datePicker = DatePickerPixelTest.pixelBrowser(chrome.get()); DevToolsSession plain = new DevToolsSession(chrome.get())) {
+                DevToolsSession datePicker = DatePickerPixelTest.pixelBrowser(chrome.get()); DevToolsSession dateRange = DateRangePickerPixelTest.pixelBrowser(chrome.get());
+                DevToolsSession plain = new DevToolsSession(chrome.get())) {
             List<String> pixelSwitches = switches(pixel);
             List<String> toggleSwitches = switches(toggle);
             List<String> comboboxSwitches = switches(combobox);
             List<String> selectSwitches = switches(select);
             List<String> datePickerSwitches = switches(datePicker);
+            List<String> dateRangeSwitches = switches(dateRange);
             List<String> plainSwitches = switches(plain);
             // A switch all of them have shows that what was read is the command line, so the absence below means something.
             assertTrue(pixelSwitches.contains("--hide-scrollbars") && toggleSwitches.contains("--hide-scrollbars") && comboboxSwitches.contains("--hide-scrollbars")
@@ -192,6 +212,7 @@ class TablePixelBrowserTest {
             assertTrue(comboboxSwitches.contains(FLAG), "the Combobox pixel browser was started with the flag: " + comboboxSwitches);
             assertTrue(selectSwitches.contains(FLAG), "the Select pixel browser was started with the flag: " + selectSwitches);
             assertTrue(datePickerSwitches.contains(FLAG), "the Date Picker pixel browser was started with the flag: " + datePickerSwitches);
+            assertTrue(dateRangeSwitches.contains(FLAG) && dateRangeSwitches.contains("--hide-scrollbars"), "the Date Range Picker pixel browser was started with the flag: " + dateRangeSwitches);
             assertFalse(plainSwitches.contains(FLAG), "a default browser was not: " + plainSwitches);
         }
     }

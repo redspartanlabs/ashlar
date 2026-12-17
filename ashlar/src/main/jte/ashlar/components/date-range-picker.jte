@@ -48,11 +48,11 @@
 !{String describedByAttr = hasHelp && showError ? helpId + " " + errorId : hasHelp ? helpId : showError ? errorId : null;}
 !{String resolvedErrorMessage = errorMessage.isEmpty() ? "End date must be on or after the start date." : errorMessage;}
 
-<fieldset class="mb-6 min-w-0 border-0 p-0" disabled="${disabled}" aria-describedby="${describedByAttr}" data-date-range-picker>
-    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+<fieldset class="ash-field ash-date-range-picker" disabled="${disabled}" aria-describedby="${describedByAttr}" data-date-range-picker>
+    <legend class="ash-field__label ash-date-range-picker__legend">
         ${label}
         @if (required)
-            <span class="text-red-600 dark:text-red-400" aria-hidden="true"> *</span>
+            <span class="ash-field__required" aria-hidden="true"> *</span>
         @endif
     </legend>
 
@@ -73,11 +73,11 @@
          box, which is already taller than one line, so it can't stand in
          here either). The zero-width invisible span below reproduces the
          trigger's actual mechanism instead of fighting it: real text
-         content that forces the same line box, with `w-0 overflow-hidden`
+         content that forces the same line box, with a width of 0 and hidden overflow
          so it contributes height without taking up any horizontal space
          `justify-center` could otherwise be centering it into. --%>
-    <div class="flex flex-col gap-4 sm:flex-row">
-        <div class="min-w-0 sm:flex-1" data-date-range-start>
+    <div class="ash-date-range-picker__row">
+        <div class="ash-date-range-picker__cell" data-date-range-start>
             @template.ashlar.components.date-picker(
             name = startName,
             label = startLabel,
@@ -90,15 +90,15 @@
             )
         </div>
 
-        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
-            <span class="invisible mb-2 block text-sm">&nbsp;</span>
-            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
-                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
-                @template.ashlar.components.icon(icon = Icon.CHEVRON_RIGHT, classes = "h-4 w-4")
+        <div class="ash-date-range-picker__connector" aria-hidden="true">
+            <span class="ash-date-range-picker__connector-spacer">&nbsp;</span>
+            <div class="ash-date-range-picker__connector-row">
+                <span class="ash-date-range-picker__connector-measure">&nbsp;</span>
+                @template.ashlar.components.icon(icon = Icon.CHEVRON_RIGHT, classes = "ash-icon--sm")
             </div>
         </div>
 
-        <div class="min-w-0 sm:flex-1" data-date-range-end>
+        <div class="ash-date-range-picker__cell" data-date-range-end>
             @template.ashlar.components.date-picker(
             name = endName,
             label = endLabel,
@@ -113,10 +113,10 @@
     </div>
 
     @if (hasHelp)
-        <p id="${helpId}" class="mt-1 text-sm text-slate-500 dark:text-slate-400">${helpText}</p>
+        <p id="${helpId}" class="ash-field__help">${helpText}</p>
     @endif
 
-    <p id="${errorId}" data-date-range-error class="mt-1 ${showError ? "" : "hidden"} text-sm text-red-600 dark:text-red-400" role="alert">${resolvedErrorMessage}</p>
+    <p id="${errorId}" data-date-range-error class="ash-field__error" hidden="${!showError}" role="alert">${resolvedErrorMessage}</p>
 </fieldset>
 
 <script type="module" src="${AshlarAssets.js("date-range-picker.js")}"></script>

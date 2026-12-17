@@ -408,7 +408,7 @@ final class DatePickerScenarios {
 
     /** Every scenario in its own fresh browser, once per rendering: the legacy markup with the frozen legacy script, or the real template's markup with the real script. */
     static Map<String, List<String>> runAll(ParitySession session, CascadeFixtureServer server, boolean legacyRendering, List<Scenario> scenarios, boolean reducedMotion) throws Exception {
-        String base = legacyRendering ? server.registerScriptsOverAshlar(Map.of("date-picker.js", DatePickerBrowser.legacyScript())) : server.ashlarScript("");
+        String base = legacyRendering ? server.registerScriptsOverAshlar(Map.of("date-picker.js", DatePickerBrowser.legacyScript(), "date-range-picker.js", DateRangePickerBrowser.legacyScript())) : server.ashlarScript("");
         Map<String, List<String>> out = new LinkedHashMap<>();
         for (Scenario scenario : scenarios) {
             String url = server.registerRaw(DatePickerBrowser.page(legacyRendering, scenario.variants(), scenario.host(), scenario.form(), scenario.rtl(), base));

@@ -1,0 +1,94 @@
+/* ash-date-range-picker: what a Date Range Picker adds to the field chrome (field.css) and to the two Date Pickers it wraps (date-picker.css): the <fieldset> and its <legend>, the row the two
+   pickers sit in, and the connector between them. Each picker keeps its own calendar, value, validation and styling; the range's script (date-range-picker.js) only relates their limits and
+   reports an end that falls before its start.
+
+   Classes       ash-date-range-picker                      the <fieldset> (data-date-range-picker), with ash-field: 1.5rem below it, no border, no padding, no minimum width
+                 ash-date-range-picker__legend              the <legend>, with ash-field__label (the range's label); the legend's own padding is cleared
+                 ash-date-range-picker__row                 the pickers and the connector: a column with 1rem between them, a row from 40rem of viewport
+                 ash-date-range-picker__cell                one picker's cell (data-date-range-start, data-date-range-end): it may shrink; from 40rem the two share the row equally
+                 ash-date-range-picker__connector           the arrow between the pickers (aria-hidden): not shown in a column, a column of its own from 40rem
+                 ash-date-range-picker__connector-spacer    an invisible line as tall as a picker's label, so the arrow lines up with the pickers' buttons
+                 ash-date-range-picker__connector-row       the row that holds the arrow, with the button's own border and padding (a transparent border) so it is as tall as the button
+                 ash-date-range-picker__connector-measure   an invisible, zero-width line of text that gives that row the line box a button's text gives it
+                 The label's asterisk, the help and the error are ash-field__required, ash-field__help and ash-field__error (field.css); the arrow is ash-icon ash-icon--sm.
+
+   State         hidden on the error paragraph (data-date-range-error) is "no range error": the script sets it when the range is in order and clears it when the end falls before the start. The
+                 server renders it for a message it does not show. ash-field__error states no display, so the attribute works.
+
+   Breakpoint    40rem of VIEWPORT (the media query, not the container), as the Tailwind `sm:` variants this replaces were. Below it the pickers are stacked and the connector is not shown.
+
+   Colour        The arrow is slate-400 (slate-500 in dark mode), as before; the colors of everything else are field.css's. Every colour reads Tailwind's palette variable with the exact
+                 Tailwind v4 value as the fallback. Dark mode follows data-theme="dark" with the zero-specificity :where() form.
+
+   Self-contained: nothing here relies on Tailwind's preflight. A <fieldset> has a border, padding, minimum width and margin of its own, and a <legend> has padding; each is stated (the border as the 0 solid
+                Preflight made it, so even its unseen style and color do not depend on the browser). The
+                 connector states the type it used to inherit from Preflight's page defaults (1rem on a 1.5 line) because its height is what it measures. The component adds no global rule. */
+
+.ash-date-range-picker {
+  border: 0 solid;
+  padding: 0;
+  min-width: 0;
+}
+
+.ash-date-range-picker__legend {
+  padding: 0;
+}
+
+.ash-date-range-picker__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ash-space-4);
+}
+
+.ash-date-range-picker__cell {
+  min-width: 0;
+}
+
+.ash-date-range-picker__connector {
+  display: none;
+  flex-shrink: 0;
+  flex-direction: column;
+}
+
+.ash-date-range-picker__connector-spacer {
+  display: block;
+  visibility: hidden;
+  margin-bottom: var(--ash-space-2);
+  font-size: 0.875rem;
+  line-height: var(--ash-field-leading);
+}
+
+.ash-date-range-picker__connector-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  padding-block: var(--ash-space-2);
+  color: var(--color-slate-400, oklch(70.4% 0.04 256.788));
+}
+
+.ash-date-range-picker__connector-row:where([data-theme="dark"], [data-theme="dark"] *) {
+  color: var(--color-slate-500, oklch(55.4% 0.046 257.417));
+}
+
+.ash-date-range-picker__connector-measure {
+  visibility: hidden;
+  width: 0;
+  overflow: hidden;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 40rem) {
+  .ash-date-range-picker__row {
+    flex-direction: row;
+  }
+
+  .ash-date-range-picker__cell {
+    flex: 1;
+  }
+
+  .ash-date-range-picker__connector {
+    display: flex;
+  }
+}

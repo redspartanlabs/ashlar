@@ -1,0 +1,9 @@
+/* TEST-ONLY (Date Range Picker migration oracle). Cumulative: the Date Picker oracle, imported unchanged (which is the Select oracle, the Combobox oracle, ... down to the Tailwind-only
+   stylesheet the showcase had before Ashlar's stylesheet was imported), PLUS the Tailwind classes the Date Range Picker's wrapper used before it moved to the ash-date-range-picker classes: the
+   ones in its template (as rendered, in the frozen fixture) and the one its script toggles.
+
+   Those classes will no longer be emitted by the template or written by the script, so Tailwind would purge any of them nothing else uses. Pointing it at the frozen markup and script keeps them
+   compiled, which keeps the frozen rendering executable: the parity tests render the same Date Range Picker with these classes and with the ash- classes, in the same browser, and compare. */
+@import "./date-picker-oracle-entry.css";
+@source "../resources/parity/date-range-picker/date-range-picker-legacy.html";
+@source "../resources/parity/date-range-picker/date-range-picker-legacy.js";

@@ -1,0 +1,6901 @@
+<!-- ==== variant: range ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="placeholder" class="ash-date-picker__value">Select a date</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+                hidden
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value=""
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="placeholder" class="ash-date-picker__value">Select a date</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+                hidden
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value=""
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangeselected ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 8, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-08"
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 18, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-18"
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangerequired ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+            <span class="text-red-600 dark:text-red-400" aria-hidden="true"> *</span>
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+            <span class="ash-field__required" aria-hidden="true"> *</span>
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+                aria-required="true"
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="placeholder" class="ash-date-picker__value">Select a date</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+                hidden
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+                required
+                value=""
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+            <span class="ash-field__required" aria-hidden="true"> *</span>
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+                aria-required="true"
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="placeholder" class="ash-date-picker__value">Select a date</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+                hidden
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+                required
+                value=""
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangebackwards ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" aria-describedby="zzdp-help" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 18, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-18"
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 8, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-08"
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+        <p id="zzdp-help" class="mt-1 text-sm text-slate-500 dark:text-slate-400">Both days count.</p>
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangehelp ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" aria-describedby="zzdp-help" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 8, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-08"
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 18, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-18"
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+        <p id="zzdp-help" class="mt-1 text-sm text-slate-500 dark:text-slate-400">Both days count.</p>
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangesameday ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 10, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-10"
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 10, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-10"
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangedisabled ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" disabled data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+                disabled
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="placeholder" class="ash-date-picker__value">Select a date</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+                disabled
+                aria-label="Clear date"
+                hidden
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+                disabled
+               
+                value=""
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+                disabled
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="placeholder" class="ash-date-picker__value">Select a date</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+                disabled
+                aria-label="Clear date"
+                hidden
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+                disabled
+               
+                value=""
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangedisabledselected ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" disabled data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+                disabled
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 8, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+                disabled
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+                disabled
+               
+                value="2026-12-08"
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+                disabled
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 18, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+                disabled
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+                disabled
+               
+                value="2026-12-18"
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangeminmax ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+        data-min-date="2026-12-05"
+        data-max-date="2026-12-20"
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="placeholder" class="ash-date-picker__value">Select a date</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+                hidden
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value=""
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+        data-min-date="2026-12-05"
+        data-max-date="2026-12-20"
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="placeholder" class="ash-date-picker__value">Select a date</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+                hidden
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value=""
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangeminmaxselected ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+        data-min-date="2026-12-05"
+        data-max-date="2026-12-20"
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 8, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-08"
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+        data-min-date="2026-12-05"
+        data-max-date="2026-12-20"
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 18, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-18"
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangeservererror ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" aria-describedby="zzdp-error" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 8, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-08"
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 18, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-18"
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1  text-sm text-red-600 dark:text-red-400" role="alert">Choose dates inside the booking window.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangeerrordefault ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 18, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-18"
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 8, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-08"
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangelong ==== -->
+
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" aria-describedby="zzdp-help" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Whenever it suits you best, any day at all"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        The first day of the whole stay, whenever that is
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="placeholder" class="ash-date-picker__value">Whenever it suits you best, any day at all</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+                hidden
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value=""
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Whenever it suits you best, any day at all"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        The last day of the whole stay, whenever that is
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="placeholder" class="ash-date-picker__value">Whenever it suits you best, any day at all</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+                hidden
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value=""
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+        <p id="zzdp-help" class="mt-1 text-sm text-slate-500 dark:text-slate-400">Both days count, and the end can be the start.</p>
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+<!-- ==== variant: rangefilterbar ==== -->
+<div class="flex flex-wrap items-end gap-3 [&>*]:mb-0 [&>*:not(button)]:w-full sm:[&>*:not(button)]:w-48">
+
+
+
+
+
+
+
+
+
+<fieldset class="mb-6 min-w-0 border-0 p-0" data-date-range-picker>
+    <legend class="mb-2 block text-sm font-medium text-slate-700 dark:text-slate-300">
+        Trip
+        
+    </legend>
+
+    
+    <div class="flex flex-col gap-4 sm:flex-row">
+        <div class="min-w-0 sm:flex-1" data-date-range-start>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdps-trigger" class="ash-field__label">
+        Start Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdps-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdps-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 8, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdps"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-08"
+        >
+
+        <div
+                id="zzdps-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdps-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+
+        <div class="hidden shrink-0 flex-col sm:flex" aria-hidden="true">
+            <span class="invisible mb-2 block text-sm">&nbsp;</span>
+            <div class="flex items-center justify-center border border-transparent py-2 text-slate-400 dark:text-slate-500">
+                <span class="invisible w-0 overflow-hidden">&nbsp;</span>
+                
+
+
+
+
+
+
+<svg
+        class="ash-icon h-4 w-4"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+            </div>
+        </div>
+
+        <div class="min-w-0 sm:flex-1" data-date-range-end>
+            
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div
+        class="ash-field ash-date-picker"
+        data-date-picker
+        data-format="MMM d, yyyy"
+        data-placeholder="Select a date"
+       
+       
+>
+    <label for="zzdpe-trigger" class="ash-field__label">
+        End Date
+        
+    </label>
+
+    <div class="ash-field__box">
+        <button
+                type="button"
+                id="zzdpe-trigger"
+                data-date-picker-trigger
+               
+                aria-haspopup="dialog"
+                aria-expanded="false"
+                aria-controls="zzdpe-panel"
+               
+                class="ash-field__control ash-date-picker__trigger"
+        >
+            <span data-date-picker-value data-state="chosen" class="ash-date-picker__value">Dec 18, 2026</span>
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm ash-date-picker__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+<line x1="16" y1="2" x2="16" y2="6"></line>
+<line x1="8" y1="2" x2="8" y2="6"></line>
+<line x1="3" y1="10" x2="21" y2="10"></line>
+</svg>
+
+        </button>
+
+        <button
+                type="button"
+                data-date-picker-clear
+               
+                aria-label="Clear date"
+               
+                class="ash-date-picker__clear"
+        >
+            
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><line x1="18" y1="6" x2="6" y2="18"></line>
+<line x1="6" y1="6" x2="18" y2="18"></line>
+</svg>
+
+        </button>
+
+        
+        <input
+                type="text"
+                name="zzdpe"
+                data-date-picker-input
+                class="ash-sr-only"
+                tabindex="-1"
+                aria-hidden="true"
+               
+               
+                value="2026-12-18"
+        >
+
+        <div
+                id="zzdpe-panel"
+                data-date-picker-panel
+                role="dialog"
+                aria-modal="false"
+                aria-label="Choose date"
+                hidden
+                class="ash-date-picker__panel"
+        >
+            <div class="ash-date-picker__header">
+                <button
+                        type="button"
+                        data-date-picker-prev
+                        aria-label="Previous month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="15 18 9 12 15 6"></polyline>
+</svg>
+
+                </button>
+
+                <button
+                        type="button"
+                        data-date-picker-title
+                        aria-live="polite"
+                        class="ash-date-picker__title"
+                ></button>
+
+                <button
+                        type="button"
+                        data-date-picker-next
+                        aria-label="Next month"
+                        class="ash-date-picker__nav"
+                >
+                    
+
+
+
+
+
+
+<svg
+        class="ash-icon ash-icon--sm"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+       
+       
+><polyline points="9 18 15 12 9 6"></polyline>
+</svg>
+
+                </button>
+            </div>
+
+            <div data-date-picker-weekdays class="ash-date-picker__weekdays">
+                <div>Sun</div>
+                <div>Mon</div>
+                <div>Tue</div>
+                <div>Wed</div>
+                <div>Thu</div>
+                <div>Fri</div>
+                <div>Sat</div>
+            </div>
+
+            <div data-date-picker-days data-view="day" class="ash-date-picker__days"></div>
+
+            <button
+                    type="button"
+                    data-date-picker-today
+                    class="ash-date-picker__today"
+            >
+                Today
+            </button>
+        </div>
+
+        <p class="ash-sr-only" data-date-picker-status aria-live="polite"></p>
+
+        <p id="zzdpe-error" data-date-picker-error class="ash-field__error" hidden role="alert">Please select a date.</p>
+    </div>
+</div>
+
+<script type="module" src="/ashlar/js/date-picker.js"></script>
+
+        </div>
+    </div>
+
+    
+
+    <p id="zzdp-error" data-date-range-error class="mt-1 hidden text-sm text-red-600 dark:text-red-400" role="alert">End date must be on or after the start date.</p>
+</fieldset>
+
+<script type="module" src="/ashlar/js/date-range-picker.js"></script>
+</div>

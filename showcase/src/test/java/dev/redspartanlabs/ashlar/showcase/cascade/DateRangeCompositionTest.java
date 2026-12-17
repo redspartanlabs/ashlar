@@ -12,12 +12,13 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * The Date Range Picker is two Date Pickers, so what changes in the Date Picker shows there. It is not migrated itself; this suite holds it to what it did before:
+ * The Date Range Picker is two Date Pickers, so what changes in the Date Picker shows there, and its own wrapper was migrated after them. This suite, frozen before either migration, holds the
+ * whole range to what it did then:
  *
  * <ul>
  *   <li>behavior: each calendar's limits follow the other's value, the range error shows for a range that arrives backwards, submit is refused with focus on the end trigger;</li>
  *   <li>alignment and painting: in all 22 configurations, the positions of the labels, triggers, connector icon, error and open calendar, and a byte-exact screenshot, of the legacy rendering
- *       (frozen markup and script on the oracle stylesheet) against the current one; and the connector icon is centered on the triggers.</li>
+ *       (frozen markup and scripts on the oracle stylesheet) against the current one; and the connector icon is centered on the triggers.</li>
  * </ul>
  */
 class DateRangeCompositionTest {
@@ -126,7 +127,7 @@ class DateRangeCompositionTest {
         try (CascadeFixtureServer server = new CascadeFixtureServer(session.generatedDir())) {
             legacy = DatePickerScenarios.runAll(session, server, true, SCENARIOS, false);
             current = DatePickerScenarios.runAll(session, server, false, SCENARIOS, false);
-            String legacyBase = server.registerScriptsOverAshlar(Map.of("date-picker.js", DatePickerBrowser.legacyScript()));
+            String legacyBase = server.registerScriptsOverAshlar(Map.of("date-picker.js", DatePickerBrowser.legacyScript(), "date-range-picker.js", DateRangePickerBrowser.legacyScript()));
             String currentBase = server.ashlarScript("");
             try (DevToolsSession cdp = DatePickerStates.pinned(DatePickerPixelTest.pixelBrowser(session.chrome().executable()))) {
                 for (ParityConfigs.Config config : ParityConfigs.all()) {
