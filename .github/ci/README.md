@@ -1,27 +1,33 @@
 # How Ashlar's CI runs the tests
 
-CI builds and tests everything on every pull request and every push to `master`. The Showcase tests (96 classes, about 900 test executions, most of them driving a real Chrome) are split across four runners. This page explains why, how a class ends up in a shard, what the final `build` check proves, and what to do when it fails.
+CI builds and tests everything on every pull request and every push to `master`. The Showcase tests (193 classes when the seven-shard plan was introduced, most of them driving a real Chrome) are split across seven runners. This page explains why, how a class ends up in a shard, what the final `build` check proves, and what to do when it fails.
 
 Files involved:
 
 | File | Role |
 |---|---|
-| `.github/workflows/ci.yml` | The jobs: `library`, `showcase (shard 1..4)`, `build` |
+| `.github/workflows/ci.yml` | The jobs: `library`, `showcase (shard 1..7)`, `build` |
 | `.github/ci/showcase-shards.json` | The shard count and the pinned (hand-placed) classes |
 | `.github/scripts/shard-tests.mjs` | Discovers the test classes and assigns each to a shard |
 | `.github/scripts/coverage-gate.mjs` | The gate run by the `build` job |
 | `.github/scripts/test-manifest.mjs` | Reads JUnit XML and writes the executed-test inventory and class timings |
 
-## Why four shards
+## Why seven shards
 
-The unsharded build took 35 to 46 minutes, 97% of it in the Showcase browser tests, which run one class after another in a single JVM. Measured on the same runner image (`ubuntu-26.04`): 44.6 minutes unsharded against 13.0 to 13.7 minutes sharded, for about the same total machine time (roughly 47 runner minutes against 45). Four is close to the useful limit: the single largest class (`BadgeParityTest`, about 440 seconds) is a floor of roughly 9 minutes, and more shards would repeat the one-minute build step without shortening the longest one.
+In the five-shard build, the Showcase jobs took 39.5 to 44.1 minutes on
+`b66536c`, against a 60-minute job limit. The suite was growing, so
+[#56](https://github.com/redspartanlabs/ashlar/pull/56) split the work across
+seven runners. Timings from two runs of the same source tree put the
+seven-shard forecast at about 30 to 31 minutes per job. Those estimates are
+not measured seven-shard run times; use recent CI artifacts for current
+timings.
 
 Sharding changes where a test runs, never whether or how it runs. No test, assertion, tolerance or browser setup is different in a shard, and every browser test still gets its own full runner.
 
 ## The jobs
 
 - **`library`**: everything `./gradlew build` does except the Showcase tests, including the fast Ashlar library tests.
-- **`showcase (shard 1..4)`**: each runs `:showcase:test` with one `--tests` filter per class assigned to it.
+- **`showcase (shard 1..7)`**: each runs `:showcase:test` with one `--tests` filter per class assigned to it.
 - **`build`**: the final gate, and the only check branch rules require. It is named `build` on purpose. It needs `library` and `showcase`, and it runs even when they fail, are cancelled or are skipped, because a skipped required check counts as passing. It fails unless the coverage gate passes.
 
 ## How a class is assigned to a shard
@@ -40,12 +46,12 @@ node .github/scripts/shard-tests.mjs select --shard 2
 
 ## How pinned classes are maintained
 
-Pins exist only to balance the load: the slow classes are placed by hand so that no shard gets several of them. The current rule is to pin every class that took 20 seconds or more, longest first into the least-loaded shard (31 classes). The rest, which are fast, are spread by the hash.
+Pins exist only to balance the load: the slow classes are placed by hand so that no shard gets several of them. The current rule is to pin every class that took 20 seconds or more, longest first into the least-loaded shard (79 classes when the seven-shard plan was introduced). The rest, which are fast, are spread by the hash.
 
 - A pin must name a class that still exists, in a shard that exists. A stale pin is an error in the shard jobs and in the gate, so a renamed or deleted class has to be fixed in `showcase-shards.json`.
 - Do not tune pins from one run. Per-class times are stable between runs (about 4% median difference), but the same shard can vary by more than a minute from run to run on identical code, which is runner noise, not imbalance.
 - Reassess the pins after a major component-family migration adds or reshapes many test classes, or when several runs in a row show the same shard clearly slowest (see "Refreshing the pins").
-- The `shards` count and the `shard: [1, 2, 3, 4]` matrix in `ci.yml` must agree. If they do not, the gate fails (a missing shard artifact) or a shard job fails (a shard number out of range). Changing the count also changes where hashed classes land, so re-pin after changing it.
+- The `shards` count and the `shard: [1, 2, 3, 4, 5, 6, 7]` matrix in `ci.yml` must agree. If they do not, the gate fails (a missing shard artifact) or a shard job fails (a shard number out of range). Changing the count also changes where hashed classes land, so re-pin after changing it.
 
 ## How new test classes are included automatically
 
