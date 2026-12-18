@@ -37,6 +37,7 @@
 @import "components/card.css" layer(ash.components);
 @import "components/divider.css" layer(ash.components);
 @import "components/empty-state.css" layer(ash.components);
+@import "components/filter-bar.css" layer(ash.components);
 @import "components/footer.css" layer(ash.components);
 @import "components/form-actions.css" layer(ash.components);
 @import "components/key-value.css" layer(ash.components);

@@ -1,0 +1,47 @@
+/* ash-filter-bar: arranges an application's quick filters in one wrapping row above a dataset. Layout only: it has no surface, creates no
+   control, and styles nothing inside what it is given.
+
+   Classes       ash-filter-bar              on the <fieldset> (its legend is ash-sr-only)
+                 ash-filter-bar__row         on the <div> that holds the content
+
+   Children      The row reaches into its direct children for two things. None keeps a bottom margin: the row's gap is the rhythm
+                 between filters. Each is as wide as the row below 40rem and 12rem from it, except a <button>, which keeps its own
+                 width. The two child rules name both classes, so they outrank a control's own one-class margin wherever this file is
+                 imported.
+
+   Cascade       This file is in a layer below Tailwind's utilities, so a utility class a page puts on a direct child (a width, a
+                 margin) wins over these rules.
+
+   Sizes         --ash-space-3 (0.75rem), 12rem and the 40rem boundary are fixed values: an application's Tailwind spacing and
+                 breakpoint settings do not change them.
+
+   Self-contained: a <fieldset> has a margin, padding, border and minimum width of its own; each is stated. The component adds no global
+   rule. */
+
+.ash-filter-bar {
+  margin: 0;
+  border: 0 solid;
+  padding: 0;
+  min-width: 0;
+}
+
+.ash-filter-bar__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--ash-space-3);
+}
+
+.ash-filter-bar > .ash-filter-bar__row > * {
+  margin-bottom: 0;
+}
+
+.ash-filter-bar > .ash-filter-bar__row > :not(button) {
+  width: 100%;
+}
+
+@media (min-width: 40rem) {
+  .ash-filter-bar > .ash-filter-bar__row > :not(button) {
+    width: 12rem;
+  }
+}

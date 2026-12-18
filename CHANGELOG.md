@@ -252,6 +252,24 @@
   read `hidden` instead.
 - The Date Range Picker's connector arrow is sized with `ash-icon--sm` (it was
   `h-4 w-4`).
+- Filter Bar is styled by Ashlar's own CSS (`components/filter-bar.css`) instead
+  of Tailwind utility classes. Its `content` and `label` parameters and default,
+  its markup structure (the `<fieldset>`, its visually hidden `<legend>` and the
+  row) and its accessible name are unchanged; the three elements now carry
+  `ash-filter-bar`, `ash-sr-only` and `ash-filter-bar__row`. It was compared
+  against its previous Tailwind rendering in headless Chrome at viewport widths
+  of 375, 639, 640 and 1280 pixels, in the showcase's configurations and, in
+  light and dark with no skin and with Foundry, with Tailwind removed: computed
+  styles and pixels (exactly). It now needs `ashlar.css`.
+- What changes for an application that uses Filter Bar:
+  - A width or margin utility class on a direct child (`w-64`, `mb-4`) now takes
+    effect. Before, Filter Bar's own classes overrode it.
+  - The 0.75rem gap, the 12rem column and the 40rem boundary are fixed. A
+    customized Tailwind spacing or breakpoint no longer changes them.
+  - The hidden legend also computes `clip: rect(0, 0, 0, 0)`. Nothing visible
+    changes.
+  - CSS or tests that selected the previous utility classes inside a bar no
+    longer match.
 
 ### Fixed
 

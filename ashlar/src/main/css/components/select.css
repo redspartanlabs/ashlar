@@ -25,8 +25,9 @@
    Motion        The chevron's rotate animates for 150ms, ease-out, with the list's own transition (select.js waits for the list's exit); none under prefers-reduced-motion.
 
    Hooks         data-select-trigger is what a skin lists in its :disabled rule and sets the field's background and shadow on, data-select-value what it lifts the placeholder's
-                 contrast on, and data-select-menu what it sets the list's shadow on. All stay, and so do the classes a page may put around a Select (a Filter Bar's and the
-                 navbar's Tailwind arbitrary variants): this file is in a layer below Tailwind's utilities, so they still win.
+                 contrast on, and data-select-menu what it sets the list's shadow on. All stay, and so do the classes a page may put around a Select (Tailwind arbitrary
+                 variants): this file is in a layer below Tailwind's utilities, so they still win. A Filter Bar's row removes its bottom margin and sets its width
+                 (filter-bar.css).
 
    Self-contained: nothing here relies on Tailwind's preflight; the button states every reset the preflight gave it. The component adds no global rule. */
 

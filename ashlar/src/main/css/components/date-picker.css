@@ -27,8 +27,8 @@
    Motion        None.
 
    Hooks         Every data-date-picker-* attribute stays; the skins read the trigger (disabled), the value (the placeholder's contrast), the panel (the overlay shadow), the grid's buttons
-                 (figures) and the hidden input. A page's own classes around a Date Picker (a Filter Bar's Tailwind arbitrary variants) still win: this file is in a layer below Tailwind's
-                 utilities.
+                 (figures) and the hidden input. A page's own classes around a Date Picker (Tailwind arbitrary variants) still win: this file is in a layer below Tailwind's
+                 utilities. A Filter Bar's row removes its bottom margin and sets its width (filter-bar.css).
 
    Self-contained: nothing here relies on Tailwind's preflight; every button states the resets the preflight gave it. The component adds no global rule. */
 
